@@ -89,9 +89,7 @@ verificado: tres mapas de impacto de solo lectura contra CONTROL-AVANCE origin/m
 ## 4. Preguntas que siguen abiertas
 
 **Ola 1**
-1. ¿Qué concepto paga la cadena de cerramiento (EST-02310 o EST-02320) y cuál la de desplante (hoy BAP-01100, que está bajo pretil)?
-2. ¿Quién asigna la clave definitiva de los conceptos nuevos? (EJ-761 y EJ-771 estaban repetidas)
-3. Si el Árbol es solo estructura, ¿dónde viven «agregar partida o concepto» y «cambiar unidad»?
+Sin preguntas: resueltas el 2026-12-04 (cadenas en `3-historia/MODELO-DEL-CUANTIFICADOR.md` §15; claves y altas en `3-historia/MODELO-DEL-CUANTIFICADOR.md` §16).
 
 **Ola 2**
 4. En un nodo, ¿los muros se miden a ejes sin recorte o con el recorte de medio grosor de la unión a tope?
