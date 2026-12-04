@@ -6,7 +6,7 @@ capa:       III — Historia
 pregunta:   ¿para qué sirve el Cuantificador, con qué piezas trabaja y cómo se relacionan?
 tiempo:     se acordó así
 corte:      2026-12-04
-verificado: conversación con el usuario del 2026-12-03 y 2026-12-04; cada regla marcada «usuario» es palabra suya; «propuesta» es lectura mía aceptada por él; no hay nada construido de lo nuevo
+verificado: conversación con el usuario del 2026-12-03 y 2026-12-04 (§10 a §13 agregados el 2026-12-04: niveles, trazo por elemento, vanos y herramientas); cada regla marcada «usuario» es palabra suya; «propuesta» es lectura mía aceptada por él; no hay nada construido de lo nuevo
 ```
 
 > La decisión está en **D-659**. Nace de una observación del usuario: «siento que el cuantificador ya está un poco mezclado y tenemos que establecer bien su objetivo y sus relaciones». Lo construido hasta el PR 226 de CONTROL-AVANCE no cambia por este documento; este documento dice hacia dónde se ordena.
@@ -95,7 +95,71 @@ Los escenarios 1 a 4 (`2-operacion/WORKFLOWS.md` §8.9, D-571 a D-580) son **de 
 - **Un solo flujo para todos:** elegir un concepto existente o proponer uno nuevo, con la misma bandeja de autorización de Control de obra (usuario).
 - **Antes:** partir de los conceptos que ya tenemos y **completarlos** (las 64 claves provisionales EJ de `3-historia/sesion-2026-12/CLAVES-PROVISIONALES-EJ.csv` y las anomalías de catálogo); cómo se crean los nuevos se platica después (usuario).
 
-## 10. Lo que choca con lo construido
+## 10. Niveles: el límite
+
+Hoy «nivel» son cuatro datos sueltos: el nivel del árbol del presupuesto (tabla `nivel`, con número de nivel), un texto libre en la zona de losa con sus cotas, el nivel puesto a mano solo en los muros (`trazo.muro_nivel_id`, 0154) y el nivel informativo del espacio; además el concepto por contexto usa un número de nivel. **El plano no tiene nivel.**
+
+Lo acordado:
+
+- **Cada plano u hoja pertenece a un nivel**, y todo lo que se traza en él hereda ese nivel; no se pone a mano (usuario).
+- **El nivel manda:** guarda su cota de piso, su altura de entrepiso y el espesor de su losa; de ahí salen las alturas de muros y castillos. **Las zonas resuelven los desniveles** dentro de un nivel (un entrepiso de 4.20 junto a uno de 3.00) como subdivisión del nivel, no como texto libre (usuario).
+- **Cimentación y azotea son niveles propios** (usuario): cimentación bajo el cero; azotea sobre la última losa.
+- **El trazo respeta el límite por diseño:** en planta solo se dibuja la forma vista desde arriba; la altura no se dibuja, sale del nivel o de su zona. Cada elemento tiene su regla vertical (propuesta aceptada):
+
+| Elemento | Empieza | Termina |
+|---|---|---|
+| Muro, castillo | Piso del nivel (o de la zona) | Lecho bajo de la losa de arriba |
+| Cadena de cerramiento, trabe | Lecho bajo de la losa, hacia abajo su peralte | Lecho bajo de la losa |
+| Losa | Lecho bajo | Lecho bajo más el espesor |
+| Vano | Piso más el antepecho | Antepecho más el alto del vano |
+| Zapata, cadena de desplante, muro de cimentación | Nivel de cimentación, en su cota de desplante | Piso de planta baja |
+| Pretil, relleno, impermeabilización | Nivel de azotea, sobre la última losa | Altura del pretil o espesor del relleno |
+
+- **El 3D es una consecuencia, no una segunda captura:** cada trazo se levanta con su nivel y su regla vertical. Ejemplo ilustrativo (no generado por la app): `3-historia/mockups/cuantificador-ejemplo-3d-niveles.png`.
+- **Excepciones que cruzan niveles:** la escalera (se traza en el nivel de abajo y llega al piso del de arriba), la doble altura (zona sin la losa de arriba) y las instalaciones verticales (bajantes, columnas de agua, ductos: un punto por nivel, conectados).
+
+## 11. Cómo se traza cada elemento
+
+En planta solo se dibuja la forma vista desde arriba; el nivel pone la altura (propuesta aceptada).
+
+| Elemento | Nivel | Cómo se traza | Qué se captura | Qué sale solo |
+|---|---|---|---|---|
+| Muro (red de muros) | Plantas | Línea continua por nodos, a ejes | El muro activo | Altura, espesor, castillos, cadenas, espacios, acabados por espacio |
+| Castillo | El del muro | Lo coloca el sistema por reglas | Agregar, quitar o mover según el estructural | Altura |
+| Vano | El del muro | Clic sobre un tramo de muro | Tipo, alto y antepecho | Hueco, boquillas, puerta o ventana por pieza |
+| Cadena de cerramiento | El del muro | No se traza: sigue la red de muros | — | Largo y cota |
+| Trabe | Donde carga | Línea entre apoyos | Sección y armado | Cota bajo la losa |
+| Losa | Parte alta del nivel | Clic en un recinto o polígono | Tipo | Cota y espesor del nivel o de la zona |
+| Espacio | Su nivel | Sale de los recintos; línea divisoria si es abierto; opción a paño | Nombre o tipo | Áreas a ejes y a paño, acabados |
+| Piso | Su nivel | Sale del espacio; subzona si cambia (charola) | Acabado | m² a paño |
+| Zapata corrida, cadena de desplante, muro de cimentación | Cimentación | Red por nodos, igual que los muros | Sección y desplante | Excavación, relleno, altura hasta el piso de PB |
+| Zapata aislada | Cimentación | Punto o nodo | Tipo | Desplante |
+| Salida de instalación (artefacto) | Su nivel | Punto con el aparato activo | Tipo de aparato | Ranura, cableado o tubo, placa o mueble |
+| Recorrido de instalación | Su nivel | Línea por nodos | Diámetro o calibre | Exceso sobre lo que traen las salidas |
+| Escalera | El de abajo | Línea del recorrido | Ancho | Peldaños hasta el nivel de arriba |
+| Pretil, relleno, impermeabilización | Azotea | Perímetro o nodos; polígono con bajadas | Altura y pendiente | Espesores y volúmenes |
+
+Dos consecuencias: **la cimentación usa la misma herramienta que los muros** (su red debería coincidir con la de planta baja o copiarse de ella), y **varias cosas no se trazan: salen de otras** (cadenas, castillos, espacios, pisos y pretiles salen de la red de muros).
+
+## 12. Vanos
+
+- **Hoy:** el vano se coloca por punto (rejilla de nueve anclas) o por línea, con tipo (puerta, ventana, cancel, arco, paso) y versión del catálogo, **sobre cualquier línea o área**.
+- **Acordado:** el vano **solo se coloca sobre un tramo de muro**, se pega a él, se pone con un clic con el tipo activo y se mueve sin salirse del tramo; se puede teclear su distancia a un nodo (usuario).
+- **Sale solo** el hueco en la mampostería y las boquillas por el acabado de cada espacio; la dala o cerramiento entra con la fase F4.
+- **Castillos de jamba: no por defecto; opción editable** (usuario).
+- **La puerta o la ventana es un concepto aparte, por pieza**, ligado al vano (carpintería o cancelería). El vano no es elemento ni actividad (usuario; D-659 ya decía que vanos y domos no son elementos).
+
+## 13. Herramientas
+
+- **Dos columnas:** **Medir** (trazo simple: área, lineal, conteo, hueco, cota, nota, enlace) y **Construir** (elementos y artefactos con su concepto) (usuario). Desaparece el paso «dibujo una línea y luego la uso como trabe»: se elige la herramienta Trabe y se traza una trabe.
+- **La columna Construir se filtra por el nivel de la hoja** (usuario): cimentación (red de cimentación, zapata aislada), plantas (trazar muro, vano, castillo, divisoria, losa, trabe, escalera, salida, recorrido), azotea (pretil, relleno, bajadas, impermeabilización).
+- **Las dos columnas son flotantes**, como la barra actual: Medir a la izquierda, Construir a la derecha, y **se pueden mover** (usuario).
+- **Arriba, comunes:** seleccionar, mano, zoom, mover, borrar, deshacer y rehacer, ortogonal y referencia a objetos; los niveles como pestañas.
+- **Comportamiento común de Construir** (propuesta aceptada): un **tipo activo** por herramienta; **se pega a lo existente** (vano al muro, castillo al nodo, trabe a los apoyos); se **teclean medidas** al trazar; se **edita después sin redibujar** seleccionando tramo, cara, vano o castillo; un **panel del objeto seleccionado** muestra sus cantidades y conceptos en lugar de los menús «Usar como…».
+- **Funciones aparte:** mostrar medidas, cuadro de datos, empalmar versión, proponer escala, takeoff y, después, la vista 3D.
+- Maqueta: `3-historia/mockups/cuantificador-barra-nueva.png` (claves y cantidades de ejemplo, no calculadas).
+
+## 14. Lo que choca con lo construido
 
 | Construido | Choca con | Qué hay que mover |
 |---|---|---|
@@ -105,8 +169,12 @@ Los escenarios 1 a 4 (`2-operacion/WORKFLOWS.md` §8.9, D-571 a D-580) son **de 
 | Castillos «estimados» del confinado contra castillos «sembrados» | §6: castillos colocados solos y ajustables | Una sola cantidad, la de los castillos visibles |
 | Varios caminos para que un trazo sume a una partida | §2 | Elemento, artefacto o trazo simple, con una sola puerta de escritura |
 | Cada elemento propone sus conceptos a su manera | §9 | Un solo flujo |
+| El plano no tiene nivel; el nivel vive en cuatro sitios (árbol, texto de la zona de losa, muro, espacio) | §10 | Un solo nivel con sus cotas; cada hoja pertenece a un nivel |
+| Elementos trazados con herramienta genérica y luego «Usar como…» | §13 | Herramientas de la columna Construir |
+| El vano se coloca sobre cualquier línea o área | §12 | Solo sobre un tramo de muro |
+| Una sola barra de herramientas | §13 | Dos columnas flotantes, Construir filtrada por nivel |
 
-## 11. Lo que sigue abierto
+## 15. Lo que sigue abierto
 
 - **El módulo del residente:** traza el muro y pone la altura realizada, o marca el avance de su artefacto en el programa, y de ahí se desglosa la estimación a detalle; en obra, los artefactos deben ayudar a reducir los conceptos de estimación (usuario: «más adelante trabajamos a profundidad esto»).
 - **Cómo se crean los conceptos nuevos** (después de completar los que hay).
