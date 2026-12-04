@@ -6,7 +6,7 @@ capa:       III — Historia
 pregunta:   ¿para qué sirve el Cuantificador, con qué piezas trabaja y cómo se relacionan?
 tiempo:     se acordó así
 corte:      2026-12-04
-verificado: conversación con el usuario del 2026-12-03 y 2026-12-04 (§10 a §13 agregados el 2026-12-04: niveles, trazo por elemento, vanos y herramientas); cada regla marcada «usuario» es palabra suya; «propuesta» es lectura mía aceptada por él; no hay nada construido de lo nuevo
+verificado: conversación con el usuario del 2026-12-03 y 2026-12-04 (§10 a §14 agregados el 2026-12-04: niveles, trazo por elemento, vanos, herramientas y pestañas); cada regla marcada «usuario» es palabra suya; «propuesta» es lectura mía aceptada por él; no hay nada construido de lo nuevo
 ```
 
 > La decisión está en **D-659**. Nace de una observación del usuario: «siento que el cuantificador ya está un poco mezclado y tenemos que establecer bien su objetivo y sus relaciones». Lo construido hasta el PR 226 de CONTROL-AVANCE no cambia por este documento; este documento dice hacia dónde se ordena.
@@ -159,7 +159,26 @@ Dos consecuencias: **la cimentación usa la misma herramienta que los muros** (s
 - **Funciones aparte:** mostrar medidas, cuadro de datos, empalmar versión, proponer escala, takeoff y, después, la vista 3D.
 - Maqueta: `3-historia/mockups/cuantificador-barra-nueva.png` (claves y cantidades de ejemplo, no calculadas).
 
-## 14. Lo que choca con lo construido
+## 14. Pestañas: la función de cada una
+
+Hoy el Cuantificador tiene nueve pestañas en el panel lateral (Presupuesto, Planos, Mediciones, Trazos, Elementos, Trabajos, Árbol, Artefacto, Paramétrico). Lo acordado:
+
+| Pestaña | Función | Nota |
+|---|---|---|
+| **Planos** | Subir planos, versiones y escala; **asignar cada hoja a un nivel** | Muestra las cotas del nivel con acceso para editarlas |
+| **Árbol** | **Solo** ver cómo está formado el catálogo y editar los niveles del árbol (nivel, etapa, partida) (usuario) | Las cotas **no** van aquí |
+| **Presupuesto** | Cantidades por concepto y por parte, resumen de diferencias y enviar a presupuesto por parte | §4 |
+| **Trazos** | **Navegador** de todo lo dibujado del nivel, agrupado por concepto, tipo o espacio; selección en los dos sentidos (de la lista al dibujo y del dibujo a la lista) | Deja de ser el cajón de zonas de losa, escaleras, rellenos e instalaciones |
+| **Mediciones** | **Medidas reutilizables:** se dibuja una vez y alimenta uno o varios conceptos (el área de la recámara alimenta piso, plafón y pintura); medición activa | Es la herramienta de la columna Medir; no se pierde nada de lo que hace hoy (usuario: «menos es más, pero no quiero perder detalles») |
+| **Espacios** (nueva) | Catálogo de tipos de espacio y espacios de la obra con nombre, áreas a ejes y a paño, y acabados | Un espacio es una **medición especial** de área con tipo, que sale de la red de muros |
+| **Elementos** | Biblioteca de subensambles (1 o 2 conceptos), versiones y autorización | §2 |
+| **Artefacto** | Biblioteca de ensambles: tipos de muro (los que usa el muro activo), salidas de instalaciones, reglas de castillos | §2 y §6 |
+| **Paramétrico** | **La capa de reglas numéricas**, con tres papeles (usuario): **parámetros** o drivers (desperdicio, separación de castillos, traslapes; globales, por obra o mixtos, con autorización), **tasas o ensambles** aprendidos de obras medidas y autorizadas (estimar sin plano, valuar por ensamble) y **crecimiento** (aplicar las tasas a lo que cambia un espacio) | Los drivers se quedan aquí; el Paramétrico no decide conceptos (amplía §8) |
+| **Trabajos** | **El mismo árbol del presupuesto visto desde la mano de obra:** cada hoja muestra los destajos, cuadrillas, cantidades y contratista que genera cada concepto (usuario) | Vista en el Cuantificador para comprobar que lo medido genera la mano de obra correcta; los destajos los edita Costos; base para que el residente estime con menos conceptos |
+
+**Cotas de los niveles:** son del **nivel**, no de una hoja (un nivel tiene varias hojas: arquitectónica, estructural, instalaciones). Se editan con el **engrane de la pestaña del nivel** en la barra superior, y Planos da acceso a las mismas cotas al asignar una hoja. Un solo dato con dos accesos (usuario).
+
+## 15. Lo que choca con lo construido
 
 | Construido | Choca con | Qué hay que mover |
 |---|---|---|
@@ -173,8 +192,10 @@ Dos consecuencias: **la cimentación usa la misma herramienta que los muros** (s
 | Elementos trazados con herramienta genérica y luego «Usar como…» | §13 | Herramientas de la columna Construir |
 | El vano se coloca sobre cualquier línea o área | §12 | Solo sobre un tramo de muro |
 | Una sola barra de herramientas | §13 | Dos columnas flotantes, Construir filtrada por nivel |
+| La pestaña Trazos contiene zonas de losa, escaleras, rellenos e instalaciones | §14 | Trazos como navegador; ese contenido pasa a Construir, Espacios y al panel del objeto |
+| No hay pestaña Espacios (es un panel dentro de Trazos) | §14 | Pestaña Espacios con catálogo de tipos |
 
-## 15. Lo que sigue abierto
+## 16. Lo que sigue abierto
 
 - **El módulo del residente:** traza el muro y pone la altura realizada, o marca el avance de su artefacto en el programa, y de ahí se desglosa la estimación a detalle; en obra, los artefactos deben ayudar a reducir los conceptos de estimación (usuario: «más adelante trabajamos a profundidad esto»).
 - **Cómo se crean los conceptos nuevos** (después de completar los que hay).
