@@ -178,11 +178,37 @@ Hoy el Cuantificador tiene nueve pestañas en el panel lateral (Presupuesto, Pla
 
 **Cotas de los niveles:** son del **nivel**, no de una hoja (un nivel tiene varias hojas: arquitectónica, estructural, instalaciones). Se editan con el **engrane de la pestaña del nivel** en la barra superior, y Planos da acceso a las mismas cotas al asignar una hoja. Un solo dato con dos accesos (usuario).
 
-## 15. Lo que choca con lo construido
+## 15. Cadenas del muro de tabique y de la barda
+
+Decisiones del usuario del 2026-12-04, con las claves del catálogo vigente (`1-mundo/opus/CATALOGO_DE_MATRICES.csv`):
+
+- **El muro de tabique no lleva cadena de desplante: se desplanta de la losa de cimentación.** (El firme `EST-01151` ya dice «armada con cadena de desplante con armex 10×15».) Corrige el PR 223, que le agregaba la CD-1 con `BAP-01100`.
+- **El muro de tabique lleva una sola cadena: la intermedia `EST-02310`** (CE1 de 15×20 cm, armex 10×15-4), **a 2.30 m del piso**, y **no lleva cadena de cerramiento**. Arriba de la cadena sigue la mampostería hasta la losa.
+- **La altura de la cadena es editable**, con **2.30 m por defecto** (parámetro del tipo de muro).
+- **Sobre los vanos hasta 2.00 m** de largo, esa misma CE1 hace de dintel.
+- **Si un vano mide más de 2.00 m**, en ese tramo la cadena cambia a **`EST-02320`** (CE2 de 15×25 cm, 4 varillas #4, estribos #2 a 20 cm) y **llega hasta los apoyos**: los **castillos** a cada lado del vano; si junto al vano no hay castillo, se extiende **hasta que encuentre los castillos**.
+- **Barda** (prefijo BAP, barda perimetral): desplante `BAP-01100` (o `BAP-03010` si es aparente) y cerramiento `BAP-03030` (aparente CE1 de 20×25 cm).
+
+| Muro | Desplante | Cadena | Vanos de más de 2.00 m |
+|---|---|---|---|
+| Tabique | No lleva (desplanta de la losa de cimentación) | `EST-02310` intermedia a 2.30 m (editable) | `EST-02320` hasta los castillos |
+| Barda | `BAP-01100` o `BAP-03010` | Cerramiento `BAP-03030` | — |
+
+## 16. Otras decisiones del 2026-12-04
+
+- **Altura del muro:** bajo losa, la da el nivel o su zona y el artefacto la reparte (mampostería, cadena, mampostería hasta la losa); en barda y pretil, sin losa arriba, la da el artefacto; un trazo la cambia solo como excepción.
+- **Numeración de niveles:** cimentación = 0; azotea = último nivel + 1.
+- **Se retira el cambio de concepto por obra desde el Paramétrico** (`enlace_ranura`): el concepto solo vive en el elemento.
+- **Claves de conceptos nuevos:** la clave definitiva la asigna **Control de obra al autorizar**, con la siguiente libre **del prefijo del catálogo** (EST, BAP…), sin claves EJ.
+- **Agregar partida o concepto y cambiar unidad** viven en el **Árbol**, como parte de editar la estructura.
+- **Datos actuales del Cuantificador = ejemplo:** se pueden borrar las obras de ejemplo, lo del Cuantificador, la biblioteca de elementos y artefactos (se recarga con semilla), las propuestas EJ y los presupuestos y programas de esas obras; no se tocan catálogo, prototipos ni usuarios (`3-historia/PLAN-REORDENAMIENTO-CUANTIFICADOR.md`).
+
+## 17. Lo que choca con lo construido
 
 | Construido | Choca con | Qué hay que mover |
 |---|---|---|
-| Cadenas del muro confinado con concepto desde drivers (PR 223) | §2: el elemento ES su concepto | El concepto se define en la cadena |
+| Cadenas del muro confinado con concepto desde drivers (PR 223) | §2 y §15 | El concepto se define en la cadena |
+| El muro confinado lleva cadena de desplante (`BAP-01100`) y de cerramiento (PR 223) | §15 | Sin desplante; una cadena intermedia `EST-02310` a 2.30 m; `EST-02320` sobre vanos de más de 2.00 m |
 | Salidas de instalaciones como un elemento con 3 o 4 conceptos (PR 222, 224, 225) | §2: artefacto de varios elementos | Separar salida, ranura, cableado/tubo y placa/mueble como elementos |
 | Escaleras, rellenos e instalaciones colgados de una «zona de losa» | §2 y §7: los límites son los niveles; los espacios son la unidad | Que cuelguen del espacio y del nivel |
 | Castillos «estimados» del confinado contra castillos «sembrados» | §6: castillos colocados solos y ajustables | Una sola cantidad, la de los castillos visibles |
@@ -195,7 +221,7 @@ Hoy el Cuantificador tiene nueve pestañas en el panel lateral (Presupuesto, Pla
 | La pestaña Trazos contiene zonas de losa, escaleras, rellenos e instalaciones | §14 | Trazos como navegador; ese contenido pasa a Construir, Espacios y al panel del objeto |
 | No hay pestaña Espacios (es un panel dentro de Trazos) | §14 | Pestaña Espacios con catálogo de tipos |
 
-## 16. Lo que sigue abierto
+## 18. Lo que sigue abierto
 
 - **El módulo del residente:** traza el muro y pone la altura realizada, o marca el avance de su artefacto en el programa, y de ahí se desglosa la estimación a detalle; en obra, los artefactos deben ayudar a reducir los conceptos de estimación (usuario: «más adelante trabajamos a profundidad esto»).
 - **Cómo se crean los conceptos nuevos** (después de completar los que hay).
