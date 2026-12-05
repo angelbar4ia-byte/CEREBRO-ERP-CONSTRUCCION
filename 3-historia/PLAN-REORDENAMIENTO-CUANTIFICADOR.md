@@ -49,14 +49,18 @@ verificado: tres mapas de impacto de solo lectura contra CONTROL-AVANCE origin/m
 | 0.3 | Clasificación declarativa elemento / artefacto / caso especial, con prueba guardia | S |
 | 0.4 | Una sola función de escritura de cantidades (`Aporte`), con comparación exacta viejo/nuevo; cierra el hueco de la toma general que se escribe en todas las actividades | M-L |
 
+**Ola 0 cerrada el 2026-12-05** (CONTROL-AVANCE PRs 227–231). Decisiones de la 0.4 aprobadas por el usuario: una toma se escribe solo donde cae; el elemento manda sobre el enlace directo; sin escala no hay cantidad. Una toma **ambigua** (sin nivel, espacio ni partida, con su concepto en varias actividades) no cuenta y **avisa en el reporte de lo colocado** con las actividades candidatas.
+
 ### Ola 1 · Niveles y concepto en el elemento (modelo de datos nuevo)
 
 | Fase | Qué | Tamaño |
 |---|---|---|
 | 1.1 | **Nivel de obra** con cotas (piso, entrepiso, espesor de losa), colgado del `nivel` del catálogo; cada hoja apunta a su nivel; **cimentación = 0 y azotea = último + 1** (se amplía el rango); regla de altura: muro bajo losa toma la del nivel o su zona y el artefacto la reparte; barda y pretil toman la del artefacto | M |
-| 1.2 | **Zonas como subdivisión del nivel**, reemplazando `losa_zona`; escaleras, rellenos, cimientos, muros de concreto, zapatas e instalaciones cuelgan del nivel y del espacio, sin borrado en cascada | L |
+| 1.2 | **Zonas como subdivisión del nivel**, reemplazando `losa_zona`; escaleras, rellenos, cimientos, muros de concreto, zapatas e instalaciones cuelgan del nivel y del espacio, sin borrado en cascada; se cierra el respaldo de la toma que cae en una partida sin actividades (hoy se escribe en todas las actividades del concepto) | L |
 | 1.3 | **El concepto vive en el elemento:** se retira el cambio de concepto por obra desde el Paramétrico (`enlace_ranura`); cada cadena trae su concepto | M |
 | 1.4 | **Flujo único de conceptos nuevos:** bandeja de autorización de Control de obra y alta al catálogo con clave definitiva; se vuelven a proponer los que hagan falta | M |
+
+Orden: 1.1 y 1.3 en paralelo; 1.2 después de 1.1 (las zonas subdividen el nivel); 1.4 al final.
 
 ### Ola 2 · Red de muros, castillos, vanos y espacios
 
