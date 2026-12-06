@@ -81,7 +81,7 @@ Los escenarios 1 a 4 (`2-operacion/WORKFLOWS.md` §8.9, D-571 a D-580) son **de 
 - **Acabados por espacio:** cada cara del muro sabe a qué espacio da y toma el acabado de ese tipo de espacio; las excepciones se cambian **seleccionando la cara** (usuario).
 - **Piso por área, editable y cambiable**, por ejemplo la charola de un baño como subzona con otro acabado (usuario).
 - **Catálogo de tipos de espacio** (acabado de muro por cara y altura del azulejo, piso, plafón, altura libre), que **quien cuantifica puede ajustar en cada obra** (usuario). Vive en una **pestaña propia «Espacios»**, no en el Paramétrico (propuesta, a confirmar al diseñar la pantalla).
-- **Alturas:** la base sale del nivel; el espacio solo la cambia cuando es distinta (doble altura, plafón bajo), con la cadena de alturas que ya existe.
+- **Alturas:** el espacio **no** lleva alturas (decisión del 2026-12-06, reemplaza la anterior); solo uso y acabados. Las alturas las marca la **losa** (§10).
 
 ## 8. Paramétrico
 
@@ -116,7 +116,10 @@ Lo acordado:
 | Pretil, relleno, impermeabilización | Nivel de azotea, sobre la última losa | Altura del pretil o espesor del relleno |
 
 - **El 3D es una consecuencia, no una segunda captura:** cada trazo se levanta con su nivel y su regla vertical. Ejemplo ilustrativo (no generado por la app): `3-historia/mockups/cuantificador-ejemplo-3d-niveles.png`.
-- **Excepciones que cruzan niveles:** la escalera (se traza en el nivel de abajo y llega al piso del de arriba), la doble altura (zona sin la losa de arriba) y las instalaciones verticales (bajantes, columnas de agua, ductos: un punto por nivel, conectados).
+- **Losa (antes «zona»), decisión del 2026-12-06:** cada nivel se divide en losas; si es parejo, una sola. La losa es lo que se cuela: llega al borde exterior y pasa sobre los muros, así que no sale de sumar espacios. **La losa marca la cota de piso y la altura de piso a techo**, y los muros de abajo la toman. Cadena de alturas: trazo > losa > nivel > artefacto > herramienta. El nombre de la losa es único por nivel. Una **losa sin losa (vacío)** descuenta su área de las losas del nivel: cubo de escalera y doble altura.
+- **Losas inclinadas:** se capturan de tres formas: altura en el borde bajo y en el borde alto; pendiente en % y dirección; dos aguas o varias caídas, con altura en los bordes y en la cumbrera. Los muros de abajo toman la altura variable (trapecio) y la losa se mide con su área real.
+- **Doble altura:** una losa más alta sobre la sala en el nivel de abajo, más un vacío en el nivel de arriba.
+- **Excepciones que cruzan niveles:** la escalera (se traza y se cuenta en el nivel de abajo, llega al piso del de arriba y ahí deja un cubo vacío), la doble altura (losa alta abajo, vacío arriba) y las instalaciones verticales (bajantes, columnas de agua, ductos: un punto por nivel, conectados).
 
 ## 11. Cómo se traza cada elemento
 
