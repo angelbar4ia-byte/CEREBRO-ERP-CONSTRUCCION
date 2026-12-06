@@ -57,10 +57,12 @@ verificado: tres mapas de impacto de solo lectura contra CONTROL-AVANCE origin/m
 |---|---|---|
 | 1.1 | **Nivel de obra** con cotas (piso, entrepiso, espesor de losa), colgado del `nivel` del catálogo; cada hoja apunta a su nivel; **cimentación = 0 y azotea = último + 1** (se amplía el rango); regla de altura: muro bajo losa toma la del nivel o su zona y el artefacto la reparte; barda y pretil toman la del artefacto | M |
 | 1.2 | **Zonas como subdivisión del nivel**, reemplazando `losa_zona`; escaleras, rellenos, cimientos, muros de concreto, zapatas e instalaciones cuelgan del nivel y del espacio, sin borrado en cascada; se cierra el respaldo de la toma que cae en una partida sin actividades (hoy se escribe en todas las actividades del concepto) | L |
+| 1.2b | **Losa sin losa (vacío)** que descuenta del nivel; alturas en la losa, no en el espacio; «zona» se rotula «Losa» | M |
+| 1.2c | **Losas inclinadas:** dos bordes, pendiente y dirección, dos aguas o varias caídas; muros en trapecio y área real | M |
 | 1.3 | **El concepto vive en el elemento:** se retira el cambio de concepto por obra desde el Paramétrico (`enlace_ranura`); cada cadena trae su concepto | M |
 | 1.4 | **Flujo único de conceptos nuevos:** bandeja de autorización de Control de obra y alta al catálogo con clave definitiva; se vuelven a proponer los que hagan falta | M |
 
-Orden: 1.1 y 1.3 en paralelo; 1.2 después de 1.1 (las zonas subdividen el nivel); 1.4 al final.
+Orden: 1.1 y 1.3 en paralelo; 1.2 después de 1.1 (las zonas subdividen el nivel); 1.2b y 1.4 en paralelo; 1.2c después de 1.2b. Mezcladas: 1.1 (PR 232), 1.2 (PR 234), 1.3 (PR 233). Decisiones del 2026-12-05/06: la azotea cuenta como nivel en las reglas por nivel y su número es siempre la última planta + 1, automático; las cotas solo por obra (prototipo en Ola 4); la altura de cimentación sale del nivel 0 en la fase 2.5; la CE2 se mide de cara exterior a cara exterior de los castillos; el número de nivel del catálogo se captura en el engrane del nivel (Ola 3).
 
 ### Ola 2 · Red de muros, castillos, vanos y espacios
 
