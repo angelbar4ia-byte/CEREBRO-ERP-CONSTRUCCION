@@ -59,8 +59,11 @@ verificado: tres mapas de impacto de solo lectura contra CONTROL-AVANCE origin/m
 | 1.2 | **Zonas como subdivisión del nivel**, reemplazando `losa_zona`; escaleras, rellenos, cimientos, muros de concreto, zapatas e instalaciones cuelgan del nivel y del espacio, sin borrado en cascada; se cierra el respaldo de la toma que cae en una partida sin actividades (hoy se escribe en todas las actividades del concepto) | L |
 | 1.2b | **Losa sin losa (vacío)** que descuenta del nivel; alturas en la losa, no en el espacio; «zona» se rotula «Losa» | M |
 | 1.2c | **Losas inclinadas:** dos bordes, pendiente y dirección, dos aguas o varias caídas; muros en trapecio y área real | M |
+| 1.2d | **Losa a cuatro aguas:** limatesas, testeros, pirámide; contornos convexos (L y T se capturan por alas hasta que aparezca una obra que lo pida) | M |
 | 1.3 | **El concepto vive en el elemento:** se retira el cambio de concepto por obra desde el Paramétrico (`enlace_ranura`); cada cadena trae su concepto | M |
 | 1.4 | **Flujo único de conceptos nuevos:** bandeja de autorización de Control de obra y alta al catálogo con clave definitiva; se vuelven a proponer los que hagan falta | M |
+
+**Ola 1 cerrada el 2026-12-07** (PRs 232–238). La 1.4: un solo camino de conceptos nuevos; el sistema sugiere capítulo y Control de obra confirma; prefijos solo del catálogo; los botones «Autorizar» de las tarjetas se quedan.
 
 Orden: 1.1 y 1.3 en paralelo; 1.2 después de 1.1 (las zonas subdividen el nivel); 1.2b y 1.4 en paralelo; 1.2c después de 1.2b. Mezcladas: 1.1 (PR 232), 1.2 (PR 234), 1.3 (PR 233). Decisiones del 2026-12-05/06: la azotea cuenta como nivel en las reglas por nivel y su número es siempre la última planta + 1, automático; las cotas solo por obra (prototipo en Ola 4); la altura de cimentación sale del nivel 0 en la fase 2.5; la CE2 se mide de cara exterior a cara exterior de los castillos; el número de nivel del catálogo se captura en el engrane del nivel (Ola 3).
 
@@ -98,9 +101,7 @@ Orden: 1.1 y 1.3 en paralelo; 1.2 después de 1.1 (las zonas subdividen el nivel
 Sin preguntas: resueltas el 2026-12-04 (cadenas en `3-historia/MODELO-DEL-CUANTIFICADOR.md` §15; claves y altas en `3-historia/MODELO-DEL-CUANTIFICADOR.md` §16).
 
 **Ola 2**
-4. En un nodo, ¿los muros se miden a ejes sin recorte o con el recorte de medio grosor de la unión a tope?
-5. ¿Un castillo resta metros lineales del muro o solo m² de hueco?
-6. ¿Existen en el catálogo los conceptos de puerta y ventana por pieza, y salen del tipo del vano o se eligen por vano?
+Resueltas el 2026-12-07: en un nodo los muros se miden a ejes, de nodo a nodo, y la esquina se cuenta una sola vez (el otro muro recorta medio grosor para no duplicar volumen); un castillo resta su ancho del largo del muro (la mampostería no lo incluye, el castillo se paga aparte); el concepto de puerta y ventana sale del tipo de vano (P-1, V-2…) y se puede cambiar en un vano.
 
 **Ola 3**
 7. Losa (EJ-800) y zapata corrida (EJ-860) son un concepto con varias cosas adentro: ¿se quedan como elemento de un concepto o se parten?
