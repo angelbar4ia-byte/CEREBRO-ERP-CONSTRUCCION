@@ -75,6 +75,7 @@ Orden: 1.1 y 1.3 en paralelo; 1.2 después de 1.1 (las zonas subdividen el nivel
 | 2.2 | **Castillos en tabla propia**, colocados por reglas (extremos, esquinas, cruces, separación máxima; jambas opcionales) y ajustables según el estructural | L |
 | 2.3 | **Vanos solo sobre tramo de muro**; puerta o ventana como concepto por pieza | M |
 | 2.4 | **Recintos detectados y línea divisoria:** los espacios salen de la red, con opción a paño; pisos por área con subzonas | L |
+| 2.6 | **Ventanas, domos y canceles:** se cobran por pieza (un concepto por tipo y medida) y la matriz de subcontrato va por m²; ventana, cancel de fachada y cancel corredizo de piso a cadena son vanos sobre tramo; el cancel de baño es una pieza en el espacio baño; el domo es una pieza sobre la losa que deja su hueco; los conceptos se proponen por la bandeja aunque aún no tengan precio | M |
 | 2.5 | **Cimentación como red por nodos** en su nivel, con copia de la red de planta baja | L |
 
 ### Ola 3 · Pantalla
@@ -100,7 +101,8 @@ Orden: 1.1 y 1.3 en paralelo; 1.2 después de 1.1 (las zonas subdividen el nivel
 **Ola 1**
 Sin preguntas: resueltas el 2026-12-04 (cadenas en `3-historia/MODELO-DEL-CUANTIFICADOR.md` §15; claves y altas en `3-historia/MODELO-DEL-CUANTIFICADOR.md` §16).
 
-**Ola 2**
+**Ola 2 mezclada** (PRs 240–245; 2.6 en curso). Decisiones del 2026-12-07/08: la cimentación de las obras es una **losa de cimentación con contratrabes** bajo los muros (red por nodos copiada de PB). El muro de PB desplanta sobre la losa, sin cimiento ni cadena de desplante. Los otros tipos (cimiento, zapata corrida, cadena de desplante con BAP-01100 o BAP-03010 si es aparente, muro de concreto) se quedan para obras con cimiento corrido, y solo la contratrabe exige la losa. Al darle tipo a un tramo se crea su elemento y se escribe su cantidad. La esquina se cuenta una vez en todos los tipos. Un castillo intermedio no parte el muro salvo que se pida. Los muros viejos no se adoptan: se rehacen.
+
 Resueltas el 2026-12-07: en un nodo los muros se miden a ejes, de nodo a nodo, y la esquina se cuenta una sola vez (el otro muro recorta medio grosor para no duplicar volumen); un castillo resta su ancho del largo del muro (la mampostería no lo incluye, el castillo se paga aparte); el concepto de puerta y ventana sale del tipo de vano (P-1, V-2…) y se puede cambiar en un vano.
 
 **Ola 3**
