@@ -105,10 +105,10 @@ Sin preguntas: resueltas el 2026-12-04 (cadenas en `3-historia/MODELO-DEL-CUANTI
 
 Resueltas el 2026-12-07: en un nodo los muros se miden a ejes, de nodo a nodo, y la esquina se cuenta una sola vez (el otro muro recorta medio grosor para no duplicar volumen); un castillo resta su ancho del largo del muro (la mampostería no lo incluye, el castillo se paga aparte); el concepto de puerta y ventana sale del tipo de vano (P-1, V-2…) y se puede cambiar en un vano.
 
-**Ola 3**
-7. Losa (EJ-800) y zapata corrida (EJ-860) son un concepto con varias cosas adentro: ¿se quedan como elemento de un concepto o se parten?
-8. Los recorridos de instalaciones: ¿elementos independientes o parte del artefacto de la salida?
-9. Un elemento sin espacio hoy no escribe cantidad: ¿debe contar?
+**Ola 3** (resueltas el 2026-12-08)
+7. Losa (EJ-800) y zapata corrida (EJ-860) **se quedan como un elemento de un concepto** con varias cosas adentro; no se parten.
+8. Los recorridos de instalaciones **se autotrazan**: se indica dónde está la salida del mueble (artefacto de salida) y el recorrido sale con ella, ajustable a mano. Fase 3.3.
+9. Un elemento sin espacio **cuenta en el nivel**: si tiene nivel y su concepto tiene una sola actividad, se escribe ahí; si no, avisa en el reporte de lo colocado.
 
 **Ola 4**
 10. «Comprobar» contra un prototipo compartido: ¿el árbol propio de la obra se crea en la primera aceptación o se exige antes?
