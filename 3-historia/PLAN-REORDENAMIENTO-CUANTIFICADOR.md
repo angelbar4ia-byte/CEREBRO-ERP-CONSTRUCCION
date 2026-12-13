@@ -110,12 +110,14 @@ Resueltas el 2026-12-07: en un nodo los muros se miden a ejes, de nodo a nodo, y
 8. Los recorridos de instalaciones **se autotrazan**: se indica dónde está la salida del mueble (artefacto de salida) y el recorrido sale con ella, ajustable a mano. Fase 3.3.
 9. Un elemento sin espacio **cuenta en el nivel**: si tiene nivel y su concepto tiene una sola actividad, se escribe ahí; si no, avisa en el reporte de lo colocado.
 
-**Ola 4**
-10. «Comprobar» contra un prototipo compartido: ¿el árbol propio de la obra se crea en la primera aceptación o se exige antes?
-11. ¿Se retira la desviación con umbral que hoy se propone al medir?
-12. ¿La versión de prototipo es una copia completa o solo las diferencias?
-13. ¿Qué pasos de parte aplican en el escenario 5, y el prototipo se publica cuando todas sus partes estén autorizadas?
-14. ¿Una casa ya asignada deja de heredar los cambios de espacios del prototipo? (hoy la herencia llega a todas las obras)
+**Ola 3 cerrada** (2026-12-13): 3.1 paletas (PR 247), 3.3 salidas de instalaciones (PR 249) y 3.2 pestañas (PR 248, 250, 251, 252, 253, 254) mezcladas. Pendientes menores: «Losas del nivel» plegable; dónde viven «agregar concepto» y «cambiar unidad» (hoy en Árbol); retirar los «Usar como…» cuando Construir trace escalera, cimiento, zapata corrida y muro de concreto; ruteo de recorridos por muros; acabados de tipo de espacio como partidas.
+
+**Ola 4** (resueltas el 2026-12-13)
+10. «Comprobar» contra un prototipo compartido: el árbol propio de la obra **se crea en la primera aceptación**.
+11. La desviación con umbral al medir **se conserva**, además del resumen de diferencias al aceptar.
+12. La versión de prototipo es **una copia completa** de las cantidades, inmutable; la obra guarda de qué versión salió.
+13. En el escenario 5 el prototipo **se publica solo cuando todas sus partes estén autorizadas**.
+14. Una casa ya asignada **queda en la versión que tomó**: no hereda cambios posteriores de espacios del prototipo salvo que se actualice a mano.
 
 **Ya resueltas** (2026-12-04): la altura del muro (nivel o zona bajo losa, artefacto en barda y pretil); cimentación = nivel 0 y azotea = último + 1; se retira `enlace_ranura`.
 
