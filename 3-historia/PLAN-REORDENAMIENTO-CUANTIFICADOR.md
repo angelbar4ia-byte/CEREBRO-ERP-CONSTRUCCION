@@ -119,6 +119,8 @@ Resueltas el 2026-12-07: en un nodo los muros se miden a ejes, de nodo a nodo, y
 13. En el escenario 5 el prototipo **se publica solo cuando todas sus partes estén autorizadas**.
 14. Una casa ya asignada **queda en la versión que tomó**: no hereda cambios posteriores de espacios del prototipo salvo que se actualice a mano.
 
+**Ola 4 cerrada** (2026-12-13): 4.2 versiones de prototipo (PR 255, migración 185), 4.1 aceptación por parte con resumen de diferencias (PR 256, migraciones 179 y 186) y 4.3 escenario 5 (PR 257, migración 187) mezcladas. Ningún número de referencia cambió. Pendientes menores: pantalla de cotas por nivel del prototipo (la API existe); limpiar la maquinaria de «reapertura» de partes, hoy no-op; revisar si al publicar un prototipo nuevo el presupuesto v1 se copia tal cual o solo lo aceptado; el E2E `g-cuantificador` y los tests de biblioteca de elementos no toleran una BD reusada con datos de E2E.
+
 **Ya resueltas** (2026-12-04): la altura del muro (nivel o zona bajo losa, artefacto en barda y pretil); cimentación = nivel 0 y azotea = último + 1; se retira `enlace_ranura`.
 
 ## 5. Riesgos
