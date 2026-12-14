@@ -9,7 +9,7 @@ corte:      2026-12-14
 verificado: S0 cerrada con las respuestas del usuario; contra CONTROL-AVANCE main 62b52e57 (control de cambio 0049, cotización al cliente, Cuantificador D-659); nada construido
 ```
 
-**Estado:** S0 cerrada (2026-12-14, decisión D-660). **S1 construida y mezclada** (PR 268, migración 0198). S2 a S6 pendientes.
+**Estado:** S0 cerrada (2026-12-14, decisión D-660). **S1 y S2 construidas y mezcladas** (PR 268 y 269, migraciones 0198–0200). S3 a S6 pendientes.
 
 ## Qué se quiere
 Que el residente pueda pedir, desde el Cuantificador, un cambio o una ampliación de volúmenes del proyecto, y que lo autorizado:
@@ -111,3 +111,12 @@ S1 a S3 son el núcleo. S4 depende de cómo hoy se calculan insumos y compras. S
 - **Evidencia:** foto, plano marcado (el trazo de S2) y nota de texto. Foto exige subida de archivo (aún no existe; fase propia).
 - **Segundo aprobador por monto:** no por ahora.
 - **S2 lanzada** (captura desde el plano, modo «Solicitud»).
+
+## S2 construida (PR 269, migraciones 0199 y 0200)
+
+- **Modo «Solicitud»** en el Cuantificador, solo para el residente. Marca con polígono, rectángulo, línea o punto; las marcas caen en un **borrador** de la solicitud (uno por residente y obra) con su cantidad medida. Se envía a Control o se descarta.
+- **Una marca no es un trazo.** Vive en `solicitud_marca`, sin enlace de cuantificación: no llega a `aportes.py`, ni a `actividad_matriz`, ni a «Medido contra la base». Mide con la misma fórmula que un enlace y la escala vigente del plano. Línea sobre unidad de área = longitud × altura (3 m por defecto, editable).
+- **Total pedido** de «más cantidad» = (`cant_autorizada` o `cant_base`) + lo marcado, sin margen de tolerancia; se recalcula al enviar y al autorizar.
+- **Partes ya aceptadas:** la solicitud convive, avisa y no reabre.
+- **Referencia sin cambios.**
+- **Pendientes:** Control no ve aún el aviso de parte ni «Ver en el plano» en la bandeja (S2.5); la escala no se congela en la marca hasta enviar; aviso de parte sin E2E; altura de muro por defecto por confirmar.
