@@ -29,3 +29,14 @@ La pestaña **Presupuesto es el catálogo de conceptos guía para cuantificar**,
 
 ## Lo que se hace después
 Informe de lectura de la pestaña actual (en curso), luego propuesta por fases con esfuerzo y si mueve números de referencia.
+
+## Lo que ya existe (informe de lectura, 2026-12-14)
+- La pestaña actual es `panel-lateral/PestanaPresupuesto.tsx`: árbol nivel → etapa → concepto de la obra, medido contra la base, con casillas para elegir conceptos, diseño de prototipo, partes del presupuesto y «Revisar y enviar».
+- Los conceptos salen de las actividades de la obra (presupuesto del prototipo asignado), no del catálogo completo.
+- Elegir un concepto fija el tipo de medición solo por unidad (área, lineal, conteo).
+- **Falta:** un índice «concepto → elementos, artefactos, herramienta y unidad» y una vista que lo cruce con lo medido de la obra. Hoy esos vínculos están dispersos por módulo.
+
+## Artefacto visible (PR 272, sin migración)
+- Pestaña Artefacto en tres zonas: lista a la izquierda, elementos y conceptos con cantidad y fórmula al centro, parámetros a la derecha, con recálculo a la vista (endpoint de solo lectura `POST /muro-artefacto/composicion`, misma cuenta del dominio).
+- Rótulo «Trazando con: <artefacto> · versión · estado · nivel · etapa» en la paleta Construir; «Sin plantilla» en ámbar. El detalle del trazo muestra el artefacto y un bloque «Esto no cuenta».
+- Pendiente: a 1024 px el rótulo puede quedar tapado por el panel de opciones y la columna de parámetros se apila abajo.
