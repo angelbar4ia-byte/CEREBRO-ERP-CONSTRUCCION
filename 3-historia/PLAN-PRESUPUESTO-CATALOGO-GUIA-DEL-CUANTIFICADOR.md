@@ -52,3 +52,8 @@ Informe de lectura de la pestaña actual (en curso), luego propuesta por fases c
 - **P1 (lanzada):** pestaña Presupuesto como tabla desplegable (clave, descripción corta, unidad, cantidad; doble clic abre la matriz), maneras 1 y 2, crear o elegir concepto, reubicar paleta.
 - **P2:** manera 3 por elemento y versiones de concepto por cambio de parámetro.
 - **P3:** manera 4 por artefacto (nivel y conceptos que cuantifica) y catálogo de artefactos con familia.
+
+## Correcciones del usuario (2026-12-14, después de las respuestas)
+- **Concepto nuevo = solicitud de concepto.** Reemplaza «entra directo al catálogo». Se crea (clave propuesta, descripción, unidad, familia) y se manda a revisión de Control de obra, que autoriza (clave definitiva) o rechaza. Aplica a **residentes y a Costos**. Se reutiliza el patrón de solicitud (como la solicitud de cambio).
+- **Crear un elemento y relacionarlo a un concepto que no lo tiene:** es posible, pero es otra cosa; fuera de P1.
+- **«El catálogo» son los artefactos.** El panel derecho del Presupuesto muestra el listado de artefactos (clave, descripción, unidad, familia), como el listado de elementos. Seleccionar uno lo fija como artefacto activo; la manera 4 completa es fase siguiente si no cabe en P1.
