@@ -103,3 +103,11 @@ S1 a S3 son el núcleo. S4 depende de cómo hoy se calculan insumos y compras. S
 - **Referencia sin cambios.** Tolerancia libre sin tocar (S3).
 - **Pendientes de decisión:** autorización parcial por línea (hoy es todo o nada); quién da precio a lo fuera de catálogo; evidencia (hoy referencia en texto); segundo aprobador por monto.
 - **Latente, no de S1:** `ErrorDeControlDeCambio` no tiene handler, así que `POST /obras/{id}/controles-cambio` con datos inválidos responde 500 en vez de 422.
+
+## Respuestas del usuario tras S1 (2026-12-14)
+
+- **Autorización parcial: sí, por línea.** Control autoriza o rechaza cada línea; la solicitud queda parcial. Fase nueva (S3 o previa a ella).
+- **Precio de lo fuera de catálogo:** lo pone Control de obra al autorizar; el estimado del residente es solo referencia.
+- **Evidencia:** foto, plano marcado (el trazo de S2) y nota de texto. Foto exige subida de archivo (aún no existe; fase propia).
+- **Segundo aprobador por monto:** no por ahora.
+- **S2 lanzada** (captura desde el plano, modo «Solicitud»).
