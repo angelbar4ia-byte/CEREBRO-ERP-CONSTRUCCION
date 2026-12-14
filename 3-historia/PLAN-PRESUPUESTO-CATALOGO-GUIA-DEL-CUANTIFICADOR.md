@@ -1,0 +1,31 @@
+# Plan: la pestaña Presupuesto como catálogo de conceptos guía para cuantificar
+
+```
+órgano:     plan de la pestaña Presupuesto del Cuantificador como catálogo guía de conceptos
+capa:       III — Historia
+pregunta:   ¿cómo se ve y cómo se usa la pestaña Presupuesto para elegir qué medir y desde dónde se traza?
+tiempo:     se planeó así
+corte:      2026-12-14
+verificado: pedido literal del usuario; pendiente informe de lectura de la pestaña actual y confirmar dos choques con D-659 (abajo); nada construido
+```
+
+**Estado:** especificación recibida del usuario. Sin construir. Falta el informe de lo que es hoy la pestaña.
+
+## Qué pide el usuario
+La pestaña **Presupuesto es el catálogo de conceptos guía para cuantificar**, no una vista de artefactos.
+
+**Tabla desplegable** con las columnas: clave, descripción corta, unidad y cantidad. **Doble clic** en un concepto muestra el siguiente nivel de su matriz.
+
+## Cuatro maneras de medir
+1. **Directa por concepto.** Se selecciona el concepto en la tabla y se traza con las herramientas de medir. Si no hay concepto seleccionado, se puede crear un concepto o elegir uno existente del catálogo. Al medir **se crea además un elemento**.
+2. **Por matriz.** Igual que la 1, pero sobre una matriz: doble clic en un concepto para abrir su matriz, se elige la fila y se traza.
+3. **Por elemento.** En la pestaña Elemento se elige el elemento a trazar, se cambia de pestaña, se selecciona el concepto (o con doble clic la matriz a medir) y se traza sobre el plano.
+4. **Por artefacto.** Se elige el artefacto a trazar y se traza directo en el plano. El artefacto identifica el nivel del plano y los conceptos que cuantifica, así que **cambia las cantidades en el presupuesto** sin más pasos.
+
+## Choques con lo ya decidido (por confirmar)
+- **D-659: «trazo simple va directo a la cantidad».** La manera 1 dice que al medir se crea además un elemento. Confirmar si ese elemento es siempre, o solo cuando se crea un concepto nuevo.
+- **Control de obra asigna claves y autoriza conceptos por bandeja; no se inventan.** La manera 1 permite «crear un concepto». Confirmar que lo creado queda como propuesta en la bandeja de Control de obra y no entra al catálogo hasta que lo autorice.
+- **El artefacto sí cambia cantidades** (aclarado por el usuario): sus elementos y conceptos aportan cantidad real al presupuesto.
+
+## Lo que se hace después
+Informe de lectura de la pestaña actual (en curso), luego propuesta por fases con esfuerzo y si mueve números de referencia.
