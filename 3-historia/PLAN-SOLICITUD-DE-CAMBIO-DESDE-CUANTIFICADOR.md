@@ -6,10 +6,10 @@ capa:       III — Historia
 pregunta:   ¿cómo pide el residente más volumen o una ampliación, quién la autoriza y qué genera para compras y para el ERP?
 tiempo:     se planeó así
 corte:      2026-12-14
-verificado: borrador contra CONTROL-AVANCE main 62b52e57 (control de cambio 0049, cotización al cliente, Cuantificador D-659); nada construido
+verificado: S0 cerrada con las respuestas del usuario; contra CONTROL-AVANCE main 62b52e57 (control de cambio 0049, cotización al cliente, Cuantificador D-659); nada construido
 ```
 
-**Estado:** BORRADOR (2026-12-14). Nada de esto se ha construido. Se aprueba por fases.
+**Estado:** S0 cerrada (2026-12-14, decisión D-660). S1 lista para lanzar. Nada construido todavía.
 
 ## Qué se quiere
 Que el residente pueda pedir, desde el Cuantificador, un cambio o una ampliación de volúmenes del proyecto, y que lo autorizado:
@@ -17,11 +17,17 @@ Que el residente pueda pedir, desde el Cuantificador, un cambio o una ampliació
 2. genere la **ingeniería de lo nuevo para compras**,
 3. entre al ERP lo que hoy no tiene control (cambios y extraordinarios que se manejan fuera).
 
-## Decisiones del usuario (2026-12-14)
-- **Alcance: todo.** Más cantidad de lo existente, partidas nuevas del catálogo, trabajo fuera de catálogo, sustituciones y **ampliación de construcción** (m² nuevos).
+## Decisiones del usuario (2026-12-14, D-660)
+- **Alcance: todo.** Más cantidad de lo existente, partidas nuevas del catálogo, trabajo fuera de catálogo, sustituciones y **ampliación de construcción**.
+- **La solicitud es el SOV de obra.** Hoy un cambio se hace con un SOV (D-557 a D-559: lo llena el residente, `PRESUPUESTO.tipo = sov` con `causa_ajuste`; al llegar a Control de obra o Costos se hace el control de cambio). Ahora el SOV **lleva ingeniería** y es la solicitud; **al autorizarse se convierte en control de cambio.**
+- **Causas:** las del control de cambio (nueve causas, `CausaRaiz`): mejora o necesidad de proyecto, cambio o petición del cliente, error de ejecución, omisión de proyecto o de presupuesto, etc. Quién paga sigue las reglas de D-559 (mejora: la empresa; error de ejecución: el contratista).
 - **Captura: ambas.** Trazar o medir sobre el plano en modo «Solicitud», o teclear la cantidad adicional por concepto.
-- **El proyecto no cambia hasta autorizar.** `cant_base` sigue siendo la cantidad del proyecto y no se falsea; al autorizar se sube el techo (`cant_autorizada`) o se da de alta lo nuevo.
-- **Autoriza Control de obra, con causa e impacto.** Mismo par que hoy: el residente pide, Control autoriza y captura la orden de cambio.
+- **El proyecto no cambia hasta autorizar.** `cant_base` no se falsea; al autorizar se sube `cant_autorizada` o se da de alta lo nuevo.
+- **Toda diferencia con el proyecto pasa por solicitud.** No hay tolerancia libre: el 20 % por obra (`tolerancia_extra_pct`) deja de ser un margen sin permiso. Cómo se retira (valor 0 por defecto, migración y CHECK) se resuelve en S3, no en S1.
+- **Autoriza Control de obra, con causa e impacto.**
+- **Ingeniería para compras: dos salidas.** Lista de insumos de lo adicional y requisición por proveedor.
+- **Ampliación = extensión de la misma obra** (etapa o nivel nuevo en su árbol), con su causa; no es una obra aparte.
+- **ERP externo.** El sistema que hoy no tiene control es **externo y el usuario no puede modificarlo.** ObraCtrl **entrega** datos (exportación o archivo); no escribe en él ni depende de él.
 
 ## Lo que ya existe y se reutiliza
 - **Control de cambio** (migración 0049, `domain/obras/control_cambio.py`, `gestionar_control_cambio.py`, `/control-cambio`): cuatro tipos (`extra_catalogo`, `fuera_catalogo`, `sustitucion`, `alta_catalogo`), solicitar (residente) y resolver (Control), con efecto al autorizar y orden de cambio obligatoria. Tolerancia por obra (`tolerancia_extra_pct`, hoy 20 %).
@@ -55,9 +61,9 @@ Que el residente pueda pedir, desde el Cuantificador, un cambio o una ampliació
 | S1 | Solicitud con líneas tecleadas: tablas de encabezado y líneas, endpoints, pantalla del residente y de Control; reusa `ResolverControlDeCambio` | M |
 | S2 | Captura desde el plano (modo «Solicitud»): capa de trazos de solicitud, cantidades por `aportes.py`, vista de diferencia | L |
 | S3 | Autorización con efecto completo, causa e impacto, rastro; reglas de tolerancia y de partes ya autorizadas | M |
-| S4 | **Ingeniería de la diferencia para compras:** insumos y materiales del delta autorizado, lista de compras / requisición | M |
-| S5 | **Ampliación de construcción:** cuantificar los m² nuevos (árbol propio o versión), presupuesto de la ampliación y cotización al cliente (precio por m² pactado) | L |
-| S6 | **Entrada al ERP de lo que hoy no tiene control:** puente con la app de extraordinarios (B-107, B-111) | por definir |
+| S4 | **Ingeniería de la diferencia para compras:** lista de insumos del delta autorizado y requisición por proveedor | M |
+| S5 | **Ampliación de construcción:** cuantificar los m² nuevos como extensión del árbol de la misma obra (etapa o nivel nuevo), su presupuesto y, si la causa es petición del cliente, su cotización al precio por m² pactado | L |
+| S6 | **Entrega al ERP externo:** exportación de lo autorizado en un formato acordado con quien lo opera; solo salida | S |
 
 S1 a S3 son el núcleo. S4 depende de cómo hoy se calculan insumos y compras. S5 y S6 se deciden después de S1.
 
@@ -68,11 +74,22 @@ S1 a S3 son el núcleo. S4 depende de cómo hoy se calculan insumos y compras. S
 - Si cambia un número de la prueba de referencia, se entrega tabla de diferencias y el usuario la aprueba antes de mezclar.
 - Las pruebas no se saltan ni se ponen en cuarentena.
 
-## Preguntas abiertas
-1. **Ingeniería para compras:** ¿qué producto debe salir? ¿Lista de insumos del delta, requisición por proveedor, o la matriz completa de ingeniería? ¿Hoy cómo se hace la compra de un extraordinario?
-2. **El ERP sin control:** ¿se refiere a la app de extraordinarios (OT, subcontratos) o a otro sistema? ¿Se reemplaza o se conecta?
-3. **Ampliación:** ¿una ampliación es una obra aparte (árbol propio) o una extensión de la obra existente? ¿Siempre cotiza al cliente por m² pactado?
-4. **Tolerancia:** ¿el residente puede subir cantidad dentro de la tolerancia (20 %) sin solicitud, como hoy, o toda diferencia con el proyecto pasa por solicitud?
-5. **Montos:** ¿sobre cierto impacto se pide un segundo aprobador (superintendente o dirección)?
-6. **Evidencia:** ¿qué debe adjuntar el residente (foto, plano marcado, nota)?
-7. **Partes ya autorizadas:** si el residente pide más cantidad de una parte ya aceptada, ¿la solicitud la reabre o convive con ella?
+## S1 lista para lanzar: solicitud con líneas tecleadas
+**Objetivo:** que el residente cree una solicitud (SOV de obra) con varias líneas tecleadas, la envíe, y que Control de obra la vea, la autorice o la rechace con el efecto que ya existe. Sin plano todavía (eso es S2).
+
+**Alcance de S1**
+- **Modelo:** encabezado de solicitud (obra, nivel y etapa opcionales, causa, motivo, quién pide, estatus) y **líneas** (tipo: `extra_catalogo`, `alta_catalogo`, `fuera_catalogo`, `sustitucion`; concepto o actividad; cantidad solicitada; unidad; justificación; adjunto opcional). Una solicitud agrupa varias líneas; hoy cada control de cambio es una sola. Decidir con el código si la solicitud **envuelve** los controles de cambio existentes o los **reemplaza** (el agente propone y justifica; no rompe `/control-cambio` ni las comprobaciones de excedente).
+- **Flujo:** el residente solicita; Control de obra autoriza o rechaza y captura causa, impacto y orden de cambio; **al autorizar se aplica el efecto de siempre** (subir `cant_autorizada`, dar de alta, sustituir) con el mismo caso de uso `ResolverControlDeCambio`. El rechazo guarda el rastro.
+- **Reglas:** `cant_base` no se toca; las cantidades de actividades solo se escriben por los caminos que ya existen (el Cuantificador por `aportes.py`); no se inventan conceptos ni claves: un trabajo fuera de catálogo se pide con descripción y Control lo da de alta por la bandeja.
+- **Pantallas:** el residente crea y ve sus solicitudes; Control de obra ve la bandeja de solicitudes por atender, con el detalle por línea. Reusar los patrones de la pantalla de control de cambio actual.
+- **Permisos:** solo el residente solicita; solo Control de obra autoriza (RLS como las demás tablas de obra).
+- **Fuera de S1:** captura desde el plano (S2), cálculo de ingeniería y compras (S4), ampliación (S5), exportación al ERP (S6), retiro de la tolerancia libre (S3).
+- **No cambian números de la prueba de referencia.** Si cambian, se entrega tabla de diferencias.
+- **Verificación:** la de siempre (ruff, lint-imports, pytest completo con RLS, contrato y compatibilidad, tsc, eslint, vitest, E2E nuevo ×10, 6 checks de CI).
+
+## Preguntas abiertas (no bloquean S1)
+1. **Evidencia:** ¿qué debe adjuntar el residente (foto, plano marcado, nota)?
+2. **Montos:** ¿sobre cierto impacto se pide un segundo aprobador (superintendente o dirección)?
+3. **Partes ya autorizadas:** si el residente pide más cantidad de una parte ya aceptada, ¿la solicitud la reabre o convive con ella? (se decide en S2).
+4. **Formato hacia el ERP externo:** ¿qué formato recibe (hoja de cálculo, CSV, API)? (se decide en S6).
+5. **Retiro de la tolerancia libre:** ¿qué pasa con lo ya programado que hoy cabe dentro del 20 %? (se decide en S3).
