@@ -9,7 +9,7 @@ corte:      2026-12-14
 verificado: S0 cerrada con las respuestas del usuario; contra CONTROL-AVANCE main 62b52e57 (control de cambio 0049, cotización al cliente, Cuantificador D-659); nada construido
 ```
 
-**Estado:** S0 cerrada (2026-12-14, decisión D-660). **S1 y S2 construidas y mezcladas** (PR 268 y 269, migraciones 0198–0200). S3 a S6 pendientes.
+**Estado:** S0 cerrada (2026-12-14, decisión D-660). **S1, S2 y S2.5 construidas y mezcladas** (PR 268, 269 y 270, migraciones 0198–0202). S3 a S6 pendientes.
 
 ## Qué se quiere
 Que el residente pueda pedir, desde el Cuantificador, un cambio o una ampliación de volúmenes del proyecto, y que lo autorizado:
@@ -120,3 +120,14 @@ S1 a S3 son el núcleo. S4 depende de cómo hoy se calculan insumos y compras. S
 - **Partes ya aceptadas:** la solicitud convive, avisa y no reabre.
 - **Referencia sin cambios.**
 - **Pendientes:** Control no ve aún el aviso de parte ni «Ver en el plano» en la bandeja (S2.5); la escala no se congela en la marca hasta enviar; aviso de parte sin E2E; altura de muro por defecto por confirmar.
+
+## S2.5 y autorización parcial por línea (PR 270, migraciones 0201 y 0202)
+
+- **Parcial por línea:** Control autoriza o rechaza cada línea (rechazo con nota). El estatus de la solicitud se deriva: autorizada, rechazada o `parcial`. Solo las líneas autorizadas abren control de cambio, en una sola transacción. `cant_base` no se toca.
+- **Causa, impacto y orden de cambio van por solicitud**, no por línea; se exigen solo si se autoriza algo. Una sola OC documenta la autorización.
+- **Precio de lo fuera de catálogo:** lo fija Control al autorizar la línea (debe ser mayor que 0) y pasa a ser el `precio_destajo` de la actividad. La estimación del residente es solo referencia.
+- **Bandeja de Control:** pestaña «Parciales», diálogo de decisión por línea, aviso de parte ya aceptada (en toda línea que toque una parte aceptada) y «Ver en el plano» (marcas en solo lectura).
+- **`/controles-cambio`** con datos inválidos responde 422 (antes 500).
+- **Referencia sin cambios.**
+- **Riesgos:** el down de 0202 pierde el detalle por línea; `/resolver` sin precio en una línea fuera de catálogo responde 422 (revisar clientes externos); una solicitud resuelta no se vuelve a dividir.
+- **Preguntas abiertas:** causa u orden de cambio por línea; si el aviso de parte debe limitarse a líneas con origen en el plano.
