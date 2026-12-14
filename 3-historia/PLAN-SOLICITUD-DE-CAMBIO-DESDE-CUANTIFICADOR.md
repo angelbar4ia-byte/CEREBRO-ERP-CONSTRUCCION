@@ -9,7 +9,7 @@ corte:      2026-12-14
 verificado: S0 cerrada con las respuestas del usuario; contra CONTROL-AVANCE main 62b52e57 (control de cambio 0049, cotización al cliente, Cuantificador D-659); nada construido
 ```
 
-**Estado:** S0 cerrada (2026-12-14, decisión D-660). S1 lista para lanzar. Nada construido todavía.
+**Estado:** S0 cerrada (2026-12-14, decisión D-660). **S1 construida y mezclada** (PR 268, migración 0198). S2 a S6 pendientes.
 
 ## Qué se quiere
 Que el residente pueda pedir, desde el Cuantificador, un cambio o una ampliación de volúmenes del proyecto, y que lo autorizado:
@@ -93,3 +93,13 @@ S1 a S3 son el núcleo. S4 depende de cómo hoy se calculan insumos y compras. S
 3. **Partes ya autorizadas:** si el residente pide más cantidad de una parte ya aceptada, ¿la solicitud la reabre o convive con ella? (se decide en S2).
 4. **Formato hacia el ERP externo:** ¿qué formato recibe (hoja de cálculo, CSV, API)? (se decide en S6).
 5. **Retiro de la tolerancia libre:** ¿qué pasa con lo ya programado que hoy cabe dentro del 20 %? (se decide en S3).
+
+## S1 construida (PR 268, migración 0198)
+
+- **Envuelve, no reemplaza.** La solicitud (`solicitud_cambio` + `solicitud_cambio_linea`) queda encima del control de cambio. Al autorizar, el servidor abre un control de cambio por tipo de línea y los resuelve con `ResolverControlDeCambio` en una sola transacción: si uno falla, no queda nada aplicado. `control_cambio.solicitud_cambio_id` enlaza cada control con su solicitud. `cant_base` no se toca.
+- **Reglas:** solo el residente solicita; Control de obra y el Super intendente autorizan o rechazan. Autorizar exige causa, impacto y orden de cambio; rechazar exige nota (CHECK en la base). Causa en dos niveles: el residente propone, Control confirma o corrige. «Más cantidad» es el total que se necesita (el techo nuevo), no la diferencia.
+- **Fuera de catálogo:** se da de alta sin clave ni concepto, con precio 0 o el estimado del residente. Control arma su precio por el camino de siempre.
+- **Pantalla** `/solicitudes-cambio` («Solicitud de cambio») para residente y Control. Sin pantalla móvil.
+- **Referencia sin cambios.** Tolerancia libre sin tocar (S3).
+- **Pendientes de decisión:** autorización parcial por línea (hoy es todo o nada); quién da precio a lo fuera de catálogo; evidencia (hoy referencia en texto); segundo aprobador por monto.
+- **Latente, no de S1:** `ErrorDeControlDeCambio` no tiene handler, así que `POST /obras/{id}/controles-cambio` con datos inválidos responde 500 en vez de 422.
