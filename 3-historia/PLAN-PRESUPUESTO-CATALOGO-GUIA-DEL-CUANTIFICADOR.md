@@ -40,3 +40,15 @@ Informe de lectura de la pestaña actual (en curso), luego propuesta por fases c
 - Pestaña Artefacto en tres zonas: lista a la izquierda, elementos y conceptos con cantidad y fórmula al centro, parámetros a la derecha, con recálculo a la vista (endpoint de solo lectura `POST /muro-artefacto/composicion`, misma cuenta del dominio).
 - Rótulo «Trazando con: <artefacto> · versión · estado · nivel · etapa» en la paleta Construir; «Sin plantilla» en ámbar. El detalle del trazo muestra el artefacto y un bloque «Esto no cuenta».
 - Pendiente: a 1024 px el rótulo puede quedar tapado por el panel de opciones y la columna de parámetros se apila abajo.
+
+## Respuestas del usuario (2026-12-14)
+- **Elemento al medir:** solo si se crea un concepto nuevo. Medir un concepto existente va directo a la cantidad (D-659).
+- **Qué es cada cosa:** el **concepto** es la descripción y utilización de un **elemento** en un presupuesto. El **elemento** es cómo está compuesto un concepto y puede tener variaciones o parámetros. **Cada cambio de parámetro genera una versión nueva del concepto.**
+- **Concepto nuevo:** entra directo al catálogo, sin bandeja de Control de obra. Cambia lo anterior («no se inventan; Control autoriza»): queda como decisión del usuario. Las claves las captura quien crea (no se inventan automáticas); duplicados validados.
+- **Rótulo «Trazando con»:** se reubica la paleta de construcción para que no la tape el panel de opciones; el rótulo va en esa paleta.
+- **Catálogo:** clave, descripción, unidad, familia (conceptos y, después, artefactos).
+
+## Fases
+- **P1 (lanzada):** pestaña Presupuesto como tabla desplegable (clave, descripción corta, unidad, cantidad; doble clic abre la matriz), maneras 1 y 2, crear o elegir concepto, reubicar paleta.
+- **P2:** manera 3 por elemento y versiones de concepto por cambio de parámetro.
+- **P3:** manera 4 por artefacto (nivel y conceptos que cuantifica) y catálogo de artefactos con familia.
