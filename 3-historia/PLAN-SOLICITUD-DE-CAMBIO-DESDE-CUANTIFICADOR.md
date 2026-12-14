@@ -9,7 +9,7 @@ corte:      2026-12-14
 verificado: S0 cerrada con las respuestas del usuario; contra CONTROL-AVANCE main 62b52e57 (control de cambio 0049, cotización al cliente, Cuantificador D-659); nada construido
 ```
 
-**Estado:** S0 cerrada (2026-12-14, decisión D-660). **S1, S2 y S2.5 construidas y mezcladas** (PR 268, 269 y 270, migraciones 0198–0202). S3 a S6 pendientes.
+**Estado:** S0 cerrada (2026-12-14, decisión D-660). **S1, S2, S2.5 y S3 construidas y mezcladas** (PR 268 a 271, migraciones 0198–0203). S4 a S6 pendientes.
 
 ## Qué se quiere
 Que el residente pueda pedir, desde el Cuantificador, un cambio o una ampliación de volúmenes del proyecto, y que lo autorizado:
@@ -131,3 +131,13 @@ S1 a S3 son el núcleo. S4 depende de cómo hoy se calculan insumos y compras. S
 - **Referencia sin cambios.**
 - **Riesgos:** el down de 0202 pierde el detalle por línea; `/resolver` sin precio en una línea fuera de catálogo responde 422 (revisar clientes externos); una solicitud resuelta no se vuelve a dividir.
 - **Preguntas abiertas:** causa u orden de cambio por línea; si el aviso de parte debe limitarse a líneas con origen en el plano.
+
+## S3 construida: retiro de la tolerancia libre (PR 271, migración 0203)
+
+- **Techo de lo programable** = `cant_autorizada ?? cant_base`. Ya no hay margen del 20 %. Programar más exige una solicitud autorizada; el error remite a «Solicitud de cambio».
+- **Lo ya programado dentro del 20 %** no se borra: queda en `actividad.cant_programada_respetada` (techo congelado). Un trigger impide que crezca, la encoge si se programa menos y la apaga cuando cabe en el proyecto o en lo autorizado. La pantalla lo marca «Por regularizar». No se inventa `cant_autorizada`. (Resuelve la pregunta abierta 5.)
+- **Columnas de tolerancia** (`obra.tolerancia_extra_pct`, `actividad.tolerancia_pct`) quedan en 0 y sin efecto; se quitan en una migración posterior cuando se mueva `publicado.json`.
+- `CapturarAvance` ahora respeta `cant_autorizada`. Cancelar una actividad ya no congela lo programado sobre el techo: el sobrante queda como excedente que Control decide.
+- Auditoría de solo lectura: `database/scripts/auditar_sobre_el_proyecto.sql`. **Correrla en la base real antes de aplicar la 0203.**
+- Móvil offline no valida contra el techo (no sincroniza `cant_autorizada`); la frontera es el servidor y el CHECK.
+- **Referencia sin cambios.**
