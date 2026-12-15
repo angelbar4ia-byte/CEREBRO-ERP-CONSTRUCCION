@@ -9,7 +9,7 @@ corte:      2026-12-14
 verificado: pedido literal del usuario; pendiente informe de lectura de la pestaña actual y confirmar dos choques con D-659 (abajo); nada construido
 ```
 
-**Estado:** especificación recibida del usuario. Sin construir. Falta el informe de lo que es hoy la pestaña.
+**Estado:** P1 construida y mezclada (PR 273, migración 0204). P2 y P3 pendientes.
 
 ## Qué pide el usuario
 La pestaña **Presupuesto es el catálogo de conceptos guía para cuantificar**, no una vista de artefactos.
@@ -57,3 +57,11 @@ Informe de lectura de la pestaña actual (en curso), luego propuesta por fases c
 - **Concepto nuevo = solicitud de concepto.** Reemplaza «entra directo al catálogo». Se crea (clave propuesta, descripción, unidad, familia) y se manda a revisión de Control de obra, que autoriza (clave definitiva) o rechaza. Aplica a **residentes y a Costos**. Se reutiliza el patrón de solicitud (como la solicitud de cambio).
 - **Crear un elemento y relacionarlo a un concepto que no lo tiene:** es posible, pero es otra cosa; fuera de P1.
 - **«El catálogo» son los artefactos.** El panel derecho del Presupuesto muestra el listado de artefactos (clave, descripción, unidad, familia), como el listado de elementos. Seleccionar uno lo fija como artefacto activo; la manera 4 completa es fase siguiente si no cabe en P1.
+
+## P1 construida (PR 273, migración 0204)
+- **Tabla desplegable** en Presupuesto: clave, descripción corta, unidad, cantidad; doble clic en la descripción abre la matriz. Insignias «Solicitud» y «Rechazado».
+- **Medir sin concepto elegido:** «Crear concepto» o «Elegir uno existente» (busca en el catálogo completo; si la obra no lo tiene, se le pone su partida sin cantidad).
+- **Crear concepto = solicitud de concepto.** Reusa la bandeja `propuesta_de_estructura` (clase concepto_nuevo): clave propuesta, descripción, unidad, familia; valida duplicados; solo Control de obra decide. La partida nace sin concepto, ligada a la solicitud (`actividad.propuesta_concepto_id`), se mide con clave provisional y al autorizar toma el concepto y conserva lo medido.
+- **Panel derecho:** listado de artefactos (hoy plantillas de muro); elegir uno fija «Trazando con». La paleta Construir se reubica a 1024 px para no taparse.
+- **Referencia sin cambios.**
+- **Pendientes:** qué hacer con la partida de una solicitud rechazada (reasignar o borrar); las plantillas no tienen clave, unidad ni familia propias (catálogo de artefactos real = P3); a 1024 px el lienzo queda estrecho; supervisor y super intendente no pueden solicitar conceptos; «poner un concepto del catálogo en la obra» está abierto a todos los roles que trazan (decidir si se limita a Control/Costos).
