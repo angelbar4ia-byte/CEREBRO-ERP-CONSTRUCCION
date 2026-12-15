@@ -1,0 +1,49 @@
+# Notas para futuras ramas: estado, convenciones y puntos de choque
+
+```
+órgano:     notas operativas para abrir ramas nuevas sin chocar con lo ya mezclado
+capa:       III — Historia
+pregunta:   ¿en qué estado quedó el código, qué números y puertos están tomados y dónde chocan las ramas?
+tiempo:     se escribió así
+corte:      2026-12-15
+verificado: contra CONTROL-AVANCE main 01398a07 (PR 273) y las ramas y worktrees locales; sin cambios sin guardar en ningún worktree
+```
+
+## Estado al corte
+- **CONTROL-AVANCE main = 01398a07** (PR 273). No hay PR abiertos. Todo lo de este bloque de trabajo está mezclado.
+- **Última migración: 0204.** La siguiente libre es **0205**. Antes de crear una, ejecuta `ls database/migrations` en main actualizado.
+- **Mezclados desde el reordenamiento:** PR 258 a 267 (reordenamiento y pendientes menores), 268 (solicitud S1, migr. 0198), 269 (S2, 0199–0200), 270 (S2.5 y parcial por línea, 0201–0202), 271 (S3 sin tolerancia libre, 0203), 272 (artefacto visible, sin migración), 273 (Presupuesto guía P1, 0204).
+- **Supabase de pruebas:** pendientes de aplicar **0175 a 0204**. Lo corre el usuario desde Git Bash (respaldo antes de migrar; antes de la 0203 correr `database/scripts/auditar_sobre_el_proyecto.sql`). Nunca pegar la contraseña en el chat; si se pegó, cambiarla.
+- **Planes vivos:** `PLAN-SOLICITUD-DE-CAMBIO-DESDE-CUANTIFICADOR.md` (S1 a S3 hechas; faltan S4 compras, S5 ampliación, S6 ERP externo, foto) y `PLAN-PRESUPUESTO-CATALOGO-GUIA-DEL-CUANTIFICADOR.md` (P1 hecha; P2 por elemento y versiones, P3 por artefacto y catálogo de artefactos).
+
+## Cómo abrir una rama nueva sin chocar
+1. `git fetch` y partir siempre de `origin/main` actualizado. main no corre CI al empujar: la CI corre en el PR.
+2. Un worktree por rama en `.claude/worktrees/<nombre>`, con su propio Postgres (`/var/lib/pg-<nombre>`) y puertos propios (ver abajo).
+3. **Número de migración:** tomar el siguiente libre justo antes de abrir el PR; si otra rama mezcló una migración primero, renumerar al rebasar. Cada migración lleva su `down` probado arriba/abajo/arriba.
+4. **openapi.json y cliente Orval:** se regeneran, no se editan a mano. Tras rebasar contra main, regenerar de nuevo (es el choque más frecuente).
+5. **No correr pytest, vitest y Playwright a la vez.** Usar una base distinta para pytest que para los E2E (la semilla de E2E ensucia la base y rompe pruebas de conteo).
+6. PR por `gh api repos/angelbar4ia-byte/CONTROL-AVANCE/pulls` (gh pr create falla). Merge squash con `sha=<head>` cuando los 6 checks estén en verde y `mergeable_state` sea `clean`. Cerebro: merge normal (`merge`), verificador `python3 2-operacion/verificar-cerebro.py .`.
+7. Las fases que cambian números de referencia (`backend/tests/referencia`) necesitan tabla [Δ] aprobada por el usuario antes de mezclar.
+
+## Archivos donde chocan las ramas
+- `openapi/openapi.json` y el cliente Orval generado.
+- `frontend/src/cuantificador/Cuantificador.tsx` (muy grande; casi toda fase de pantalla lo toca), `panel-lateral/PestanaPresupuesto.tsx`, `PieDeConstruir.tsx`, `elementos/PantallaDeArtefacto.tsx`.
+- `frontend/e2e/infraestructura.ts`: cada spec reserva un rango de datos de semilla; reservar el rango propio y no reutilizar (artefacto visible reservó el de castillos 31.0).
+- `backend/.../cargas_sql._REFERENCIAS_EXTERNAS`: toda FK nueva sin cascada hacia `eliminar` debe registrarse ahí o falla `test_referencias_externas_cubre_toda_fk_sin_cascada_hacia_eliminar`.
+- `backend/.../main.py` (handlers de errores de dominio) y `gestionar_control_cambio.py` (`resolver_en_transaccion`).
+- Propuestas de estructura (`propuesta_de_estructura`): la solicitud de concepto reutiliza esa bandeja; no crear una paralela.
+- Cerebro: `MEMORIA.md` línea 9, `4-direccion/ESTADO.md` línea 114 e `INDICE.md` línea 253 llevan el conteo de decisiones; cambian juntas.
+
+## Puertos y bases ya usados (no reutilizar a la vez)
+Postgres/API/web por rama: S1 5473/8473, S2 5474/8474, S2.5 5475/8475, S3 5476/8476, artefacto visible 5477/8477/5478, Presupuesto guía 5478/8478/5479. Siguiente libre sugerido: **5480/8480/5481**.
+
+## Limpieza pendiente (no hecha, pide OK)
+- 19 worktrees locales de ramas ya mezcladas en `.claude/worktrees/` (reord-*, solicitud-s*, artefacto-visible, presupuesto-guia, pg-base) y ~36 carpetas `/var/lib/pg-*`. Ningún worktree tiene cambios sin guardar. Borrarlos libera disco y evita confusión; no afecta a main.
+- Ramas remotas viejas en origin (ci/*, feat/arbol-*, feat/cuantificador-*, fase-*, etc.) ya mezcladas por squash: parecen «por delante» pero no lo están. No borrar sin revisar con el usuario.
+- **Cerebro: PR 29 a 32 abiertos desde noviembre** (D-631 «+ Destajo y + Cuadrilla», D-632 vanos completos, D-633 conversión del enlace y formas y puntos), en estado `unstable`. Revisar si ya están absorbidos antes de mezclarlos o cerrarlos; no mezclar a ciegas porque pueden chocar con el conteo de decisiones.
+
+## Decisiones recientes del usuario que condicionan lo siguiente
+- Control de obra autoriza; el concepto nuevo es **solicitud de concepto** (residentes y Costos), no alta directa.
+- El **artefacto sí cambia cantidades**; el catálogo guía son los artefactos (clave, descripción, unidad, familia); crear un elemento y relacionarlo a un concepto sin elemento es otra fase.
+- Toda diferencia con el proyecto pasa por solicitud (sin tolerancia libre; lo ya programado se respeta como «por regularizar»).
+- Preguntas abiertas: qué hacer con la partida de una solicitud de concepto rechazada; si «poner un concepto del catálogo en la obra» se limita a Control/Costos; si supervisor y super intendente pueden solicitar conceptos; formato del ERP externo (S6); foto y evidencia.
