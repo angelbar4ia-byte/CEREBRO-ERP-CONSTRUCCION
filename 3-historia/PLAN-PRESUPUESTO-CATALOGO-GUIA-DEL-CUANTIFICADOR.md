@@ -9,7 +9,7 @@ corte:      2026-12-14
 verificado: pedido literal del usuario; pendiente informe de lectura de la pestaña actual y confirmar dos choques con D-659 (abajo); nada construido
 ```
 
-**Estado:** P1 construida y mezclada (PR 273, migración 0204). P2 y P3 pendientes.
+**Estado:** P1, P2 y P3 construidas y mezcladas (PR 273 migr. 0204; PR 274 migr. 0205; PR 275 migr. 0206).
 
 ## Qué pide el usuario
 La pestaña **Presupuesto es el catálogo de conceptos guía para cuantificar**, no una vista de artefactos.
@@ -65,3 +65,9 @@ Informe de lectura de la pestaña actual (en curso), luego propuesta por fases c
 - **Panel derecho:** listado de artefactos (hoy plantillas de muro); elegir uno fija «Trazando con». La paleta Construir se reubica a 1024 px para no taparse.
 - **Referencia sin cambios.**
 - **Pendientes:** qué hacer con la partida de una solicitud rechazada (reasignar o borrar); las plantillas no tienen clave, unidad ni familia propias (catálogo de artefactos real = P3); a 1024 px el lienzo queda estrecho; supervisor y super intendente no pueden solicitar conceptos; «poner un concepto del catálogo en la obra» está abierto a todos los roles que trazan (decidir si se limita a Control/Costos).
+
+## P2 y P3 construidas
+- **P2 (PR 274, migración 0205).** Manera 3 por elemento: se elige el elemento en Elementos y se traza sobre un concepto del Presupuesto que ya toma de ese elemento; el trazo guarda `actividad_guia_id` y `concepto_guia_id`. Cada cambio de parámetros o materiales del elemento crea una versión nueva del concepto (`version_concepto` con `elemento_id`, `parametros`, `motivo`); misma huella no crea versión; la versión nueva hereda el precio de la anterior y Costos lo confirma con «Confirmar cálculo → actualizar APU». Endpoint `GET /conceptos/{id}/versiones-por-parametro`. Corrigió además una carrera que vaciaba el nombre de la plantilla en `PantallaDeArtefacto` (ya fallaba en main).
+- **P3 (PR 275, migración 0206).** Manera 4 por artefacto y catálogo de artefactos: `muro_plantilla` gana `clave` (única por organización, sin distinguir mayúsculas, solo vigentes), `unidad` y `familia`. Las plantillas existentes quedan sin clave y con familia «Muros» y unidad «m²». Cambiar solo clave, unidad o familia no crea versión ni quita la validación. Endpoint `GET /muro-plantillas/{id}/alcance?plano_id=` (nivel del plano y conceptos que cuantifica: cuenta / falta partida / propuesto / unidad no admitida). El panel derecho lista los artefactos con clave, descripción, unidad y familia; el rótulo «Trazando con» lleva la clave.
+- **Referencia sin cambios** en las dos.
+- **Preguntas abiertas:** clave solo por Control de obra (hoy Costos y Control); unidad y familia libres (12 y 40 caracteres) o limitadas a catálogo; el plano no identifica la etapa; herramienta Línea con grosor 0.15 por defecto al elegir un artefacto; partida de solicitud rechazada; límite de «poner un concepto del catálogo en la obra»; supervisor y superintendente solicitando conceptos; medidas únicas por corrida en `zz-artefacto-de-muros` (409 al azar con base acumulada).
