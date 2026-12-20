@@ -6,14 +6,14 @@ capa:       III — Historia
 pregunta:   ¿en qué estado quedó el código, qué números y puertos están tomados y dónde chocan las ramas?
 tiempo:     se escribió así
 corte:      2026-12-15
-verificado: contra CONTROL-AVANCE main 3806e2f8 (PR 275) y las ramas y worktrees locales; sin cambios sin guardar en ningún worktree
+verificado: contra CONTROL-AVANCE main a3748d2776 (PR 277) y las ramas y worktrees locales; sin cambios sin guardar en ningún worktree
 ```
 
 ## Estado al corte
-- **CONTROL-AVANCE main = 3806e2f8** (PR 275; P2 = PR 274, P3 = PR 275). No hay PR abiertos. Todo lo de este bloque de trabajo está mezclado.
-- **Última migración: 0206.** La siguiente libre es **0207**. Antes de crear una, ejecuta `ls database/migrations` en main actualizado.
+- **CONTROL-AVANCE main = PR 277** (P2 = 274, P3 = 275, medidas únicas E2E = 276, P4 = 277). No hay PR abiertos. Todo lo de este bloque de trabajo está mezclado.
+- **Última migración: 0207.** La siguiente libre es **0208**. Antes de crear una, ejecuta `ls database/migrations` en main actualizado.
 - **Mezclados desde el reordenamiento:** PR 258 a 267 (reordenamiento y pendientes menores), 268 (solicitud S1, migr. 0198), 269 (S2, 0199–0200), 270 (S2.5 y parcial por línea, 0201–0202), 271 (S3 sin tolerancia libre, 0203), 272 (artefacto visible, sin migración), 273 (Presupuesto guía P1, 0204).
-- **Supabase de pruebas:** pendientes de aplicar **0175 a 0206**. Lo corre el usuario desde Git Bash (respaldo antes de migrar; antes de la 0203 correr `database/scripts/auditar_sobre_el_proyecto.sql`). Nunca pegar la contraseña en el chat; si se pegó, cambiarla.
+- **Supabase de pruebas:** pendientes de aplicar **0175 a 0207**. Lo corre el usuario desde Git Bash (respaldo antes de migrar; antes de la 0203 correr `database/scripts/auditar_sobre_el_proyecto.sql`). Nunca pegar la contraseña en el chat; si se pegó, cambiarla.
 - **Planes vivos:** `PLAN-SOLICITUD-DE-CAMBIO-DESDE-CUANTIFICADOR.md` (S1 a S3 hechas; faltan S4 compras, S5 ampliación, S6 ERP externo, foto) y `PLAN-PRESUPUESTO-CATALOGO-GUIA-DEL-CUANTIFICADOR.md` (P1 hecha; P2 por elemento y versiones, P3 por artefacto y catálogo de artefactos).
 
 ## Cómo abrir una rama nueva sin chocar
