@@ -9,7 +9,7 @@ corte:      2026-12-14
 verificado: pedido literal del usuario; pendiente informe de lectura de la pestaña actual y confirmar dos choques con D-659 (abajo); nada construido
 ```
 
-**Estado:** P1, P2 y P3 construidas y mezcladas (PR 273 migr. 0204; PR 274 migr. 0205; PR 275 migr. 0206).
+**Estado:** P1 a P4 construidas y mezcladas (PR 273 migr. 0204; PR 274 migr. 0205; PR 275 migr. 0206; PR 277 migr. 0207). PR 276 = medidas únicas en E2E.
 
 ## Qué pide el usuario
 La pestaña **Presupuesto es el catálogo de conceptos guía para cuantificar**, no una vista de artefactos.
@@ -71,3 +71,13 @@ Informe de lectura de la pestaña actual (en curso), luego propuesta por fases c
 - **P3 (PR 275, migración 0206).** Manera 4 por artefacto y catálogo de artefactos: `muro_plantilla` gana `clave` (única por organización, sin distinguir mayúsculas, solo vigentes), `unidad` y `familia`. Las plantillas existentes quedan sin clave y con familia «Muros» y unidad «m²». Cambiar solo clave, unidad o familia no crea versión ni quita la validación. Endpoint `GET /muro-plantillas/{id}/alcance?plano_id=` (nivel del plano y conceptos que cuantifica: cuenta / falta partida / propuesto / unidad no admitida). El panel derecho lista los artefactos con clave, descripción, unidad y familia; el rótulo «Trazando con» lleva la clave.
 - **Referencia sin cambios** en las dos.
 - **Preguntas abiertas:** clave solo por Control de obra (hoy Costos y Control); unidad y familia libres (12 y 40 caracteres) o limitadas a catálogo; el plano no identifica la etapa; herramienta Línea con grosor 0.15 por defecto al elegir un artefacto; partida de solicitud rechazada; límite de «poner un concepto del catálogo en la obra»; supervisor y superintendente solicitando conceptos; medidas únicas por corrida en `zz-artefacto-de-muros` (409 al azar con base acumulada).
+
+## P4 construida (PR 277, migración 0207) — decisiones del usuario
+- **Clave de artefacto:** solo Control de obra la fija o cambia (trigger + 403); los demás proponen `clave_propuesta`.
+- **Unidad y familia:** catálogos propios `artefacto_unidad` y `artefacto_familia` (alta por Control de obra y Costos; semillas m² y Muros); `muro_plantilla` los referencia. Unidades que difieren solo en mayúsculas quedan como una entrada.
+- **Versiones de concepto:** sin cambios (parámetros y materiales).
+- **Solicitud rechazada:** la partida queda «por reasignar»; el residente reasigna (`POST /obras/{obra_id}/cuantificador/actividades/{actividad_id}/reasignar-concepto`, conserva trazos y cantidades) o Control de obra pone `concepto_correcto_id` al rechazar.
+- **Poner un concepto del catálogo en la obra:** solo Control de obra y Costos; los demás piden con solicitud de concepto. Consecuencia: un residente o supervisor ya no elige un concepto que la obra no tiene.
+- **Supervisor y superintendente** solicitan conceptos como los residentes.
+- **PR 276:** medidas únicas por corrida en las E2E (`medidasPropias()`), sin relajar aserciones.
+- Referencia sin cambios. Supabase de pruebas: pendientes **0175 a 0207**.
