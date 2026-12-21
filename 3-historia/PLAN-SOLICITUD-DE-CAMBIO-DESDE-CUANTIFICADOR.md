@@ -164,3 +164,6 @@ S1 a S3 son el núcleo. S4 depende de cómo hoy se calculan insumos y compras. S
 - Sección «Valor de la organización» en `/precio-m2` (solo Control de obra y Costos): `GET` y `PUT /configuracion/precio-m2-de-la-organizacion` (> 0, 2 decimales). La 0213 deja a Costos dar de alta y cambiar solo la clave global `cotizacion_precio_m2`. El valor de la organización se fija o cambia, no se quita (quitarlo exigiría una política de borrado).
 - El Super intendente tiene entrada propia en el menú a `/entrega-al-erp`.
 - **Supabase de pruebas:** pendientes **0175 a 0210, 0212 y 0213**. Siguiente migración libre: **0214**.
+
+## Supabase de pruebas al día (2026-12-21)
+El usuario aplicó desde Git Bash las migraciones 0201 a 0213 (sin la 0211, que no existe) con `migrar.sh`, con respaldo previo (`antes-0201-0213-20261221-1604.dump`, 5.7 MB) y con la auditoría `auditar_sobre_el_proyecto.sql` en cero (0 actividades por encima de lo autorizado, 0 obras). `migrar.sh --estado`: 0 pendientes.
