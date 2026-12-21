@@ -157,3 +157,10 @@ S1 a S3 son el núcleo. S4 depende de cómo hoy se calculan insumos y compras. S
 - **Formato real del ERP:** el usuario lo compartirá más adelante; mientras tanto rige el esquema 1.0.
 - **Supabase de pruebas:** pendientes **0175 a 0210 y 0212** (la 0211 no existe).
 - **Abiertas:** entrada de menú de solo lectura para superintendente y supervisor en el precio por m²; mostrar el nombre de quien fijó el precio (la API da solo el UUID); pantalla del precio por m² de la organización; zona horaria de los filtros; proveedores y rol de compras.
+
+## Ajustes finales del precio por m² y los menús (PR 283, migración 0213)
+- Supervisor y Super intendente tienen entrada de **solo lectura** a `/precio-m2` (el servidor sigue negando fijar y quitar). El residente no tiene entrada.
+- `GET /obras/{id}/precio-m2` devuelve además `fijado_por_nombre` (aditivo); si no se resuelve, la pantalla dice «otra persona de Control o Costos».
+- Sección «Valor de la organización» en `/precio-m2` (solo Control de obra y Costos): `GET` y `PUT /configuracion/precio-m2-de-la-organizacion` (> 0, 2 decimales). La 0213 deja a Costos dar de alta y cambiar solo la clave global `cotizacion_precio_m2`. El valor de la organización se fija o cambia, no se quita (quitarlo exigiría una política de borrado).
+- El Super intendente tiene entrada propia en el menú a `/entrega-al-erp`.
+- **Supabase de pruebas:** pendientes **0175 a 0210, 0212 y 0213**. Siguiente migración libre: **0214**.
