@@ -148,3 +148,12 @@ S1 a S3 son el núcleo. S4 depende de cómo hoy se calculan insumos y compras. S
 - **S6 (PR 280, migración 0210): entrega al ERP externo.** Paquete versionado (esquema 1.0) de lo autorizado: hojas `lineas` (31 campos, `id_linea` idempotente), `insumos_compras` y `requisiciones`; CSV (UTF-8 con BOM), JSON y Excel con diccionario. Cada entrega queda registrada (quién, cuándo, filtros, hash SHA-256, filas); por defecto solo lo no exportado; re-exportar exige confirmación. Solo Control de obra y Costos. Solo lectura: no escribe en el ERP. El esquema es una propuesta: no se conocen los campos reales del ERP.
 - **Referencia sin cambios** en las tres. Supabase de pruebas: pendientes **0175 a 0210**.
 - **Preguntas abiertas:** formato real del ERP; superintendente exporta o no; zona horaria de los filtros; pantalla del precio por m²; plano/hoja del nivel nuevo; rol de compras y catálogo de proveedores.
+
+## Ajustes después de S6 (decisiones del usuario, 2026-12-21)
+- **Pantalla del precio por m² (PR 281, sin migración):** ruta `/precio-m2` para Control de obra y Costos; muestra el precio vigente y su origen (pactado de la obra / configuración de la organización / valor por defecto), fija, cambia o quita el pactado y cotiza N m² de ejemplo; la línea de ampliación enlaza a ella cuando no hay pactado.
+- **Superintendente exporta al ERP (PR 282, migración 0212):** solo exportar la entrega; no autoriza ampliaciones. Ve y entrega las obras de sus residentes.
+- **Compras pospuesto:** no hay catálogo de proveedores ni rol de compras todavía; la lista de insumos y la requisición se descargan en **Excel** (libro con hojas «Insumos» y «Requisiciones») además del CSV.
+- **Nivel nuevo de una ampliación:** el residente sube o elige el plano al cuantificar.
+- **Formato real del ERP:** el usuario lo compartirá más adelante; mientras tanto rige el esquema 1.0.
+- **Supabase de pruebas:** pendientes **0175 a 0210 y 0212** (la 0211 no existe).
+- **Abiertas:** entrada de menú de solo lectura para superintendente y supervisor en el precio por m²; mostrar el nombre de quien fijó el precio (la API da solo el UUID); pantalla del precio por m² de la organización; zona horaria de los filtros; proveedores y rol de compras.
