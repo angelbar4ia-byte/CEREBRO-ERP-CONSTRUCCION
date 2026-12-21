@@ -9,7 +9,7 @@ corte:      2026-12-14
 verificado: S0 cerrada con las respuestas del usuario; contra CONTROL-AVANCE main 62b52e57 (control de cambio 0049, cotización al cliente, Cuantificador D-659); nada construido
 ```
 
-**Estado:** S0 cerrada (2026-12-14, decisión D-660). **S1, S2, S2.5 y S3 construidas y mezcladas** (PR 268 a 271, migraciones 0198–0203). S4 a S6 pendientes.
+**Estado:** S0 cerrada (2026-12-14, decisión D-660). **S1 a S6 construidas y mezcladas** (PR 268 a 271, 279, 278 y 280; migraciones 0198–0203, 0208, 0209 y 0210). Artefacto visible = PR 272.
 
 ## Qué se quiere
 Que el residente pueda pedir, desde el Cuantificador, un cambio o una ampliación de volúmenes del proyecto, y que lo autorizado:
@@ -141,3 +141,10 @@ S1 a S3 son el núcleo. S4 depende de cómo hoy se calculan insumos y compras. S
 - Auditoría de solo lectura: `database/scripts/auditar_sobre_el_proyecto.sql`. **Correrla en la base real antes de aplicar la 0203.**
 - Móvil offline no valida contra el techo (no sincroniza `cant_autorizada`); la frontera es el servidor y el CHECK.
 - **Referencia sin cambios.**
+
+## S4, S5 y S6 construidas
+- **S4 (PR 279, migración 0208): ingeniería para compras.** Al autorizar (por línea) se congela el delta y se calcula la lista de insumos del adicional y una requisición por proveedor en borrador (folio REQ-NNNN por obra, grupo «sin proveedor»). Idempotente; si una línea se revierte o rechaza, la requisición queda `anulada`. CSV de descarga. Lo fuera de catálogo no inventa insumos. `insumo.proveedor_sugerido` es texto libre (no hay catálogo de proveedores). Ven Control de obra, Super intendente y Costos (solo lectura para Costos). Pendiente: la sustitución no resta lo sustituido; las solicitudes anteriores a 0208 salen «sin delta».
+- **S5 (PR 278, migración 0209): ampliación.** Línea tipo `ampliacion`: nivel nuevo o etapa nueva dentro de un nivel de la misma obra; al autorizar (solo Control de obra) se crea en el árbol sin tocar `cant_base`. Con causa petición del cliente, cotización de referencia m² × precio por m² (`obra_precio_m2`; prioridad pactado > configuración de la organización > 17,000; falta pantalla para editarlo). La ingeniería para compras excluye las ampliaciones.
+- **S6 (PR 280, migración 0210): entrega al ERP externo.** Paquete versionado (esquema 1.0) de lo autorizado: hojas `lineas` (31 campos, `id_linea` idempotente), `insumos_compras` y `requisiciones`; CSV (UTF-8 con BOM), JSON y Excel con diccionario. Cada entrega queda registrada (quién, cuándo, filtros, hash SHA-256, filas); por defecto solo lo no exportado; re-exportar exige confirmación. Solo Control de obra y Costos. Solo lectura: no escribe en el ERP. El esquema es una propuesta: no se conocen los campos reales del ERP.
+- **Referencia sin cambios** en las tres. Supabase de pruebas: pendientes **0175 a 0210**.
+- **Preguntas abiertas:** formato real del ERP; superintendente exporta o no; zona horaria de los filtros; pantalla del precio por m²; plano/hoja del nivel nuevo; rol de compras y catálogo de proveedores.
