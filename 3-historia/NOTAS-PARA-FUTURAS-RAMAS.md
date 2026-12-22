@@ -18,7 +18,7 @@ verificado: contra CONTROL-AVANCE main PR 285
 - **Quién ejecuta:** un agente ejecutor fijado a la versión que indicó el usuario. Un alias genérico puede resolver a otra versión: no usarlo.
 
 ## Cómo abrir una rama nueva sin chocar
-1. `git fetch` y partir siempre de `origin/main` actualizado. main no corre CI al empujar: la CI corre en el PR.
+1. `git fetch` y partir siempre de `origin/main` actualizado. La CI corre en el PR y otra vez en main después de cada fusión (`push` a main en `ci.yml`); los cambios de solo documentación no la disparan.
 2. Un worktree por rama en `.claude/worktrees/<nombre>`, con su propio Postgres (`/var/lib/pg-<nombre>`) y puertos propios (ver abajo).
 3. **Número de migración:** tomar el siguiente libre justo antes de abrir el PR; si otra rama mezcló una migración primero, renumerar al rebasar. Cada migración lleva su `down` probado arriba/abajo/arriba.
 4. **openapi.json y cliente Orval:** se regeneran, no se editan a mano. Tras rebasar contra main, regenerar de nuevo (es el choque más frecuente).

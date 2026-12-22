@@ -50,7 +50,7 @@ verificado: 93 términos · 25 ambigüedades · ejemplos con cifra releídos con
 
 **Tiempo y ejecución** — Rendimiento calculado · Rendimiento teórico · Rendimiento real · Gantt · Actividad · Asignación · Avance · Estimación
 
-**El lugar** — Proyecto · Cluster · Lote · Urbanización · Nivel de casa
+**El lugar** — Proyecto · Cluster · Lote · Urbanización · Nivel de casa · Nivel de piso a techo
 
 **Precios y cambios** — Precio propuesto · Precio pactado · Descuento · Presupuesto Formado · Orden de cambio · Highlight · Orden de trabajo (OT) · Extraordinario · Desviación · Ejecutado sin respaldo
 
@@ -982,10 +982,20 @@ La obra única del proyecto, que sirve a todos los clústeres y a las amenidades
 Cada piso de la vivienda: planta baja, planta alta y la azotea, que es roof garden cuando el cliente lo pide. No es el nivel del presupuesto. El roof garden no cuenta como planta. (D-512 y D-514.)
 
 - **También:** Planta; Piso; Roof garden (que el catálogo escribe «Azotea» o «Azotea/Roof»)
-- **No confundir con:** Nivel de construcción (el del presupuesto, que es el frente); Nivel 2 y Nivel 3 (profundidad)
+- **No confundir con:** Nivel de construcción (el del presupuesto, que es el frente); Nivel de piso a techo (el que se elige al trazar); Nivel 2 y Nivel 3 (profundidad)
 - **Se usa con:** Prototipo; Nivel de construcción
 - **Ejemplo:** Castillo K1 (`EST-02110`) se ejecuta en planta baja, planta alta y azotea/roof
 - **Hoy vive en:** `Nivel OP` del avance (las órdenes de producción); `PRESUPUESTO.plantas` cuenta planta baja y planta alta
+
+### Nivel de piso a techo
+
+La altura libre entre un piso y la losa que lo cierra. En el Cuantificador es lo que se llama «nivel» a secas: el 0 es la losa de cimentación (+0.00), el 1 es planta baja a +3.00 y el 2 es planta baja a +4.20. Una planta puede tener varios. (D-662.)
+
+- **También:** Nivel; Altura de piso a techo; Losa de 3.00 o de 4.20
+- **No confundir con:** Nivel de casa (la planta); Nivel de construcción (el del presupuesto)
+- **Se usa con:** Losa; Nivel de casa
+- **Ejemplo:** Zafiro Plus tiene en planta baja `LOSA ENTREPISO - 3.00` y `LOSA ENTREPISO - 4.20`: niveles 1 y 2
+- **Hoy vive en:** `losa_zona` en ObraCtrl; se vuelve el nivel visible en la fase A1d
 
 ---
 
@@ -1048,13 +1058,14 @@ Una misma palabra con varios significados. **El glosario los expone; resolverlos
 es decisión, no vocabulario.**
 
 
-### «Nivel» — 3 significados
+### «Nivel» — 4 significados
 
 | Significado | Dónde aparece | Cómo se distingue |
 |---|---|---|
 | División física de la obra: planta baja, azotea | ``CATALOGO_DE_NIVELES`, `Nivel ERP`` | Es un lugar de la casa |
 | Profundidad en el árbol: Nivel 2, Nivel 3 | `Columna `Tipo` del presupuesto` | Es la posición jerárquica |
 | Altura de ejecución: 0-3.00 m, +3.00 m | `Descripciones de conceptos y destajos` | Es una condición de trabajo |
+| Altura de piso a techo: 0, 1 (+3.00), 2 (+4.20) | El Cuantificador, al trazar (D-662) | Es una losa con su altura; una planta puede tener varias |
 
 ### «Cantidad» — 3 significados
 
@@ -1128,7 +1139,9 @@ Cualquier forma de decirlo → término canónico. Es lo que consulta el agente.
 | Cluster | **Cluster** |
 | Desarrollo | Proyecto |
 | Lote | **Lote** |
+| Altura de piso a techo | Nivel de piso a techo |
 | Nivel de casa | **Nivel de casa** |
+| Nivel de piso a techo | **Nivel de piso a techo** |
 | Nivel de presupuesto | Nivel de construcción |
 | Obra | Lote |
 | Piso | Nivel de casa |

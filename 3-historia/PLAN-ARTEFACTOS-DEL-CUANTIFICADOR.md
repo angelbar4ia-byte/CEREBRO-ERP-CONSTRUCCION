@@ -17,8 +17,8 @@ verificado: contra CONTROL-AVANCE main PR 285; las cantidades de «Lo que se mid
 | Fase | Qué | Estado |
 |---|---|---|
 | **A1** | Muro completo: costo por m² del artefacto (PR 285); rastro por artefacto y «lo que no está sumando», con motivo y qué hacer (PR 284) | ✅ mezclada |
-| **A1c** [Δ] | Solo se traza lo autorizado; los castillos del artefacto se ponen en la red y se editan en planta; el acero del castillo llega a la losa donde arranca; `m` y `ml` son la misma unidad | propuesta |
-| **A1d** [Δ] | Niveles y losas: cada losa es techo del nivel de abajo, piso del de arriba y partida del presupuesto | propuesta |
+| **A1c** [Δ] | Solo se traza lo autorizado; los castillos del artefacto se ponen en la red y se editan en planta, incluido el tipo; `m` y `ml` son la misma unidad | propuesta |
+| **A1d** [Δ] | Niveles por altura de piso a techo (D-662): cada nivel es una losa con su número, plano, altura y partida; el muro toma la altura de su nivel y el acero del castillo llega a la losa donde arranca | propuesta |
 | **A1e** [Δ] | Acabados del muro por capas ordenadas e intercambiables | propuesta |
 | **A2** | Artefacto general: cualquier familia a partir de elementos y reglas | después |
 | **A3** | Familias nuevas, una por una: losa con trabes, cimentación, instalaciones editables | después |
@@ -29,7 +29,7 @@ verificado: contra CONTROL-AVANCE main PR 285; las cantidades de «Lo que se mid
 - **Castillos, dos escenarios:** el artefacto está correcto, pero en planta se puede **mover, eliminar, crear y cambiar de tipo** cada castillo.
 - **Acabados:** salen principalmente del **artefacto, por capas** (capa 1 repello, capa 2 fina, capa 3 pintura…), **intercambiables**; se pueden agregar otros acabados con elementos.
 - **Un artefacto no autorizado no se puede trazar.** Autorizado = **diseñado y codificado**. Los artefactos son dinámicos y ajustarlos no les quita la autorización.
-- **Niveles:** planta alta tiene dos desniveles (losa de entrepiso de 3.00 y de 4.20) y la azotea igual. El usuario piensa en un indicador y creador de niveles en Trazo, donde en cada nivel se elige en qué plano se trabaja, y pidió una propuesta.
+- **Niveles:** planta alta tiene dos desniveles (losa de entrepiso de 3.00 y de 4.20) y la azotea igual. El usuario piensa en un indicador y creador de niveles en Trazo, donde en cada nivel se elige en qué plano se trabaja. **Nivel es la altura de piso a techo**, no la planta (D-662).
 - **Quién planea y quién ejecuta:** la sesión principal planea, analiza y revisa; el código lo escribe un agente ejecutor fijado a la versión que indicó el usuario. No usar un alias genérico: puede resolver a otra versión, como pasó en A1.
 
 ## Lo que se midió (hoy contra lo que quedaría)
@@ -37,21 +37,41 @@ verificado: contra CONTROL-AVANCE main PR 285; las cantidades de «Lo que se mid
 |---|---|---|---|
 | Acero de 5 castillos, con las partidas como en Zafiro Plus | 0 pza (falta partida), en planta baja y en planta alta | 5 pza | El concepto se busca en el nivel del muro; el presupuesto lo tiene en la losa donde **arranca** el castillo: `LOSA CIMENTACIÓN`, `LOSA ENTREPISO 3.00` o `4.20` |
 | Muro de 9 m en la red con artefacto «K-2 cada 3.00» | 2 K-1, 6 m | 4 K-2, 12 m | La red usa la regla de la hoja (`muro_castillo_reglas`) y no el artefacto; suelto sí da 4 K-2 |
-| Muro de 10 m sobre la losa de 4.20, techo parejo a +7.45 | 42.0 m² | 30.0 m² | Un nivel tiene un solo piso (`cota_piso_m`) |
-| Muro de 10 m en el desnivel, planta alta con los dos pisos capturados a mano | 42.0 m² | 30.0 m² | Arranca en el piso bajo; planta baja ya lo midió hasta la losa alta |
-| 5 castillos de ese muro, en planta baja | 15 m | 21 m | La mampostería sube a 4.20 (cuerpo y enrase) y los castillos se quedan en 3.00; el rastro también muestra 30 m² y no 42 |
+| Muro de 10 m del nivel 4 (sobre la losa de 4.20), con azotea pareja | 42.0 m² | 30.0 m² | Una planta tiene un solo piso (`cota_piso_m`) |
+| Muro de 10 m entre los niveles 3 y 4, con los dos pisos capturados a mano | 42.0 m² | 30.0 m² | Arranca en el piso bajo; planta baja ya lo midió hasta la losa alta |
+| 5 castillos del muro de 10 m entre los niveles 1 y 2 | 15 m | 21 m | La mampostería sube a 4.20 (cuerpo y enrase) y los castillos se quedan en 3.00; el rastro también muestra 30 m² y no 42 |
 | Losa de 4.20 dibujada **después** del muro de 10 m | 30.0 m² | 42.0 m² | La altura solo se toma al trazar o al pulsar «Aplicar al muro» |
 | La misma cadena en barda (6 `ml`) y cimentación (10 `m`) | 10 m | 16 m | La unidad se compara como texto |
 
 Metros cuadrados antes de descontar vanos y castillos. Correcto hoy y no se toca: muro trazado con la losa ya dibujada toma 3.00 o 4.20; castillos puestos o movidos a mano sobreviven al recalcular.
 
-## Propuesta de niveles: «cada losa es techo, piso y partida»
-- **El nivel sigue siendo el del presupuesto.** Planta alta es uno solo; no se parte en dos. El presupuesto real ya lo tiene así: `LOSAS PB` trae dentro `LOSA ENTREPISO - 3.00` y `- 4.20`, y lo mismo las instalaciones (SAN, HID, ELÉCTRICA y GAS LOSA ENTREPISO 3.00 y 4.20).
-- **Barra de niveles en Trazo como indicador y creador:** «+ Nivel» da de alta y ahí se elige la hoja; un nivel tiene varias hojas. Planos muestra y edita los mismos datos.
-- **Los pisos no se capturan:** salen de las losas del nivel de abajo (3.00 + 25 cm = +3.25; 4.20 + 25 cm = +4.45). Se alinean las dos hojas una vez con dos puntos (`alineacion_de_hojas`, hoy solo entre hojas del mismo nivel). Sin losa dibujada, el piso se traza a mano.
-- **Regla de altura:** un muro arranca en el piso más alto de sus dos lados y llega a la losa más alta de sus dos lados. Así el muro del desnivel se mide una sola vez entre las dos plantas.
-- **Cada losa elige su partida** al dibujarse (se sugiere por nombre). A ella llegan el acero de los castillos que arrancan ahí y sus instalaciones.
-- **Al dibujar o cambiar una losa, los muros de abajo y de arriba se actualizan solos**, salvo un alto puesto a mano, y se avisa cuántos cambiaron.
+## Niveles: altura de piso a techo (D-662)
+**Dato del usuario:** «Niveles: Cimentacion +0.00 Losa de cimentación Nivel 0, PB +3.00 es el primer nivel, PB + 4.20 es el segundo nivel. aqui nivel me refiero a las alturas de piso a techo». Reemplaza la propuesta anterior («planta alta es un solo nivel con dos pisos»).
+
+| Nivel | Plano | Arranca en | Piso a techo | Losa y partida | Quién lo dijo |
+|---|---|---|---|---|---|
+| 0 | Cimentación | — | +0.00 | `LOSA CIMENTACIÓN` | usuario |
+| 1 | Planta baja | 0 | +3.00 | `LOSA ENTREPISO - 3.00` | usuario |
+| 2 | Planta baja | 0 | +4.20 | `LOSA ENTREPISO - 4.20` | usuario |
+| 3 | Planta alta | 1 | +3.00 | `LOSA AZOTEA` | propuesta, por confirmar |
+| 4 | Planta alta | 2 | +3.00 | `LOSA AZOTEA` | propuesta, por confirmar |
+| 5 | Azotea | 3 y 4 | sin techo | — | propuesta, por confirmar |
+
+Las partidas son las del Zafiro Plus real (`1-mundo/fuentes/programa/PROGRAMA_ZAFIRO/Hoja1.csv`): una losa por nivel.
+
+**Propuesta, por autorizar:**
+- **La barra de Trazo lista los niveles, no las plantas**, y ahí se crean: «+ Nivel» pide sobre qué losa arranca, la altura de piso a techo y el plano. Varios niveles comparten plano. El número sale solo, de abajo hacia arriba. Planos muestra y edita los mismos datos.
+- **El nivel pone la altura.** Lo que se traza toma la del nivel elegido aunque su losa todavía no esté dibujada; si ya está dibujada, manda la losa que tiene encima; un alto puesto a mano gana siempre.
+- **El muro que separa dos niveles es del más alto** y se mide una sola vez: entre el 1 y el 2 mide 4.20; entre el 3 y el 4 mide 3.00, porque el de abajo ya subió hasta la losa de 4.20.
+- **El acero del castillo va a la losa donde arranca su nivel:** niveles 1 y 2 a `LOSA CIMENTACIÓN`, 3 a `LOSA ENTREPISO - 3.00`, 4 a `LOSA ENTREPISO - 4.20`. Ya no hace falta alinear las hojas con dos puntos.
+- **El concepto que depende de la planta no cambia.** `EST-02011` (muro del 3.er nivel) se elige por planta: en Zafiro Plus solo está en azotea y planta alta usa `EST-02010`. Si se usara el número nuevo, planta alta (3 y 4) lo cobraría por error.
+
+| Hoy en el código | Queda |
+|---|---|
+| `nivel_de_obra` (0157): el nivel del presupuesto en la obra, con una sola altura | Es la **planta**: conserva sus hojas (`plano.nivel_de_obra_id`), su capítulo del presupuesto y `nivel.numero_de_nivel`, que elige el concepto |
+| `losa_zona` (0137, 0159): la losa dibujada en una hoja, con altura libre y espesor opcionales | Es el **nivel**: gana número, «arranca en», partida del presupuesto y altura obligatoria, y existe antes de dibujar su polígono |
+| La altura del muro sale de la losa dibujada y, sin ella, del nivel, del artefacto o de la herramienta (`resolver_muro`, `_altura_base_con_origen`) | Sale del nivel elegido al trazar, con la losa dibujada y el alto a mano por encima |
+| El acero busca su partida en el nivel del presupuesto donde está el muro | La busca en la losa donde arranca su nivel |
 
 ## Propuesta de castillos
 - El artefacto pone los suyos (tipo y separación) como castillos reales de la red, no como estimación; en un nodo compartido queda **uno solo** (el de mayor sección si los artefactos difieren).
