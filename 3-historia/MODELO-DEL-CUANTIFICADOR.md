@@ -99,6 +99,8 @@ Los escenarios 1 a 4 (`2-operacion/WORKFLOWS.md` §8.9, D-571 a D-580) son **de 
 
 Hoy «nivel» son cuatro datos sueltos: el nivel del árbol del presupuesto (tabla `nivel`, con número de nivel), un texto libre en la zona de losa con sus cotas, el nivel puesto a mano solo en los muros (`trazo.muro_nivel_id`, 0154) y el nivel informativo del espacio; además el concepto por contexto usa un número de nivel. **El plano no tiene nivel.**
 
+> **Corregido por D-662 (2026-12-22):** **nivel es la altura de piso a techo**, no la planta. Cimentación +0.00 es el nivel 0; planta baja +3.00, el 1; planta baja +4.20, el 2. Una planta puede tener varios niveles y todos se trabajan en el mismo plano. Donde abajo dice «nivel» como planta o como dueño de una hoja, léase **planta**; donde dice «losa» o «zona», léase **nivel**. El detalle y lo que falta confirmar están en `3-historia/PLAN-ARTEFACTOS-DEL-CUANTIFICADOR.md`.
+
 Lo acordado:
 
 - **Cada plano u hoja pertenece a un nivel**, y todo lo que se traza en él hereda ese nivel; no se pone a mano (usuario).
@@ -200,7 +202,7 @@ Decisiones del usuario del 2026-12-04, con las claves del catálogo vigente (`1-
 ## 16. Otras decisiones del 2026-12-04
 
 - **Altura del muro:** bajo losa, la da el nivel o su zona y el artefacto la reparte (mampostería, cadena, mampostería hasta la losa); en barda y pretil, sin losa arriba, la da el artefacto; un trazo la cambia solo como excepción.
-- **Numeración de niveles:** cimentación = 0; azotea = último nivel + 1.
+- **Numeración de niveles:** cimentación = 0; azotea = último nivel + 1. *(D-662: se cuentan alturas de piso a techo y no plantas, así que planta baja puede ser 1 y 2.)*
 - **Se retira el cambio de concepto por obra desde el Paramétrico** (`enlace_ranura`): el concepto solo vive en el elemento.
 - **Claves de conceptos nuevos:** la clave definitiva la asigna **Control de obra al autorizar**, con la siguiente libre **del prefijo del catálogo** (EST, BAP…), sin claves EJ.
 - **Agregar partida o concepto y cambiar unidad** viven en el **Árbol**, como parte de editar la estructura.
