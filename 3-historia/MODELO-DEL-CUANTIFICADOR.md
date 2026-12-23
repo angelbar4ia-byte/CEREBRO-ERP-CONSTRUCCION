@@ -99,7 +99,7 @@ Los escenarios 1 a 4 (`2-operacion/WORKFLOWS.md` §8.9, D-571 a D-580) son **de 
 
 Hoy «nivel» son cuatro datos sueltos: el nivel del árbol del presupuesto (tabla `nivel`, con número de nivel), un texto libre en la zona de losa con sus cotas, el nivel puesto a mano solo en los muros (`trazo.muro_nivel_id`, 0154) y el nivel informativo del espacio; además el concepto por contexto usa un número de nivel. **El plano no tiene nivel.**
 
-> **Corregido por D-662 (2026-12-22):** **nivel es la altura de piso a techo**, no la planta. Cimentación +0.00 es el nivel 0; planta baja +3.00, el 1; planta baja +4.20, el 2. Una planta puede tener varios niveles y todos se trabajan en el mismo plano. Donde abajo dice «nivel» como planta o como dueño de una hoja, léase **planta**; donde dice «losa» o «zona», léase **nivel**. El detalle y lo que falta confirmar están en `3-historia/PLAN-ARTEFACTOS-DEL-CUANTIFICADOR.md`.
+> **Corregido por D-662 (2026-12-22):** **nivel es la altura de piso a techo**, no la planta. Cimentación +0.00 es el nivel 0; planta baja +3.00, el 1; planta baja +4.20, el 2. Una planta puede tener varios niveles y todos se trabajan en el mismo plano. Donde abajo dice «nivel» como planta o como dueño de una hoja, léase **planta**; donde dice «losa» o «zona», léase **nivel**. Planta alta es 3 y 4, y azotea es 5. El detalle está en `3-historia/PLAN-ARTEFACTOS-DEL-CUANTIFICADOR.md`.
 
 Lo acordado:
 

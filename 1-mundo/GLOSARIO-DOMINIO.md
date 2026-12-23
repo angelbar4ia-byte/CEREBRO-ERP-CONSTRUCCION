@@ -989,7 +989,7 @@ Cada piso de la vivienda: planta baja, planta alta y la azotea, que es roof gard
 
 ### Nivel de piso a techo
 
-La altura libre entre un piso y la losa que lo cierra. En el Cuantificador es lo que se llama «nivel» a secas: el 0 es la losa de cimentación (+0.00), el 1 es planta baja a +3.00 y el 2 es planta baja a +4.20. Una planta puede tener varios. (D-662.)
+La altura libre entre un piso y la losa que lo cierra. En el Cuantificador es lo que se llama «nivel» a secas: el 0 es la losa de cimentación (+0.00), el 1 es planta baja a +3.00, el 2 es planta baja a +4.20, el 3 y el 4 son planta alta (sobre la losa de 3.00 y sobre la de 4.20) y el 5 es azotea. Una planta puede tener varios. (D-662.)
 
 - **También:** Nivel; Altura de piso a techo; Losa de 3.00 o de 4.20
 - **No confundir con:** Nivel de casa (la planta); Nivel de construcción (el del presupuesto)

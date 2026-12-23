@@ -11,14 +11,14 @@ verificado: contra CONTROL-AVANCE main PR 285; las cantidades de «Lo que se mid
 
 **Pedido del usuario (2026-12-21):** «Me interesa los artefactos analizalo, esto tiene que ser el exito del modulo de cuantificación, de ser necesario tambien elementos pues son complementarios».
 
-**Estado:** A1 construida y mezclada (PR 284 y 285, sin migración y sin cambiar cantidades). Lo demás está **propuesto y espera al usuario**; todo lo marcado [Δ] cambia cantidades y necesita su tabla aprobada antes de mezclar.
+**Estado:** A1 construida y mezclada (PR 284 y 285, sin migración y sin cambiar cantidades). **A1c y A1d están en construcción:** el usuario confirmó los niveles 3, 4 y 5 y las lanzó el 2026-12-22 («Lanza ambas partes»). A1d va en el PR 286 y A1c en la rama `feat/castillos-del-artefacto`; ninguna está mezclada. Todo lo marcado [Δ] cambia cantidades y necesita su tabla de antes y después aprobada por el usuario antes de mezclar.
 
 ## Fases
 | Fase | Qué | Estado |
 |---|---|---|
 | **A1** | Muro completo: costo por m² del artefacto (PR 285); rastro por artefacto y «lo que no está sumando», con motivo y qué hacer (PR 284) | ✅ mezclada |
-| **A1c** [Δ] | Solo se traza lo autorizado; los castillos del artefacto se ponen en la red y se editan en planta, incluido el tipo; `m` y `ml` son la misma unidad | propuesta |
-| **A1d** [Δ] | Niveles por altura de piso a techo (D-662): cada nivel es una losa con su número, plano, altura y partida; el muro toma la altura de su nivel y el acero del castillo llega a la losa donde arranca | propuesta |
+| **A1c** [Δ] | Solo se traza lo autorizado; los castillos del artefacto se ponen en la red y se editan en planta, incluido el tipo; `m` y `ml` son la misma unidad, y `m²` y `m2` también | en construcción |
+| **A1d** [Δ] | Niveles por altura de piso a techo (D-662): cada nivel es una losa con su número, plano, altura y partida; el muro toma la altura de su nivel y el acero del castillo llega a la losa donde arranca; el número de planta es de cada obra | en construcción (PR 286) |
 | **A1e** [Δ] | Acabados del muro por capas ordenadas e intercambiables | propuesta |
 | **A2** | Artefacto general: cualquier familia a partir de elementos y reglas | después |
 | **A3** | Familias nuevas, una por una: losa con trabes, cimentación, instalaciones editables | después |
@@ -53,18 +53,19 @@ Metros cuadrados antes de descontar vanos y castillos. Correcto hoy y no se toca
 | 0 | Cimentación | — | +0.00 | `LOSA CIMENTACIÓN` | usuario |
 | 1 | Planta baja | 0 | +3.00 | `LOSA ENTREPISO - 3.00` | usuario |
 | 2 | Planta baja | 0 | +4.20 | `LOSA ENTREPISO - 4.20` | usuario |
-| 3 | Planta alta | 1 | +3.00 | `LOSA AZOTEA` | propuesta, por confirmar |
-| 4 | Planta alta | 2 | +3.00 | `LOSA AZOTEA` | propuesta, por confirmar |
-| 5 | Azotea | 3 y 4 | sin techo | — | propuesta, por confirmar |
+| 3 | Planta alta | 1 | +3.00 | `LOSA AZOTEA` | usuario (confirmado) |
+| 4 | Planta alta | 2 | +3.00 | `LOSA AZOTEA` | usuario (confirmado) |
+| 5 | Azotea | 3 y 4 | sin techo | — | usuario (confirmado) |
 
-Las partidas son las del Zafiro Plus real (`1-mundo/fuentes/programa/PROGRAMA_ZAFIRO/Hoja1.csv`): una losa por nivel.
+Las partidas son las del Zafiro Plus real (`1-mundo/fuentes/programa/PROGRAMA_ZAFIRO/Hoja1.csv`): planta baja tiene una losa por nivel; planta alta tiene una sola, `LOSA AZOTEA`, para los niveles 3 y 4.
 
-**Propuesta, por autorizar:**
-- **La barra de Trazo lista los niveles, no las plantas**, y ahí se crean: «+ Nivel» pide sobre qué losa arranca, la altura de piso a techo y el plano. Varios niveles comparten plano. El número sale solo, de abajo hacia arriba. Planos muestra y edita los mismos datos.
+**Lo que se construye** (autorizado por el usuario el 2026-12-22):
+- **La barra de Trazo lista los niveles, no las plantas**, y ahí se crean: «+ Nivel» pide sobre qué losa arranca, la altura de piso a techo y el plano. Varios niveles comparten plano. El número sale solo: primero cuenta el nivel donde arranca y después su altura. Planos muestra y edita los mismos datos.
 - **El nivel pone la altura.** Lo que se traza toma la del nivel elegido aunque su losa todavía no esté dibujada; si ya está dibujada, manda la losa que tiene encima; un alto puesto a mano gana siempre.
 - **El muro que separa dos niveles es del más alto** y se mide una sola vez: entre el 1 y el 2 mide 4.20; entre el 3 y el 4 mide 3.00, porque el de abajo ya subió hasta la losa de 4.20.
 - **El acero del castillo va a la losa donde arranca su nivel:** niveles 1 y 2 a `LOSA CIMENTACIÓN`, 3 a `LOSA ENTREPISO - 3.00`, 4 a `LOSA ENTREPISO - 4.20`. Ya no hace falta alinear las hojas con dos puntos.
 - **El concepto que depende de la planta no cambia.** `EST-02011` (muro del 3.er nivel) se elige por planta: en Zafiro Plus solo está en azotea y planta alta usa `EST-02010`. Si se usara el número nuevo, planta alta (3 y 4) lo cobraría por error.
+- **El número de planta es de cada obra.** Hoy sale del catálogo de niveles, que comparten todas: dar de alta una casa de un piso cambia el número de la azotea de las demás, y con el catálogo recién cargado de un presupuesto planta alta sale como 3 y cobra `EST-02011`. Queda: cimentación 0, plantas 1, 2, 3… en el orden de la obra, y azotea la última + 1.
 
 | Hoy en el código | Queda |
 |---|---|
@@ -73,9 +74,14 @@ Las partidas son las del Zafiro Plus real (`1-mundo/fuentes/programa/PROGRAMA_ZA
 | La altura del muro sale de la losa dibujada y, sin ella, del nivel, del artefacto o de la herramienta (`resolver_muro`, `_altura_base_con_origen`) | Sale del nivel elegido al trazar, con la losa dibujada y el alto a mano por encima |
 | El acero busca su partida en el nivel del presupuesto donde está el muro | La busca en la losa donde arranca su nivel |
 
-## Propuesta de castillos
-- El artefacto pone los suyos (tipo y separación) como castillos reales de la red, no como estimación; en un nodo compartido queda **uno solo** (el de mayor sección si los artefactos difieren).
+## Castillos
+- El artefacto pone los suyos (tipo y separación) como castillos reales de la red, no como estimación; en un nodo compartido queda **uno solo** (el de mayor sección si los artefactos difieren; a igual sección, el de más varilla).
 - En planta: mover, quitar, agregar y **cambiar de tipo** (hoy la API no lo permite: `PATCH /castillos/{id}` solo mueve). Si la separación pasa de la del artefacto, avisa y no bloquea. «Volver al artefacto» deshace los ajustes de un muro.
+- **Reglas fijadas en la revisión** (se aprueban con la tabla [Δ]):
+  - La separación se reparte sobre el **muro recto completo**, aunque se haya trazado en varios tramos. El mismo muro da lo mismo en 1, 2 o 3 trazos, y partirlo no cambia nada.
+  - Una puerta o ventana **corre** el castillo al borde libre más cercano; no lo quita.
+  - **Un castillo por lugar**, también cuando un muro interior llega a la mitad de otro sin partirlo.
+  - Cada castillo se mide y se paga **por el punto donde está parado**: su alto, su concepto y la losa donde arranca. Un muro que cruza de 3.00 a 4.20 reparte su acero entre los dos.
 
 ## Propuesta de capas
 - Lista ordenada por cara (interior y fachada); cada capa lleva uno o varios conceptos (pintura Titan es uno; Comex son sellado, 1ª y 2ª mano). El artefacto las trae puestas y un muro puede cambiar las suyas.
@@ -94,5 +100,6 @@ Las partidas son las del Zafiro Plus real (`1-mundo/fuentes/programa/PROGRAMA_ZA
 Maqueta: `3-historia/mockups/niveles-castillos-y-capas.png` (ejemplo simplificado con las losas de Zafiro Plus).
 
 ## Abierto
+- Un muro que termina a la mitad de otro no forma la T solo: hay que usar antes «Partir tramo». Sin eso, el muro que llega mide medio grosor de más (0.075 m por su alto). Hacerlo automático cambia cantidades: va en su propia fase.
 - «Sin sumar» no ofrece «poner el concepto en la obra» (el flujo actual crea la partida sin nivel).
 - El mensaje de «falta partida» dice que se agregue el concepto; con el acero de castillos sería un error, porque ya está en otra losa. Se corrige en A1c.
