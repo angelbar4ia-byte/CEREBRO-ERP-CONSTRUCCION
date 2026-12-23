@@ -5,16 +5,16 @@
 capa:       III — Historia
 pregunta:   ¿en qué estado quedó el código, qué números y puertos están tomados y dónde chocan las ramas?
 tiempo:     se escribió así
-corte:      2026-12-22
+corte:      2026-12-23
 verificado: contra CONTROL-AVANCE main PR 285
 ```
 
 ## Estado al corte
-- **CONTROL-AVANCE main = PR 285** (artefactos A1: rastro y «sin sumar» = 284, costo por m² = 285; ajustes de precio m² y menús = 283, precio m² = 281, superintendente y Excel = 282; antes: P2 = 274, P3 = 275, E2E = 276, P4 = 277, S5 = 278, S4 = 279, S6 = 280). No hay PR abiertos. Todo lo de este bloque de trabajo está mezclado.
-- **Última migración: 0213** (la 0211 no existe, quedó sin usar). La siguiente libre es **0214**. Antes de crear una, ejecuta `ls database/migrations` en main actualizado.
+- **CONTROL-AVANCE main = PR 285** (artefactos A1: rastro y «sin sumar» = 284, costo por m² = 285; ajustes de precio m² y menús = 283, precio m² = 281, superintendente y Excel = 282; antes: P2 = 274, P3 = 275, E2E = 276, P4 = 277, S5 = 278, S4 = 279, S6 = 280). **Abiertos, en verde y sin mezclar:** 286 (niveles, a `main`) y 287 (castillos, sobre la rama del 286); esperan que el usuario apruebe su tabla de cantidades.
+- **Última migración: 0213** (la 0211 no existe, quedó sin usar). Los PR 286 y 287 ya usan la 0214, 0215 y 0216: la siguiente libre es **0217**. Antes de crear una, ejecuta `ls database/migrations` en main actualizado.
 - **Mezclados desde el reordenamiento:** PR 258 a 267 (reordenamiento y pendientes menores), 268 (solicitud S1, migr. 0198), 269 (S2, 0199–0200), 270 (S2.5 y parcial por línea, 0201–0202), 271 (S3 sin tolerancia libre, 0203), 272 (artefacto visible, sin migración), 273 (Presupuesto guía P1, 0204).
 - **Supabase de pruebas:** pendientes de aplicar **ninguna: Supabase de pruebas quedó al día hasta la 0213 el 2026-12-21**. Lo corre el usuario desde Git Bash (respaldo antes de migrar; antes de la 0203 correr `database/scripts/auditar_sobre_el_proyecto.sql`). Nunca pegar la contraseña en el chat; si se pegó, cambiarla.
-- **Planes vivos:** `PLAN-ARTEFACTOS-DEL-CUANTIFICADOR.md` (A1 hecha; A1c, A1d y A1e propuestas y por autorizar). Cerrados salvo pendientes menores: `PLAN-SOLICITUD-DE-CAMBIO-DESDE-CUANTIFICADOR.md` (S1 a S6; compras pospuesta, el formato real del ERP lo comparte el usuario) y `PLAN-PRESUPUESTO-CATALOGO-GUIA-DEL-CUANTIFICADOR.md` (P1 a P4).
+- **Planes vivos:** `PLAN-ARTEFACTOS-DEL-CUANTIFICADOR.md` (A1 hecha; A1c y A1d construidas y por aprobar; A1e diseñada y por autorizar). Cerrados salvo pendientes menores: `PLAN-SOLICITUD-DE-CAMBIO-DESDE-CUANTIFICADOR.md` (S1 a S6; compras pospuesta, el formato real del ERP lo comparte el usuario) y `PLAN-PRESUPUESTO-CATALOGO-GUIA-DEL-CUANTIFICADOR.md` (P1 a P4).
 - **Quién ejecuta:** un agente ejecutor fijado a la versión que indicó el usuario. Un alias genérico puede resolver a otra versión: no usarlo.
 
 ## Cómo abrir una rama nueva sin chocar
