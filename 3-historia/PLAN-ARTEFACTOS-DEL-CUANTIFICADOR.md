@@ -6,12 +6,12 @@ capa:       III — Historia
 pregunta:   ¿qué le falta al artefacto para que lo trazado llegue completo y bien medido al presupuesto, y en qué orden se construye?
 tiempo:     se planeó así
 corte:      2026-12-24
-verificado: contra CONTROL-AVANCE main PR 289 (posterior al 291); las cantidades salen de pruebas por HTTP contra Postgres con una casa de prueba, no de una obra; «Cuánto del costo toca cada fase» y la regla de A1f, de los presupuestos de `Hoja1.csv`
+verificado: contra CONTROL-AVANCE main PR 296 y la rama de A1f (PR 295); las cantidades salen de pruebas por HTTP contra Postgres con una casa de prueba, no de una obra; «Cuánto del costo toca cada fase» y la regla de A1f, de los presupuestos de `Hoja1.csv`
 ```
 
 **Pedido del usuario (2026-12-21):** «Me interesa los artefactos analizalo, esto tiene que ser el exito del modulo de cuantificación, de ser necesario tambien elementos pues son complementarios».
 
-**Estado:** A1 (PR 284 y 285), A1d (PR 286, migración 0214) y A1c (PR 287, 0219 y 0220) están **construidas y mezcladas**. El usuario confirmó los niveles 3, 4 y 5, las lanzó el 2026-12-22 («Lanza ambas partes») y aprobó su tabla de cantidades el 2026-12-23 («si apruebo»). A1e (PR 289, migración 0224) está **mezclada** desde el 2026-12-24, con su tabla aprobada por el usuario ese día. En la misma respuesta lanzó **A1f**, que está en construcción. Todo lo marcado [Δ] cambia cantidades y necesita su tabla de antes y después aprobada por el usuario antes de mezclar.
+**Estado:** A1 (PR 284 y 285), A1d (PR 286, migración 0214) y A1c (PR 287, 0219 y 0220) están **construidas y mezcladas**. El usuario confirmó los niveles 3, 4 y 5, las lanzó el 2026-12-22 («Lanza ambas partes») y aprobó su tabla de cantidades el 2026-12-23 («si apruebo»). A1e (PR 289, migración 0224) está **mezclada** desde el 2026-12-24, con su tabla aprobada por el usuario ese día. En la misma respuesta lanzó **A1f**, que está **construida** (PR 295, sin migración) y espera que el usuario apruebe su tabla. El mismo día pidió ver los artefactos de instalaciones; su diseño y el de A2 están escritos y también esperan su sí. Todo lo marcado [Δ] cambia cantidades y necesita su tabla de antes y después aprobada por el usuario antes de mezclar.
 
 ## Fases
 | Fase | Qué | Estado |
@@ -20,9 +20,12 @@ verificado: contra CONTROL-AVANCE main PR 289 (posterior al 291); las cantidades
 | **A1c** [Δ] | Solo se traza lo autorizado; los castillos del artefacto se ponen en la red y se editan en planta, incluido el tipo; `m` y `ml` son la misma unidad, y `m²` y `m2` también | ✅ mezclada (PR 287) |
 | **A1d** [Δ] | Niveles por altura de piso a techo (D-662): cada nivel es una losa con su número, plano, altura y partida; el muro toma la altura de su nivel y el acero del castillo llega a la losa donde arranca; el número de planta es de cada obra | ✅ mezclada (PR 286) |
 | **A1e** [Δ] | Acabados del muro por capas ordenadas e intercambiables | mezclada (PR 289, migración 0224) |
-| **A1f** [Δ] | Cada cosa cae en su partida: puertas, ventanas, pisos, plafones, azulejo, piezas e instalaciones usan la misma regla que las capas | en construcción desde el 2026-12-24; se mezcla con su tabla aprobada |
-| **A2** | Artefacto general: cualquier familia a partir de elementos y reglas | después |
-| **A3** | Familias nuevas, una por una: losa con trabes, cimentación, instalaciones editables | después |
+| **A1f** [Δ] | Cada cosa cae en su partida: puertas, ventanas, pisos, plafones, azulejo, piezas e instalaciones usan la misma regla que las capas | construida (PR 295); se mezcla con su tabla aprobada |
+| **A2** | Artefacto general: cualquier conjunto (asador, cisterna, un WC) a partir de elementos y reglas, trazado con punto, línea, área o vano | diseño y encargo escritos; falta el sí del usuario |
+| **D1** [Δ] | Cada salida cuenta una sola vez: al volver salida un punto deja de contar en la partida donde se guardó | diseño y encargo escritos; falta el sí del usuario |
+| **I1** [Δ] | Muebles de instalación completos: un punto pone agua, drenaje, gas, eléctrica y el aparato; baño completo con un clic | diseño y encargo escritos; van después de A2 y D1 |
+| **I2** [Δ] | Líneas principales de instalaciones por su largo | después |
+| **A3** | Familias nuevas, una por una: losa con trabes, cimentación | después |
 | **A4** | Elementos que faltan: bastón, contención, block hueco | después |
 | **A5** | Artefacto en obra: el residente reporta avance por artefacto | después |
 
@@ -158,6 +161,42 @@ Mampostería, castillos, cadenas y acero no se mueven. Los 13 renglones suman $2
 
 **El usuario lo aprobó con la tabla de antes y después (2026-12-24):** la fachada de planta alta se cobra completa como +3.00; el cubo de la escalera se cobra como +3.00 en planta alta; y el canto de la losa se aplana donde se ve.
 
+## Cada cosa en su partida: la regla (A1f)
+El código buscaba la partida en el capítulo de la planta del plano, y las puertas, ventanas, muebles y acabados viven en capítulos propios (`CARPINTERÍA`, `CANCELERÍA`, `MUEBLES / ILUMINACIÓN`, `ACABADOS`). Ahora una sola regla, en el dominio, decide para todo lo que se traza. Gana la primera que aplique:
+
+1. La partida desde la que se empezó a trazar, si es del mismo concepto.
+2. La elegida a mano en «Elige su partida», por concepto y planta.
+3. La de la rama asignada al espacio y, si no hay, la de la rama de su losa.
+4. La única partida del concepto, aunque su rama nombre otra planta: en Zafiro Plus, `CARPINTERÍA PB` trae las puertas de toda la casa. La excepción es cimentación: lo que no está justo encima no cae ahí callado, se pregunta.
+5. La de fachada, solo para las caras de muro que dan a la calle.
+6. Las de su planta y, entre varias, la que nombra la altura de su losa.
+7. Si queda duda no suma: pregunta entre cuáles y dice por qué.
+
+«pza», «sal» y «salida» son la misma unidad. Solo compiten las partidas que ya tienen actividad en la obra. Castillos, cadenas, acero y capas dan lo mismo que antes.
+
+- **Salidas de instalación:** la tubería se mide en la losa donde **arranca** su nivel, igual que el acero del castillo. Van a la losa de arriba las de centro, arbotante, spot de plafón, minisplit, TV aérea y paneles solares; el centro de carga, el spot de escalera, la ranura, el cableado, la placa y el mueble se quedan en su nivel.
+- **Variante de la salida:** entre las del catálogo gana la que tiene partida en su lugar; luego la que cuenta en otro lado como única partida; si ninguna, la primera. Lo que elige una persona no se cambia, y una salida guardada conserva la suya con un aviso si hay otra mejor.
+
+| Lo que se traza (casa de dos plantas, por HTTP) | Antes | Con A1f |
+|---|---|---|
+| 5 puertas de una sola partida | 0 | 5 |
+| Ventanas con una partida por planta | 0 y 0 | 1 y 2 |
+| 3 muebles de una sola partida | 0 | 3 |
+| Tubería de contactos: planta baja; planta alta sobre 3.00 y sobre 4.20 | 0; 0 y 0 | 3; 2 y 1 |
+| Cableado y placas, planta baja y planta alta | 0 y 0 | 3 y 3 |
+| Salidas de centro: bajo 3.00, bajo 4.20 y planta alta | 0, 0 y 1 | 2, 1 y 1 |
+| Llave de nariz de planta baja; su ranura | 0; 1 | 1; 2 |
+| Piso de un baño por planta | 85.84 m² en planta baja | 42.92 en cada planta |
+| Azulejo de esos baños | 102.39 m² en una sola planta; cuál, cambiaba de una vez a otra | 52.68 y 49.71 |
+| Contacto trazado desde la partida de la losa 4.20 | 0 | 1 |
+
+**Comprobado en las cuatro casas de dos plantas** (Zafiro Plus, Diamante con y sin chimenea y Oro), trazando completo lo que su presupuesto trae: 985 de 985 partidas reciben lo suyo y ninguna recibe de más; en las 208 salidas de cada casa, ninguna cae en otro lado.
+
+## Instalaciones: lo que sigue (D1 e I1)
+- **Hoy una salida puede contar dos veces.** La pantalla no deja guardar un punto sin partida, y ese enlace se queda al volverlo salida. Medido: un punto guardado en la ventana `CAN-01` y vuelto llave de nariz deja `CAN-01` en 1. D1 lo corrige y lista lo que ya estaba guardado, para que alguien decida.
+- **Un WC son hoy dos puntos y unos 22 clics.** I1 lo deja en uno. Los 43 muebles salen de los conceptos del presupuesto y se cargan **por validar**; el recorrido de cada servicio sale con el mueble y solo cuenta lo que pasa de lo que su salida ya incluye.
+- Colocar el número correcto de muebles reproduce de 93.5 a 99.9 % del costo de instalaciones de las siete casas. Las diferencias vienen de los presupuestos.
+
 ## Propuesta de autorización
 | Artefacto | ¿Se traza? |
 |---|---|
@@ -170,22 +209,7 @@ Mampostería, castillos, cadenas y acero no se mueven. Los 13 renglones suman $2
 Maqueta: `3-historia/mockups/niveles-castillos-y-capas.png` (ejemplo simplificado con las losas de Zafiro Plus).
 
 ## Abierto
-- **Puertas, ventanas, muebles, contactos y pisos no caen en su partida con el árbol real** (medido por HTTP el 2026-12-24, en una casa de dos plantas con los capítulos de Zafiro Plus). El código busca la partida en el capítulo de la planta del plano, y ahí viven en capítulos propios (`CANCELERÍA`, `CARPINTERÍA`, `MUEBLES / ILUMINACIÓN`, `ACABADOS`):
-
-  | Lo que se traza | Hoy cuenta | Debe contar |
-  |---|---|---|
-  | 5 puertas (2 en planta baja, 3 en alta) de una sola partida | 0 | 5 |
-  | 3 ventanas (1 y 2) con una partida por planta | 0 | 1 y 2 |
-  | 3 WC de una sola partida | 0 | 3 |
-  | 6 contactos de planta baja: 4 bajo la losa 3.00 y 2 bajo la 4.20 | 0 | 4 y 2 |
-  | Piso de un baño por planta | 85.84 m² en planta baja | 42.92 en cada planta |
-  | Azulejo de esos baños | 102.39 m² en planta baja | 52.68 y 49.71 |
-  | Un contacto trazado desde su partida, con el concepto repetido en la planta | 0 | 1 |
-
-  - **Una partida única cuenta siempre, aunque su rama nombre otra planta:** en Zafiro Plus, `CARPINTERÍA PB` trae las puertas y los vestidores de toda la casa.
-  - La regla (elegida, del espacio, única, fachada, la rama que nombra la planta, la que nombra la altura de su losa, o «Elige su partida») se simuló sobre las cuatro casas de dos plantas. De 1,550 partidas acomoda sola 1,464, deja 18 por elegir y no manda ninguna a otro lugar; 68 son de ramas que no nombran planta (exteriores, fachada, azotea).
-  - Es la fase **A1f**, con su propia tabla. Castillos, cadenas y acero no se tocan.
 - **Trazar muros seguidos** (corregido con A1e): la cadena avanzaba hasta que respondía el servidor y el siguiente muro salía del punto anterior si se daba el clic antes. Ahora avanza con el clic y los guardados van en fila. Venía de la red de muros (PR 240) y hacía fallar a ratos la prueba `zz-castillos-de-la-red`: una prueba que falla a ratos puede ser un error del producto.
 - **Pintura de planta alta en Zafiro Plus, por revisar:** trae los mismos m² que Oro 4.01 (muro 414.16 y plafón 108.54), y su fina es de 247 y 73. En las otras plantas fina y pintura van iguales o cerca, así que parece copiada: 167.16 y 35.54 m² de más, $8,741 por casa. Son las filas 1284 y 1285 de `Hoja1.csv`; no se corrigió nada.
 - Un muro que termina a la mitad de otro no forma la T solo: hay que usar antes «Partir tramo». Sin eso, el muro que llega mide medio grosor de más (0.075 m por su alto). Hacerlo automático cambia cantidades: va en su propia fase.
-- «Sin sumar» no trae el botón para poner el concepto en la obra. Al ponerlo con «Elegir del catálogo» nace sin rama ni nivel: las capas ya lo reconocen; lo demás, con A1f.
+- «Sin sumar» no trae el botón para poner el concepto en la obra. Al ponerlo con «Elegir del catálogo» nace sin rama ni nivel: las capas ya lo reconocen y, con A1f, todo lo demás.

@@ -6,15 +6,15 @@ capa:       III — Historia
 pregunta:   ¿en qué estado quedó el código, qué números y puertos están tomados y dónde chocan las ramas?
 tiempo:     se escribió así
 corte:      2026-12-24
-verificado: contra CONTROL-AVANCE main PR 289 (posterior al 291)
+verificado: contra CONTROL-AVANCE main PR 296
 ```
 
 ## Estado al corte
-- **CONTROL-AVANCE main = PR 289** (`90435474`): acabados por capas = 289, comparativo, catálogo global y rol Proyectos (otra sesión) = 291, castillos del artefacto = 287, niveles por altura = 286, programa de obra (otra sesión) = 288; antes: A1 rastro y «sin sumar» = 284, costo por m² = 285, ajustes de precio m² y menús = 283, precio m² = 281, superintendente y Excel = 282, P2 = 274, P3 = 275, E2E = 276, P4 = 277, S5 = 278, S4 = 279, S6 = 280. **En construcción:** cada cosa cae en su partida (A1f), rama `feat/cada-cosa-en-su-partida`, sin migración.
-- **Última migración: 0224.** Hay dos 0214 (niveles y término real de la actividad) y es correcto: `migrar.sh` lleva la cuenta por el nombre completo del archivo. La 0211 no existe. La siguiente libre es la **0225**. Antes de crear una, ejecuta `ls database/migrations` en main actualizado.
+- **CONTROL-AVANCE main = PR 296** (`d0b5a0c7`): velocidad de cada gesto = 296, cotización al cliente (otra sesión) = 294, los planos ya no se mueven al alinear hojas = 293, presupuestos a clientes (otra sesión) = 292, acabados por capas = 289, comparativo, catálogo global y rol Proyectos (otra sesión) = 291, castillos del artefacto = 287, niveles por altura = 286, programa de obra (otra sesión) = 288; antes: A1 rastro y «sin sumar» = 284, costo por m² = 285, ajustes de precio m² y menús = 283, precio m² = 281, superintendente y Excel = 282, P2 = 274, P3 = 275, E2E = 276, P4 = 277, S5 = 278, S4 = 279, S6 = 280. **Por mezclar:** cada cosa cae en su partida (A1f), PR 295, rama `feat/cada-cosa-en-su-partida`, sin migración; espera que el usuario apruebe su tabla. **Abierto de otra sesión:** PR 297 (avisos de precio y sobrecosto mínimo, migraciones 0228 a 0230).
+- **Última migración en main: 0227.** Hay dos 0214 (niveles y término real de la actividad) y es correcto: `migrar.sh` lleva la cuenta por el nombre completo del archivo. La 0211 no existe. Las 0228 a 0230 son del PR 297 y la 0231 está apartada para el artefacto general (A2): la siguiente libre es la **0232**. Antes de crear una, ejecuta `ls database/migrations` en main actualizado y revisa los PR abiertos.
 - **Mezclados desde el reordenamiento:** PR 258 a 267 (reordenamiento y pendientes menores), 268 (solicitud S1, migr. 0198), 269 (S2, 0199–0200), 270 (S2.5 y parcial por línea, 0201–0202), 271 (S3 sin tolerancia libre, 0203), 272 (artefacto visible, sin migración), 273 (Presupuesto guía P1, 0204).
-- **Supabase de pruebas:** al día hasta la 0213 (2026-12-21). **Pendientes: las dos 0214 y de la 0215 a la 0224.** Las 0221 a 0224 se aplican antes de publicar el backend de los PR 291 y 289. Lo corre el usuario desde Git Bash, siempre con un respaldo nuevo antes. Nunca pegar la contraseña en el chat; si se pegó, cambiarla.
-- **Planes vivos:** `PLAN-ARTEFACTOS-DEL-CUANTIFICADOR.md` (A1, A1c, A1d y A1e mezcladas; A1f en construcción). Cerrados salvo pendientes menores: `PLAN-SOLICITUD-DE-CAMBIO-DESDE-CUANTIFICADOR.md` (S1 a S6; compras pospuesta, el formato real del ERP lo comparte el usuario) y `PLAN-PRESUPUESTO-CATALOGO-GUIA-DEL-CUANTIFICADOR.md` (P1 a P4).
+- **Supabase de pruebas:** al día hasta la 0213 (2026-12-21). **Pendientes: las dos 0214 y de la 0215 a la 0227.** Se aplican antes de publicar en producción el backend de los PR 286 a 294. Lo corre el usuario desde Git Bash, siempre con un respaldo nuevo antes. Nunca pegar la contraseña en el chat; si se pegó, cambiarla.
+- **Planes vivos:** `PLAN-ARTEFACTOS-DEL-CUANTIFICADOR.md` (A1, A1c, A1d y A1e mezcladas; A1f construida, por aprobar; A2 e instalaciones con su diseño listo). Cerrados salvo pendientes menores: `PLAN-SOLICITUD-DE-CAMBIO-DESDE-CUANTIFICADOR.md` (S1 a S6; compras pospuesta, el formato real del ERP lo comparte el usuario) y `PLAN-PRESUPUESTO-CATALOGO-GUIA-DEL-CUANTIFICADOR.md` (P1 a P4).
 - **Quién ejecuta:** un agente ejecutor fijado a la versión que indicó el usuario. Un alias genérico puede resolver a otra versión: no usarlo.
 
 ## Cómo abrir una rama nueva sin chocar
@@ -29,8 +29,9 @@ verificado: contra CONTROL-AVANCE main PR 289 (posterior al 291)
 ## Archivos donde chocan las ramas
 - `openapi/openapi.json` y el cliente Orval generado.
 - `frontend/src/cuantificador/Cuantificador.tsx` (muy grande; casi toda fase de pantalla lo toca), `panel-lateral/PestanaPresupuesto.tsx`, `PieDeConstruir.tsx`, `elementos/PantallaDeArtefacto.tsx`.
-- `frontend/e2e/infraestructura.ts`: cada spec reserva un rango de datos de semilla; reservar el rango propio y no reutilizar (artefacto visible reservó el de castillos 31.0; 34.0 es del rastro y 35.0 del costo por m²; 36.0 es de niveles, 38.0 y 39.0 de castillos, 40.0 de las capas y 41.0 queda para A1f; **siguiente libre 42.0**).
+- `frontend/e2e/infraestructura.ts`: cada spec reserva un rango de datos de semilla; reservar el rango propio y no reutilizar (artefacto visible reservó el de castillos 31.0; 34.0 es del rastro y 35.0 del costo por m²; 36.0 es de niveles, 38.0 y 39.0 de castillos, 40.0 de las capas y 41.0 de A1f; 42.0 a 44.0 están apartados para A2 y las instalaciones; **siguiente libre 45.0**).
 - `backend/.../cargas_sql._REFERENCIAS_EXTERNAS`: toda FK nueva sin cascada hacia `eliminar` debe registrarse ahí o falla `test_referencias_externas_cubre_toda_fk_sin_cascada_hacia_eliminar`.
+- `backend/.../repos/parametrico_sql.py` (`lugares`) y `calcular_elementos_de_zona.py`: corren en cada gesto. Lo que se agregue ahí se mide también con estadísticas viejas de Postgres: una consulta que repite geometrías pasó de 0.1 a 10 segundos con 800 piezas. Cada geometría se calcula una sola vez.
 - `backend/.../main.py` (handlers de errores de dominio) y `gestionar_control_cambio.py` (`resolver_en_transaccion`).
 - Propuestas de estructura (`propuesta_de_estructura`): la solicitud de concepto reutiliza esa bandeja; no crear una paralela.
 - Cerebro: `MEMORIA.md` línea 9, `4-direccion/ESTADO.md` línea 114 e `INDICE.md` línea 253 llevan el conteo de decisiones; cambian juntas.
