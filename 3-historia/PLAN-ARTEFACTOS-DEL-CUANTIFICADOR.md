@@ -5,13 +5,13 @@
 capa:       III — Historia
 pregunta:   ¿qué le falta al artefacto para que lo trazado llegue completo y bien medido al presupuesto, y en qué orden se construye?
 tiempo:     se planeó así
-corte:      2026-12-23
-verificado: contra CONTROL-AVANCE main PR 285; las cantidades de «Lo que se midió» salen de pruebas por HTTP contra Postgres con muros de ejemplo, no de una obra; las de «Capas», de un prototipo de la regla y de la geometría de la casa de prueba, sin código en la aplicación
+corte:      2026-12-24
+verificado: contra CONTROL-AVANCE main PR 291 y la rama de A1e (PR 289); las cantidades salen de pruebas por HTTP contra Postgres con una casa de prueba, no de una obra; «Cuánto del costo toca cada fase» y la regla de A1f, de los presupuestos de `Hoja1.csv`
 ```
 
 **Pedido del usuario (2026-12-21):** «Me interesa los artefactos analizalo, esto tiene que ser el exito del modulo de cuantificación, de ser necesario tambien elementos pues son complementarios».
 
-**Estado:** A1 (PR 284 y 285), A1d (PR 286, migración 0214) y A1c (PR 287, 0219 y 0220) están **construidas y mezcladas**. El usuario confirmó los niveles 3, 4 y 5, las lanzó el 2026-12-22 («Lanza ambas partes») y aprobó su tabla de cantidades el 2026-12-23 («si apruebo»). **A1e se está construyendo** desde el 2026-12-23. Todo lo marcado [Δ] cambia cantidades y necesita su tabla de antes y después aprobada por el usuario antes de mezclar.
+**Estado:** A1 (PR 284 y 285), A1d (PR 286, migración 0214) y A1c (PR 287, 0219 y 0220) están **construidas y mezcladas**. El usuario confirmó los niveles 3, 4 y 5, las lanzó el 2026-12-22 («Lanza ambas partes») y aprobó su tabla de cantidades el 2026-12-23 («si apruebo»). **A1e está construida** (PR 289, migración 0224) y espera que el usuario apruebe su tabla. Todo lo marcado [Δ] cambia cantidades y necesita su tabla de antes y después aprobada por el usuario antes de mezclar.
 
 ## Fases
 | Fase | Qué | Estado |
@@ -19,11 +19,31 @@ verificado: contra CONTROL-AVANCE main PR 285; las cantidades de «Lo que se mid
 | **A1** | Muro completo: costo por m² del artefacto (PR 285); rastro por artefacto y «lo que no está sumando», con motivo y qué hacer (PR 284) | ✅ mezclada |
 | **A1c** [Δ] | Solo se traza lo autorizado; los castillos del artefacto se ponen en la red y se editan en planta, incluido el tipo; `m` y `ml` son la misma unidad, y `m²` y `m2` también | ✅ mezclada (PR 287) |
 | **A1d** [Δ] | Niveles por altura de piso a techo (D-662): cada nivel es una losa con su número, plano, altura y partida; el muro toma la altura de su nivel y el acero del castillo llega a la losa donde arranca; el número de planta es de cada obra | ✅ mezclada (PR 286) |
-| **A1e** [Δ] | Acabados del muro por capas ordenadas e intercambiables | en construcción: primero datos y reglas, luego pantallas; se mezcla con su tabla aprobada |
+| **A1e** [Δ] | Acabados del muro por capas ordenadas e intercambiables | construida (PR 289, migración 0224); se mezcla con su tabla aprobada |
+| **A1f** [Δ] | Cada cosa cae en su partida: puertas, ventanas, pisos, plafones, azulejo, piezas e instalaciones usan la misma regla que las capas | propuesta; encargo escrito |
 | **A2** | Artefacto general: cualquier familia a partir de elementos y reglas | después |
 | **A3** | Familias nuevas, una por una: losa con trabes, cimentación, instalaciones editables | después |
 | **A4** | Elementos que faltan: bastón, contención, block hueco | después |
 | **A5** | Artefacto en obra: el residente reporta avance por artefacto | después |
+
+## Cuánto del costo toca cada fase
+Promedio de las 7 casas de `Hoja1.csv` (de $1.87 a $2.83 millones cada una), clasificando sus 2,452 partidas por lo que produce su cantidad:
+
+| Qué | % del costo | Con qué se mide |
+|---|---|---|
+| Muro: mampostería, castillos y cadenas | 15.2 | Artefacto (A1, A1c, A1d) |
+| Muro: repello, fina y pintura | 10.6 | Artefacto por capas (A1e) |
+| Espacios: piso, azulejo, zoclo y plafón | 10.3 | Tipo de espacio; llega a su planta con A1f |
+| Vanos: puertas, ventanas, boquillas y marcos de cantera | 9.2 | Vano; cuenta con A1f, salvo la cancelería, que se presupuesta como un acto por planta (3.5) |
+| Salidas de instalación, muebles y equipo | 9.3 | Punto en el plano; cuenta con A1f |
+| Losas y cimentación | 18.5 | Se presupuestan **por acto**: una por losa. El plano comprueba sus m², no cambia su importe |
+| Exteriores, cantera, asador y pérgolas | 12.1 | A mano |
+| Carpintería y herrería por pieza | 8.7 | Conteo |
+| Azotea: relleno, chaflán, impermeable y teja | 3.9 | Zona de azotea |
+| Escaleras y otros | 2.1 | Conteo |
+
+- El artefacto pasa de explicar 15 % del costo a 26 % con las capas. Con A1f, lo trazado explica cerca de la mitad.
+- Para A3, lo más barato de sumar es el **vano completo**: boquillas, marco de cantera y su sellado salen del perímetro que el vano ya tiene (2 % del costo en Zafiro Plus).
 
 ## Decisiones del usuario (2026-12-22, D-661)
 - **Castillos, dos escenarios:** el artefacto está correcto, pero en planta se puede **mover, eliminar, crear y cambiar de tipo** cada castillo.
@@ -94,7 +114,7 @@ Las partidas son las del Zafiro Plus real (`1-mundo/fuentes/programa/PROGRAMA_ZA
   - **Un castillo por lugar**, también cuando un muro interior llega a la mitad de otro sin partirlo.
   - Cada castillo se mide y se paga **por el punto donde está parado**: su alto, su concepto y la losa donde arranca. Un muro que cruza de 3.00 a 4.20 reparte su acero entre los dos.
 
-## Capas: el diseño (A1e, en construcción)
+## Capas: el diseño (A1e)
 Lista ordenada por cara (interior y fachada). El artefacto las trae puestas y un muro puede cambiar las suyas, hasta «Volver al artefacto». Cada capa lleva uno o varios conceptos por banda de altura (pintura Titan es uno; Comex son sellado, 1ª y 2ª mano).
 
 **Lo que dice el presupuesto real** (las 7 casas de `1-mundo/fuentes/programa/PROGRAMA_ZAFIRO/Hoja1.csv`):
@@ -105,8 +125,9 @@ Lista ordenada por cara (interior y fachada). El artefacto las trae puestas y un
 
 **Reglas:**
 1. Cada cara mide su largo **a paño**: más por fuera de una esquina, menos por dentro, y se corta donde llega otro muro.
-2. Cada pedazo de cara es del nivel al que da. Por encima de su techo es del nivel que arranca ahí y, si no hay, es fachada. Donde la losa topa con un muro que sigue subiendo, el grueso de la losa no lleva acabado. El cubo de una escalera es interior.
-3. La banda se mide por dentro desde el piso del nivel, y por fuera desde la calle.
+2. Cada pedazo de cara es del nivel al que da. Por encima de su techo es del nivel que arranca ahí y, si no hay, es fachada. El cubo de una escalera es interior.
+   - **El canto de la losa se aplana donde se ve:** en la fachada, donde un nivel alto asoma en otro más bajo y en el cubo de la escalera. Así un cuarto mide de piso a techo (D-662) y un muro de doble altura mide corrido, igual que a mano.
+3. La banda se mide por dentro desde el piso del nivel, y por fuera desde la calle. En planta baja, un lado con punto de nivel exterior arranca en la banqueta, igual que «Fachada por bandas» (D-656).
 4. Puertas y ventanas restan en las dos caras. Castillos y cadenas no: también se aplanan.
 5. Donde el cuarto lleva azulejo o mármol, hasta esa altura solo queda el repello. El espacio conserva piso, plafón y zoclo. **Ningún m² se paga dos veces.**
 6. Si un concepto tiene dos partidas posibles, no suma hasta elegir una, una sola vez por obra.
@@ -114,25 +135,28 @@ Lista ordenada por cara (interior y fachada). El artefacto las trae puestas y un
 8. Un revestimiento dibujado sobre el muro (0125) sigue contando por su línea; en su tramo y hasta su altura solo queda el repello.
 9. Bajo una losa inclinada cada banda se mide a lo largo de la cara, no con la altura media.
 
-**Lo que debe dar** la misma casa de prueba, con niveles 1 a 4 y repello, fina y pintura Titan en las dos caras. El prototipo y la geometría medida aparte coinciden; en la fachada alta difieren 0.4 % porque el largo de cada cara es uno solo en toda la altura.
+**Lo que da** la misma casa de prueba (losas de 0.25 y 0.12), con repello, fina y pintura Titan en las dos caras. Medido por HTTP y comparado con un cálculo aparte:
 
 | Dónde | m² de cada capa |
 |---|---|
 | Interior planta baja: hasta 3.00 y +3.00 | 246.60 y 32.88 |
 | Interior planta alta: hasta 3.00 | 246.60 |
-| Fachada: hasta 3.00 y +3.00 | 139.80 y 173.40 |
+| Fachada: hasta 3.00 y +3.00 | 139.80 y 190.64 (18.41 son del canto) |
+
+Mampostería, castillos, cadenas y acero no se mueven. Los 13 renglones suman $216,278 a precios de Zafiro Plus.
 
 | Si además… | Cambia a |
 |---|---|
 | Puerta de 0.90 × 2.10 entre los niveles 1 y 2 | Planta baja 242.82 |
-| Ventana de 1.50 × 1.20 a 2.40 del piso, en la fachada del nivel 2 | Planta baja 245.70 y 31.98; fachada 138.90 y 172.50 |
-| Ventana de 1.50 × 1.20 a 0.90 del piso, en la fachada del nivel 3 | Planta alta 244.80; fachada +3.00 171.60 |
+| Ventana de 1.50 × 1.20 a 2.40 del piso, en la fachada del nivel 2 | Planta baja 245.70 y 31.98; fachada 138.90 y 189.74 |
+| Ventana de 1.50 × 1.20 a 0.90 del piso, en la fachada del nivel 3 | Planta alta 244.80; fachada +3.00 188.84 |
 | Baño con azulejo a 2.10 en el cuarto sur del nivel 1 | Azulejo 57.54; fina de planta baja 189.06; el repello no cambia |
-| Losas de 0.20 | Planta alta 244.66; fachada +3.00 190.10 (18.64 son del canto) |
-| Cubo de escalera de 2 × 4 m en una esquina del nivel 3 | Planta alta 229.05 y, a +3.00, 17.55 |
+| Losas de 0.20 | Planta alta 246.60; fachada +3.00 192.04 |
+| Cubo de escalera de 2 × 4 m en una esquina del nivel 3 | Planta alta 229.05 y, a +3.00, 19.01 |
 | Pretil suelto de 9 m por 1.20 | 10.80 por cara: por dentro en azotea, por fuera en fachada +3.00 |
+| Banqueta a −0.30 junto a un muro de 4.00 m | Ese lado: 12.00 y, a +3.00, 1.20 |
 
-**El usuario lo confirma en la tabla de antes y después:** la fachada de planta alta se cobra completa como +3.00; el cubo de la escalera se cobra como +3.00 en planta alta; y el canto de la losa se aplana con la fachada.
+**Falta que el usuario lo confirme en la tabla de antes y después:** la fachada de planta alta se cobra completa como +3.00; el cubo de la escalera se cobra como +3.00 en planta alta; y el canto de la losa se aplana donde se ve.
 
 ## Propuesta de autorización
 | Artefacto | ¿Se traza? |
@@ -146,6 +170,22 @@ Lista ordenada por cara (interior y fachada). El artefacto las trae puestas y un
 Maqueta: `3-historia/mockups/niveles-castillos-y-capas.png` (ejemplo simplificado con las losas de Zafiro Plus).
 
 ## Abierto
+- **Puertas, ventanas, muebles, contactos y pisos no caen en su partida con el árbol real** (medido por HTTP el 2026-12-24, en una casa de dos plantas con los capítulos de Zafiro Plus). El código busca la partida en el capítulo de la planta del plano, y ahí viven en capítulos propios (`CANCELERÍA`, `CARPINTERÍA`, `MUEBLES / ILUMINACIÓN`, `ACABADOS`):
+
+  | Lo que se traza | Hoy cuenta | Debe contar |
+  |---|---|---|
+  | 5 puertas (2 en planta baja, 3 en alta) de una sola partida | 0 | 5 |
+  | 3 ventanas (1 y 2) con una partida por planta | 0 | 1 y 2 |
+  | 3 WC de una sola partida | 0 | 3 |
+  | 6 contactos de planta baja: 4 bajo la losa 3.00 y 2 bajo la 4.20 | 0 | 4 y 2 |
+  | Piso de un baño por planta | 85.84 m² en planta baja | 42.92 en cada planta |
+  | Azulejo de esos baños | 102.39 m² en planta baja | 52.68 y 49.71 |
+  | Un contacto trazado desde su partida, con el concepto repetido en la planta | 0 | 1 |
+
+  - **Una partida única cuenta siempre, aunque su rama nombre otra planta:** en Zafiro Plus, `CARPINTERÍA PB` trae las puertas y los vestidores de toda la casa.
+  - La regla (elegida, del espacio, única, fachada, la rama que nombra la planta, la que nombra la altura de su losa, o «Elige su partida») se simuló sobre las cuatro casas de dos plantas. De 1,550 partidas acomoda sola 1,464, deja 18 por elegir y no manda ninguna a otro lugar; 68 son de ramas que no nombran planta (exteriores, fachada, azotea).
+  - Es la fase **A1f**, con su propia tabla. Castillos, cadenas y acero no se tocan.
+- **Trazar muros seguidos** (corregido con A1e): la cadena avanzaba hasta que respondía el servidor y el siguiente muro salía del punto anterior si se daba el clic antes. Ahora avanza con el clic y los guardados van en fila. Venía de la red de muros (PR 240) y hacía fallar a ratos la prueba `zz-castillos-de-la-red`: una prueba que falla a ratos puede ser un error del producto.
 - **Pintura de planta alta en Zafiro Plus, por revisar:** trae los mismos m² que Oro 4.01 (muro 414.16 y plafón 108.54), y su fina es de 247 y 73. En las otras plantas fina y pintura van iguales o cerca, así que parece copiada: 167.16 y 35.54 m² de más, $8,741 por casa. Son las filas 1284 y 1285 de `Hoja1.csv`; no se corrigió nada.
 - Un muro que termina a la mitad de otro no forma la T solo: hay que usar antes «Partir tramo». Sin eso, el muro que llega mide medio grosor de más (0.075 m por su alto). Hacerlo automático cambia cantidades: va en su propia fase.
-- «Sin sumar» no ofrece «poner el concepto en la obra» (el flujo actual crea la partida sin nivel).
+- «Sin sumar» no trae el botón para poner el concepto en la obra. Al ponerlo con «Elegir del catálogo» nace sin rama ni nivel: las capas ya lo reconocen; lo demás, con A1f.
