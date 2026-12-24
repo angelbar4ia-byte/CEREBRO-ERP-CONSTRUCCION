@@ -6,12 +6,12 @@ capa:       III — Historia
 pregunta:   ¿qué le falta al artefacto para que lo trazado llegue completo y bien medido al presupuesto, y en qué orden se construye?
 tiempo:     se planeó así
 corte:      2026-12-24
-verificado: contra CONTROL-AVANCE main PR 296 y la rama de A1f (PR 295); las cantidades salen de pruebas por HTTP contra Postgres con una casa de prueba, no de una obra; «Cuánto del costo toca cada fase» y la regla de A1f, de los presupuestos de `Hoja1.csv`
+verificado: contra CONTROL-AVANCE main `216afa43` (PR 295); las cantidades salen de pruebas por HTTP contra Postgres con una casa de prueba, no de una obra; «Cuánto del costo toca cada fase» y la regla de A1f, de los presupuestos de `Hoja1.csv`
 ```
 
 **Pedido del usuario (2026-12-21):** «Me interesa los artefactos analizalo, esto tiene que ser el exito del modulo de cuantificación, de ser necesario tambien elementos pues son complementarios».
 
-**Estado:** A1 (PR 284 y 285), A1d (PR 286, migración 0214) y A1c (PR 287, 0219 y 0220) están **construidas y mezcladas**. El usuario confirmó los niveles 3, 4 y 5, las lanzó el 2026-12-22 («Lanza ambas partes») y aprobó su tabla de cantidades el 2026-12-23 («si apruebo»). A1e (PR 289, migración 0224) está **mezclada** desde el 2026-12-24, con su tabla aprobada por el usuario ese día. En la misma respuesta lanzó **A1f**, que está **construida** (PR 295, sin migración) y espera que el usuario apruebe su tabla. El mismo día pidió ver los artefactos de instalaciones; su diseño y el de A2 están escritos y también esperan su sí. Todo lo marcado [Δ] cambia cantidades y necesita su tabla de antes y después aprobada por el usuario antes de mezclar.
+**Estado:** A1 (PR 284 y 285), A1d (PR 286, migración 0214) y A1c (PR 287, 0219 y 0220) están **construidas y mezcladas**. El usuario confirmó los niveles 3, 4 y 5, las lanzó el 2026-12-22 («Lanza ambas partes») y aprobó su tabla de cantidades el 2026-12-23 («si apruebo»). A1e (PR 289, migración 0224) está **mezclada** desde el 2026-12-24, con su tabla aprobada por el usuario ese día. En la misma respuesta lanzó **A1f** (PR 295, sin migración), **mezclada** el mismo día con su tabla aprobada. También ese día pidió ver los artefactos de instalaciones y aprobó su diseño y el de A2 («Aprobar tabla y diseños»): **A2** está en construcción, sigue **D1** y al final **I1**. Todo lo marcado [Δ] cambia cantidades y necesita su tabla de antes y después aprobada por el usuario antes de mezclar.
 
 ## Fases
 | Fase | Qué | Estado |
@@ -20,10 +20,10 @@ verificado: contra CONTROL-AVANCE main PR 296 y la rama de A1f (PR 295); las can
 | **A1c** [Δ] | Solo se traza lo autorizado; los castillos del artefacto se ponen en la red y se editan en planta, incluido el tipo; `m` y `ml` son la misma unidad, y `m²` y `m2` también | ✅ mezclada (PR 287) |
 | **A1d** [Δ] | Niveles por altura de piso a techo (D-662): cada nivel es una losa con su número, plano, altura y partida; el muro toma la altura de su nivel y el acero del castillo llega a la losa donde arranca; el número de planta es de cada obra | ✅ mezclada (PR 286) |
 | **A1e** [Δ] | Acabados del muro por capas ordenadas e intercambiables | mezclada (PR 289, migración 0224) |
-| **A1f** [Δ] | Cada cosa cae en su partida: puertas, ventanas, pisos, plafones, azulejo, piezas e instalaciones usan la misma regla que las capas | construida (PR 295); se mezcla con su tabla aprobada |
-| **A2** | Artefacto general: cualquier conjunto (asador, cisterna, un WC) a partir de elementos y reglas, trazado con punto, línea, área o vano | diseño y encargo escritos; falta el sí del usuario |
-| **D1** [Δ] | Cada salida cuenta una sola vez: al volver salida un punto deja de contar en la partida donde se guardó | diseño y encargo escritos; falta el sí del usuario |
-| **I1** [Δ] | Muebles de instalación completos: un punto pone agua, drenaje, gas, eléctrica y el aparato; baño completo con un clic | diseño y encargo escritos; van después de A2 y D1 |
+| **A1f** [Δ] | Cada cosa cae en su partida: puertas, ventanas, pisos, plafones, azulejo, piezas e instalaciones usan la misma regla que las capas | ✅ mezclada (PR 295) |
+| **A2** | Artefacto general: cualquier conjunto (asador, cisterna, un WC) a partir de elementos y reglas, trazado con punto, línea, área o vano | diseño aprobado; en construcción (migración 0231) |
+| **D1** [Δ] | Cada salida cuenta una sola vez: al volver salida un punto deja de contar en la partida donde se guardó | diseño aprobado; se mezcla con su tabla aprobada |
+| **I1** [Δ] | Muebles de instalación completos: un punto pone agua, drenaje, gas, eléctrica y el aparato; baño completo con un clic | diseño aprobado; va después de A2 y D1 |
 | **I2** [Δ] | Líneas principales de instalaciones por su largo | después |
 | **A3** | Familias nuevas, una por una: losa con trabes, cimentación | después |
 | **A4** | Elementos que faltan: bastón, contención, block hueco | después |
@@ -190,7 +190,7 @@ El código buscaba la partida en el capítulo de la planta del plano, y las puer
 | Azulejo de esos baños | 102.39 m² en una sola planta; cuál, cambiaba de una vez a otra | 52.68 y 49.71 |
 | Contacto trazado desde la partida de la losa 4.20 | 0 | 1 |
 
-**Comprobado en las cuatro casas de dos plantas** (Zafiro Plus, Diamante con y sin chimenea y Oro), trazando completo lo que su presupuesto trae: 985 de 985 partidas reciben lo suyo y ninguna recibe de más; en las 208 salidas de cada casa, ninguna cae en otro lado.
+**Comprobado en las cuatro casas de dos plantas** (Zafiro Plus, Diamante con y sin chimenea y Oro), trazando completo lo que su presupuesto trae: 985 de 985 partidas reciben lo suyo y ninguna recibe de más; en las 208 salidas de cada casa, ninguna cae en otro lado. El usuario aprobó la tabla el 2026-12-24.
 
 ## Instalaciones: lo que sigue (D1 e I1)
 - **Hoy una salida puede contar dos veces.** La pantalla no deja guardar un punto sin partida, y ese enlace se queda al volverlo salida. Medido: un punto guardado en la ventana `CAN-01` y vuelto llave de nariz deja `CAN-01` en 1. D1 lo corrige y lista lo que ya estaba guardado, para que alguien decida.
