@@ -5,22 +5,22 @@
 capa:       III — Historia
 pregunta:   ¿en qué estado quedó el código, qué números y puertos están tomados y dónde chocan las ramas?
 tiempo:     se escribió así
-corte:      2026-12-23
-verificado: contra CONTROL-AVANCE main PR 287
+corte:      2026-12-24
+verificado: contra CONTROL-AVANCE main PR 291
 ```
 
 ## Estado al corte
-- **CONTROL-AVANCE main = PR 287** (`5b673317`): castillos del artefacto = 287, niveles por altura = 286, programa de obra (otra sesión) = 288; antes: A1 rastro y «sin sumar» = 284, costo por m² = 285, ajustes de precio m² y menús = 283, precio m² = 281, superintendente y Excel = 282, P2 = 274, P3 = 275, E2E = 276, P4 = 277, S5 = 278, S4 = 279, S6 = 280. **En construcción:** acabados por capas (A1e), rama `feat/acabados-por-capas`.
-- **Última migración: 0220.** Hay dos 0214 (niveles y término real de la actividad) y es correcto: `migrar.sh` lleva la cuenta por el nombre completo del archivo. La 0211 no existe. A1e usa la **0221**: la siguiente libre es **0222**. Antes de crear una, ejecuta `ls database/migrations` en main actualizado.
+- **CONTROL-AVANCE main = PR 291** (`ce3ae52d`): comparativo, catálogo global y rol Proyectos (otra sesión) = 291, castillos del artefacto = 287, niveles por altura = 286, programa de obra (otra sesión) = 288; antes: A1 rastro y «sin sumar» = 284, costo por m² = 285, ajustes de precio m² y menús = 283, precio m² = 281, superintendente y Excel = 282, P2 = 274, P3 = 275, E2E = 276, P4 = 277, S5 = 278, S4 = 279, S6 = 280. **Por mezclar:** acabados por capas (A1e), PR 289, rama `feat/acabados-por-capas`; espera que el usuario apruebe su tabla.
+- **Última migración: 0223.** Hay dos 0214 (niveles y término real de la actividad) y es correcto: `migrar.sh` lleva la cuenta por el nombre completo del archivo. La 0211 no existe. A1e usa la **0224**: la siguiente libre es **0225**. Antes de crear una, ejecuta `ls database/migrations` en main actualizado.
 - **Mezclados desde el reordenamiento:** PR 258 a 267 (reordenamiento y pendientes menores), 268 (solicitud S1, migr. 0198), 269 (S2, 0199–0200), 270 (S2.5 y parcial por línea, 0201–0202), 271 (S3 sin tolerancia libre, 0203), 272 (artefacto visible, sin migración), 273 (Presupuesto guía P1, 0204).
-- **Supabase de pruebas:** al día hasta la 0213 (2026-12-21). **Pendientes: las dos 0214 y de la 0215 a la 0220.** Lo corre el usuario desde Git Bash, siempre con un respaldo nuevo antes. Nunca pegar la contraseña en el chat; si se pegó, cambiarla.
-- **Planes vivos:** `PLAN-ARTEFACTOS-DEL-CUANTIFICADOR.md` (A1, A1c y A1d mezcladas; A1e en construcción). Cerrados salvo pendientes menores: `PLAN-SOLICITUD-DE-CAMBIO-DESDE-CUANTIFICADOR.md` (S1 a S6; compras pospuesta, el formato real del ERP lo comparte el usuario) y `PLAN-PRESUPUESTO-CATALOGO-GUIA-DEL-CUANTIFICADOR.md` (P1 a P4).
+- **Supabase de pruebas:** al día hasta la 0213 (2026-12-21). **Pendientes: las dos 0214 y de la 0215 a la 0223.** Las 0221 a 0223 se aplican antes de publicar el backend del PR 291. Lo corre el usuario desde Git Bash, siempre con un respaldo nuevo antes. Nunca pegar la contraseña en el chat; si se pegó, cambiarla.
+- **Planes vivos:** `PLAN-ARTEFACTOS-DEL-CUANTIFICADOR.md` (A1, A1c y A1d mezcladas; A1e construida, por aprobar). Cerrados salvo pendientes menores: `PLAN-SOLICITUD-DE-CAMBIO-DESDE-CUANTIFICADOR.md` (S1 a S6; compras pospuesta, el formato real del ERP lo comparte el usuario) y `PLAN-PRESUPUESTO-CATALOGO-GUIA-DEL-CUANTIFICADOR.md` (P1 a P4).
 - **Quién ejecuta:** un agente ejecutor fijado a la versión que indicó el usuario. Un alias genérico puede resolver a otra versión: no usarlo.
 
 ## Cómo abrir una rama nueva sin chocar
 1. `git fetch` y partir siempre de `origin/main` actualizado. La CI corre en el PR y otra vez en main después de cada fusión (`push` a main en `ci.yml`); los cambios de solo documentación no la disparan.
 2. Un worktree por rama en `.claude/worktrees/<nombre>`, con su propio Postgres (`/var/lib/pg-<nombre>`) y puertos propios (ver abajo).
-3. **Número de migración:** tomar el siguiente libre justo antes de abrir el PR; si otra rama mezcló una migración primero, renumerar al rebasar. Puede haber otra sesión trabajando: `git fetch` justo antes de mezclar, porque main puede cambiar mientras corre la CI (así chocaron 287 y 288 en 0215 y 0216). Cada migración lleva su `down` probado arriba/abajo/arriba.
+3. **Número de migración:** tomar el siguiente libre justo antes de abrir el PR; si otra rama mezcló una migración primero, renumerar al rebasar. Puede haber otra sesión trabajando: `git fetch` justo antes de mezclar, porque main puede cambiar mientras corre la CI (así chocaron 287 y 288 en 0215 y 0216, y 289 y 291 en 0221). Cada migración lleva su `down` probado arriba/abajo/arriba.
 4. **openapi.json y cliente Orval:** se regeneran, no se editan a mano. Tras rebasar contra main, regenerar de nuevo (es el choque más frecuente).
 5. **No correr pytest, vitest y Playwright a la vez.** Usar una base distinta para pytest que para los E2E (la semilla de E2E ensucia la base y rompe pruebas de conteo).
 6. PR por `gh api repos/angelbar4ia-byte/CONTROL-AVANCE/pulls` (gh pr create falla). Merge squash con `sha=<head>` cuando los 6 checks estén en verde y `mergeable_state` sea `clean`. Cerebro: merge normal (`merge`), verificador `python3 2-operacion/verificar-cerebro.py .`.
@@ -29,7 +29,7 @@ verificado: contra CONTROL-AVANCE main PR 287
 ## Archivos donde chocan las ramas
 - `openapi/openapi.json` y el cliente Orval generado.
 - `frontend/src/cuantificador/Cuantificador.tsx` (muy grande; casi toda fase de pantalla lo toca), `panel-lateral/PestanaPresupuesto.tsx`, `PieDeConstruir.tsx`, `elementos/PantallaDeArtefacto.tsx`.
-- `frontend/e2e/infraestructura.ts`: cada spec reserva un rango de datos de semilla; reservar el rango propio y no reutilizar (artefacto visible reservó el de castillos 31.0; 34.0 es del rastro y 35.0 del costo por m²; 36.0 es de niveles, 38.0 y 39.0 de castillos y 40.0 queda para las capas; **siguiente libre 41.0**).
+- `frontend/e2e/infraestructura.ts`: cada spec reserva un rango de datos de semilla; reservar el rango propio y no reutilizar (artefacto visible reservó el de castillos 31.0; 34.0 es del rastro y 35.0 del costo por m²; 36.0 es de niveles, 38.0 y 39.0 de castillos, 40.0 de las capas y 41.0 queda para A1f; **siguiente libre 42.0**).
 - `backend/.../cargas_sql._REFERENCIAS_EXTERNAS`: toda FK nueva sin cascada hacia `eliminar` debe registrarse ahí o falla `test_referencias_externas_cubre_toda_fk_sin_cascada_hacia_eliminar`.
 - `backend/.../main.py` (handlers de errores de dominio) y `gestionar_control_cambio.py` (`resolver_en_transaccion`).
 - Propuestas de estructura (`propuesta_de_estructura`): la solicitud de concepto reutiliza esa bandeja; no crear una paralela.
