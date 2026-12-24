@@ -6,12 +6,12 @@ capa:       III — Historia
 pregunta:   ¿qué le falta al artefacto para que lo trazado llegue completo y bien medido al presupuesto, y en qué orden se construye?
 tiempo:     se planeó así
 corte:      2026-12-24
-verificado: contra CONTROL-AVANCE main PR 291 y la rama de A1e (PR 289); las cantidades salen de pruebas por HTTP contra Postgres con una casa de prueba, no de una obra; «Cuánto del costo toca cada fase» y la regla de A1f, de los presupuestos de `Hoja1.csv`
+verificado: contra CONTROL-AVANCE main PR 289 (posterior al 291); las cantidades salen de pruebas por HTTP contra Postgres con una casa de prueba, no de una obra; «Cuánto del costo toca cada fase» y la regla de A1f, de los presupuestos de `Hoja1.csv`
 ```
 
 **Pedido del usuario (2026-12-21):** «Me interesa los artefactos analizalo, esto tiene que ser el exito del modulo de cuantificación, de ser necesario tambien elementos pues son complementarios».
 
-**Estado:** A1 (PR 284 y 285), A1d (PR 286, migración 0214) y A1c (PR 287, 0219 y 0220) están **construidas y mezcladas**. El usuario confirmó los niveles 3, 4 y 5, las lanzó el 2026-12-22 («Lanza ambas partes») y aprobó su tabla de cantidades el 2026-12-23 («si apruebo»). **A1e está construida** (PR 289, migración 0224) y espera que el usuario apruebe su tabla. Todo lo marcado [Δ] cambia cantidades y necesita su tabla de antes y después aprobada por el usuario antes de mezclar.
+**Estado:** A1 (PR 284 y 285), A1d (PR 286, migración 0214) y A1c (PR 287, 0219 y 0220) están **construidas y mezcladas**. El usuario confirmó los niveles 3, 4 y 5, las lanzó el 2026-12-22 («Lanza ambas partes») y aprobó su tabla de cantidades el 2026-12-23 («si apruebo»). A1e (PR 289, migración 0224) está **mezclada** desde el 2026-12-24, con su tabla aprobada por el usuario ese día. En la misma respuesta lanzó **A1f**, que está en construcción. Todo lo marcado [Δ] cambia cantidades y necesita su tabla de antes y después aprobada por el usuario antes de mezclar.
 
 ## Fases
 | Fase | Qué | Estado |
@@ -19,8 +19,8 @@ verificado: contra CONTROL-AVANCE main PR 291 y la rama de A1e (PR 289); las can
 | **A1** | Muro completo: costo por m² del artefacto (PR 285); rastro por artefacto y «lo que no está sumando», con motivo y qué hacer (PR 284) | ✅ mezclada |
 | **A1c** [Δ] | Solo se traza lo autorizado; los castillos del artefacto se ponen en la red y se editan en planta, incluido el tipo; `m` y `ml` son la misma unidad, y `m²` y `m2` también | ✅ mezclada (PR 287) |
 | **A1d** [Δ] | Niveles por altura de piso a techo (D-662): cada nivel es una losa con su número, plano, altura y partida; el muro toma la altura de su nivel y el acero del castillo llega a la losa donde arranca; el número de planta es de cada obra | ✅ mezclada (PR 286) |
-| **A1e** [Δ] | Acabados del muro por capas ordenadas e intercambiables | construida (PR 289, migración 0224); se mezcla con su tabla aprobada |
-| **A1f** [Δ] | Cada cosa cae en su partida: puertas, ventanas, pisos, plafones, azulejo, piezas e instalaciones usan la misma regla que las capas | propuesta; encargo escrito |
+| **A1e** [Δ] | Acabados del muro por capas ordenadas e intercambiables | mezclada (PR 289, migración 0224) |
+| **A1f** [Δ] | Cada cosa cae en su partida: puertas, ventanas, pisos, plafones, azulejo, piezas e instalaciones usan la misma regla que las capas | en construcción desde el 2026-12-24; se mezcla con su tabla aprobada |
 | **A2** | Artefacto general: cualquier familia a partir de elementos y reglas | después |
 | **A3** | Familias nuevas, una por una: losa con trabes, cimentación, instalaciones editables | después |
 | **A4** | Elementos que faltan: bastón, contención, block hueco | después |
@@ -156,7 +156,7 @@ Mampostería, castillos, cadenas y acero no se mueven. Los 13 renglones suman $2
 | Pretil suelto de 9 m por 1.20 | 10.80 por cara: por dentro en azotea, por fuera en fachada +3.00 |
 | Banqueta a −0.30 junto a un muro de 4.00 m | Ese lado: 12.00 y, a +3.00, 1.20 |
 
-**Falta que el usuario lo confirme en la tabla de antes y después:** la fachada de planta alta se cobra completa como +3.00; el cubo de la escalera se cobra como +3.00 en planta alta; y el canto de la losa se aplana donde se ve.
+**El usuario lo aprobó con la tabla de antes y después (2026-12-24):** la fachada de planta alta se cobra completa como +3.00; el cubo de la escalera se cobra como +3.00 en planta alta; y el canto de la losa se aplana donde se ve.
 
 ## Propuesta de autorización
 | Artefacto | ¿Se traza? |
