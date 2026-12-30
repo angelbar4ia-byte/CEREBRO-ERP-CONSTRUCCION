@@ -6,12 +6,12 @@ capa:       III — Historia
 pregunta:   ¿qué le falta al artefacto para que lo trazado llegue completo y bien medido al presupuesto, y en qué orden se construye?
 tiempo:     se planeó así
 corte:      2026-12-24
-verificado: contra CONTROL-AVANCE main `e1d7c510` (PR 300); las cantidades salen de pruebas por HTTP contra Postgres con una casa de prueba, no de una obra; «Cuánto del costo toca cada fase» y la regla de A1f, de los presupuestos de `Hoja1.csv`
+verificado: contra CONTROL-AVANCE main `8d6c7391` (PR 302); las cantidades salen de pruebas por HTTP contra Postgres con una casa de prueba, no de una obra; «Cuánto del costo toca cada fase» y la regla de A1f, de los presupuestos de `Hoja1.csv`
 ```
 
 **Pedido del usuario (2026-12-21):** «Me interesa los artefactos analizalo, esto tiene que ser el exito del modulo de cuantificación, de ser necesario tambien elementos pues son complementarios».
 
-**Estado:** A1 (PR 284 y 285), A1d (PR 286, migración 0214) y A1c (PR 287, 0219 y 0220) están **construidas y mezcladas**. El usuario confirmó los niveles 3, 4 y 5, las lanzó el 2026-12-22 («Lanza ambas partes») y aprobó su tabla de cantidades el 2026-12-23 («si apruebo»). A1e (PR 289, migración 0224) está **mezclada** desde el 2026-12-24, con su tabla aprobada por el usuario ese día. En la misma respuesta lanzó **A1f** (PR 295, sin migración), **mezclada** el mismo día con su tabla aprobada. También ese día pidió ver los artefactos de instalaciones y aprobó su diseño y el de A2 («Aprobar tabla y diseños»): **A2** (PR 299, migración 0231) y **D1** (PR 300, sin migración, con su tabla aprobada el 2026-12-29) quedaron **mezcladas**; **I1** está en construcción, con su tabla aprobada el mismo día. Todo lo marcado [Δ] cambia cantidades y necesita su tabla de antes y después aprobada por el usuario antes de mezclar.
+**Estado:** A1 (PR 284 y 285), A1d (PR 286, migración 0214) y A1c (PR 287, 0219 y 0220) están **construidas y mezcladas**. El usuario confirmó los niveles 3, 4 y 5, las lanzó el 2026-12-22 («Lanza ambas partes») y aprobó su tabla de cantidades el 2026-12-23 («si apruebo»). A1e (PR 289, migración 0224) está **mezclada** desde el 2026-12-24, con su tabla aprobada por el usuario ese día. En la misma respuesta lanzó **A1f** (PR 295, sin migración), **mezclada** el mismo día con su tabla aprobada. También ese día pidió ver los artefactos de instalaciones y aprobó su diseño y el de A2 («Aprobar tabla y diseños»): **A2** (PR 299, migración 0231) y **D1** (PR 300, sin migración, con su tabla aprobada el 2026-12-29) quedaron **mezcladas**, y también **I1** (PR 302, migración 0233), con su tabla aprobada el mismo día. Todo lo marcado [Δ] cambia cantidades y necesita su tabla de antes y después aprobada por el usuario antes de mezclar.
 
 ## Fases
 | Fase | Qué | Estado |
@@ -23,7 +23,7 @@ verificado: contra CONTROL-AVANCE main `e1d7c510` (PR 300); las cantidades salen
 | **A1f** [Δ] | Cada cosa cae en su partida: puertas, ventanas, pisos, plafones, azulejo, piezas e instalaciones usan la misma regla que las capas | ✅ mezclada (PR 295) |
 | **A2** | Artefacto general: cualquier conjunto (asador, cisterna, un WC) a partir de elementos y reglas, trazado con punto, línea, área o vano | ✅ mezclada (PR 299, migración 0231) |
 | **D1** [Δ] | Cada salida cuenta una sola vez: al volver salida un punto deja de contar en la partida donde se guardó | ✅ mezclada (PR 300) |
-| **I1** [Δ] | Muebles de instalación completos: un punto pone agua, drenaje, gas, eléctrica y el aparato; baño completo con un clic | diseño y tabla aprobados; en construcción (PR 302, migración 0233) |
+| **I1** [Δ] | Muebles de instalación completos: un punto pone agua, drenaje, gas, eléctrica y el aparato; baño completo con un clic | ✅ mezclada (PR 302, migración 0233) |
 | **I2** [Δ] | Líneas principales de instalaciones por su largo | después |
 | **A3** | Familias nuevas, una por una: losa con trabes, cimentación | después |
 | **A4** | Elementos que faltan: bastón, contención, block hueco | después |
@@ -194,7 +194,7 @@ El código buscaba la partida en el capítulo de la planta del plano, y las puer
 
 ## Instalaciones (D1 e I1)
 - **Una salida contaba dos veces** (corregido con D1). La pantalla no dejaba guardar un punto sin partida, y ese enlace se quedaba al volverlo salida: un punto guardado en la ventana `CAN-01` y vuelto llave de nariz dejaba `CAN-01` en 1. Con 14 salidas y recorridos al azar en Zafiro Plus quedaban mal 29 de 389 partidas ($25,412.84); ahora, ninguna. Lo guardado antes no cambia solo: sale en «N salidas también cuentan en otra partida» y alguien decide.
-- **Un WC son hoy dos puntos y unos 22 clics.** I1 lo deja en uno. Los 43 muebles salen de los conceptos del presupuesto y se cargan **por validar**; el recorrido de cada servicio sale con el mueble y solo cuenta lo que pasa de lo que su salida ya incluye.
+- **Un WC eran dos puntos y unos 22 clics;** con I1 es uno. Los 43 muebles salen de los conceptos del presupuesto y se cargan **por validar**; el recorrido de cada servicio sale con el mueble y solo cuenta lo que pasa de lo que su salida ya incluye.
 - Colocar el número correcto de muebles reproduce de 93.5 a 99.9 % del costo de instalaciones de las siete casas. Las diferencias vienen de los presupuestos.
 
 ## Propuesta de autorización
