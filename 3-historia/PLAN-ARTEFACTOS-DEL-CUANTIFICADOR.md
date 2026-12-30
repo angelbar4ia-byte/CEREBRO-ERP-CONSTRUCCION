@@ -217,6 +217,7 @@ Los cuatro: puerta interior de 0.90 × 2.10, ventana de fachada de 1.20 × 1.20,
 
 - **La losa llegaba tarde** (corregido con A3): al borrar o cambiar una losa, los acabados del muro se quedaban como estaban hasta el siguiente cambio en un muro; en Zafiro, 6 de 12 partidas. Las cantidades finales no cambian.
 - **La boquilla de la corona del pretil no la mide nada todavía** (de 24 a 124 m por casa, y 98 m más en planta alta de los dos Diamante).
+- **Por decidir: esos 98 m están en el libro de vanos y son del pretil.** `UNIDADES-ORO-Y-CONTRASTE.md` los pone en MARCOS EXTERIORES porque la boquilla fina lleva la clave de fachada. Pero `ACA-01051` y `ACA-01071` (filas 1930 y 1938 en Diamante −; 2433 y 2441 en Diamante +) miden lo mismo que el chaflán del pretil de esa planta (`ALB-03020`, 98 m), y la mano de obra de `ACA-01051` es `MOA-00213`, «MO BOQUILLA GRUESA PRETIL». No se cambió ningún libro.
 
 ## Propuesta de autorización
 | Artefacto | ¿Se traza? |
