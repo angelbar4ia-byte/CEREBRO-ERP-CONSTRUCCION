@@ -271,6 +271,7 @@ Media $488/m, CV 4 %: **utilizable**. El marco con su sellado cuesta $461/m en l
 - Jade trae 59.2 m de sellado de marco contra 52.6 m de marco exterior: 6.6 m de sellado sin marco, que no se cobran (los mismos 6.6 m que Zafiro ajustó a 21 m).
 - Diamante − y + codifican la boquilla gruesa de fachada como `ACA-01051` (la del pretil), igual que la fila 319 de Oro; Zafiro, Rubí, Zafiro Plus y Jade usan `ACA-01052`.
 - Zafiro Plus lleva la boquilla gruesa interior de la planta alta con la clave `ACA-01051`.
+- **Los 98 m de boquilla de planta alta de los dos Diamante son del pretil, no de los vanos** (visto el 2026-12-30). `ACA-01051` y `ACA-01071` (filas 1930 y 1938 en Diamante −; 2433 y 2441 en Diamante +) miden lo mismo que el chaflán del pretil de esa planta (`ALB-03020`, 98 m), y la mano de obra que paga `ACA-01051` es `MOA-00213`, «MO BOQUILLA GRUESA PRETIL»: en ALAMO 18 se pagaron 100.5 m en planta alta a ese precio ($40.00). La regla de esta sección los pone en MARCOS EXTERIORES porque la fina lleva la clave de fachada. **Por decidir:** no se cambió ningún libro.
 
 **Libros.** No hizo falta cambiar partidas ni importes en Zafiro v46 ni en Oro v22. Solo agregué una nota de contraste en el panel de VANO y de MARCOS EXTERIORES de los dos libros, para que la tasa de $138/m de Zafiro no se lea como dispersión. Las pruebas de estabilidad siguen pasando.
 

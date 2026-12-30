@@ -6,12 +6,12 @@ capa:       III — Historia
 pregunta:   ¿qué le falta al artefacto para que lo trazado llegue completo y bien medido al presupuesto, y en qué orden se construye?
 tiempo:     se planeó así
 corte:      2026-12-24
-verificado: contra CONTROL-AVANCE main `bbdc284f` (PR 305); las cantidades salen de pruebas por HTTP contra Postgres con una casa de prueba, no de una obra; «Cuánto del costo toca cada fase» y la regla de A1f, de los presupuestos de `Hoja1.csv`
+verificado: contra CONTROL-AVANCE main `315ffb24` (PR 308); las cantidades salen de pruebas por HTTP contra Postgres con una casa de prueba, no de una obra; «Cuánto del costo toca cada fase» y la regla de A1f, de los presupuestos de `Hoja1.csv`
 ```
 
 **Pedido del usuario (2026-12-21):** «Me interesa los artefactos analizalo, esto tiene que ser el exito del modulo de cuantificación, de ser necesario tambien elementos pues son complementarios».
 
-**Estado:** A1 (PR 284 y 285), A1d (PR 286, migración 0214) y A1c (PR 287, 0219 y 0220) están **construidas y mezcladas**. El usuario confirmó los niveles 3, 4 y 5, las lanzó el 2026-12-22 («Lanza ambas partes») y aprobó su tabla de cantidades el 2026-12-23 («si apruebo»). A1e (PR 289, migración 0224) está **mezclada** desde el 2026-12-24, con su tabla aprobada por el usuario ese día. En la misma respuesta lanzó **A1f** (PR 295, sin migración), **mezclada** el mismo día con su tabla aprobada. También ese día pidió ver los artefactos de instalaciones y aprobó su diseño y el de A2 («Aprobar tabla y diseños»): **A2** (PR 299, migración 0231) y **D1** (PR 300, sin migración, con su tabla aprobada el 2026-12-29) quedaron **mezcladas**, y también **I1** (PR 302, migración 0233), con su tabla aprobada el mismo día. **I2** (PR 305, migración 0236), lanzada el 2026-12-30, está **mezclada** con su tabla aprobada el 2026-12-30. Todo lo marcado [Δ] cambia cantidades y necesita su tabla de antes y después aprobada por el usuario antes de mezclar.
+**Estado:** A1 (PR 284 y 285), A1d (PR 286, migración 0214) y A1c (PR 287, 0219 y 0220) están **construidas y mezcladas**. El usuario confirmó los niveles 3, 4 y 5, las lanzó el 2026-12-22 («Lanza ambas partes») y aprobó su tabla de cantidades el 2026-12-23 («si apruebo»). A1e (PR 289, migración 0224) está **mezclada** desde el 2026-12-24, con su tabla aprobada por el usuario ese día. En la misma respuesta lanzó **A1f** (PR 295, sin migración), **mezclada** el mismo día con su tabla aprobada. También ese día pidió ver los artefactos de instalaciones y aprobó su diseño y el de A2 («Aprobar tabla y diseños»): **A2** (PR 299, migración 0231) y **D1** (PR 300, sin migración, con su tabla aprobada el 2026-12-29) quedaron **mezcladas**, y también **I1** (PR 302, migración 0233), con su tabla aprobada el mismo día. **I2** (PR 305, migración 0236), lanzada el 2026-12-30, está **mezclada** con su tabla aprobada el 2026-12-30. Ese día el usuario lanzó también **A3** por el **vano completo** (PR 308, migración 0238), **mezclado** con su tabla aprobada el 2026-12-30. Todo lo marcado [Δ] cambia cantidades y necesita su tabla de antes y después aprobada por el usuario antes de mezclar.
 
 ## Fases
 | Fase | Qué | Estado |
@@ -25,7 +25,8 @@ verificado: contra CONTROL-AVANCE main `bbdc284f` (PR 305); las cantidades salen
 | **D1** [Δ] | Cada salida cuenta una sola vez: al volver salida un punto deja de contar en la partida donde se guardó | ✅ mezclada (PR 300) |
 | **I1** [Δ] | Muebles de instalación completos: un punto pone agua, drenaje, gas, eléctrica y el aparato; baño completo con un clic | ✅ mezclada (PR 302, migración 0233) |
 | **I2** [Δ] | Líneas principales de agua y drenaje: se traza el recorrido y cuenta la línea que lo cubre; el tubo de cada mueble termina en ella | ✅ mezclada (PR 305, migración 0236) |
-| **A3** | Familias nuevas, una por una: losa con trabes, cimentación | después |
+| **A3** [Δ] | Vano completo: la puerta o ventana cuenta al colocarse su boquilla, su marco de cantera y su sellado | ✅ mezclada (PR 308, migración 0238) |
+| **A3** | Familias que siguen, una por una: losa con trabes, cimentación | después |
 | **A4** | Elementos que faltan: bastón, contención, block hueco | después |
 | **A5** | Artefacto en obra: el residente reporta avance por artefacto | después |
 
@@ -46,7 +47,7 @@ Promedio de las 7 casas de `Hoja1.csv` (de $1.87 a $2.83 millones cada una), cla
 | Escaleras y otros | 2.1 | Conteo |
 
 - El artefacto pasa de explicar 15 % del costo a 26 % con las capas. Con A1f, lo trazado explica cerca de la mitad.
-- Para A3, lo más barato de sumar es el **vano completo**: boquillas, marco de cantera y su sellado salen del perímetro que el vano ya tiene (2 % del costo en Zafiro Plus).
+- El **vano completo** (A3) suma boquillas, marco de cantera y su sellado con el perímetro que el vano ya tiene (2 % del costo en Zafiro Plus).
 
 ## Decisiones del usuario (2026-12-22, D-661)
 - **Castillos, dos escenarios:** el artefacto está correcto, pero en planta se puede **mover, eliminar, crear y cambiar de tipo** cada castillo.
@@ -197,6 +198,25 @@ El código buscaba la partida en el capítulo de la planta del plano, y las puer
 - **Un WC eran dos puntos y unos 22 clics;** con I1 es uno. Los 43 muebles salen de los conceptos del presupuesto y se cargan **por validar**; el recorrido de cada servicio sale con el mueble y solo cuenta lo que pasa de lo que su salida ya incluye.
 - **La línea principal no se medía** (I2): eran 34 partidas en las siete casas, de $8,353.69 a $11,641.83 por casa. Se traza por planta y cuenta una vez la más corta que cubre su largo; si ninguna alcanza, cuenta la más larga y dice cuántos metros faltan, sin inventar otro concepto. Con ella, el tubo de cada mueble termina en la línea y no en la toma: con los muebles repartidos al azar, lo que se contaba de más baja de 565–702 m a 94–185 m por casa. Una obra sin líneas queda igual.
 - Colocar el número correcto de muebles reproduce de 93.5 a 99.9 % del costo de instalaciones de las siete casas. Las diferencias vienen de los presupuestos.
+
+## Vano completo (A3)
+**Pedido del usuario (2026-12-30):** «Si, empieza el vano completo». A la pregunta de si donde hay marco de cantera se cuenta también la boquilla de fachada: «Si, y hay que dejar uno para el interior como en zafiro».
+
+- **Antes no se medía nada de esto:** boquilla, marco y sellado son de $31,987 a $70,823 por casa (2.2 % en promedio) y colocar una puerta o ventana sumaba $0.
+- **Tres tipos:** «Marco solo en fachada» (el que se propone), «Marco también por dentro» y «Sin marco». La boquilla cuenta en los tres, también debajo del marco. El sellado mide lo mismo que su marco. El durmiente y su sellado vienen apagados.
+- **Cada cara a su partida:** lo interior va a la partida de su planta y lo de fachada a la única cuya rama nombra la fachada. Una puerta entre un cuarto y la calle cuenta las dos.
+- **El marco por dentro solo tiene partida en Zafiro.** En las otras seis casas ese renglón sale en «Sin sumar» con «Falta la partida», y cuenta en cuanto se pone con «Elegir del catálogo».
+
+| Casa | Cuatro vanos por planta | Con una puerta más, con marco por dentro |
+|---|---|---|
+| Zafiro | $6,639.17 | $9,389.20 |
+| Rubí y Jade | $6,639.17 | $7,291.97 |
+| Zafiro Plus, los dos Diamante y Oro (dos plantas) | $13,278.35 | $13,931.15 |
+
+Los cuatro: puerta interior de 0.90 × 2.10, ventana de fachada de 1.20 × 1.20, puerta de fachada de 0.90 × 2.10 y otra ventana de fachada sin marco. Antes, $0 en las siete.
+
+- **La losa llegaba tarde** (corregido con A3): al borrar o cambiar una losa, los acabados del muro se quedaban como estaban hasta el siguiente cambio en un muro; en Zafiro, 6 de 12 partidas. Las cantidades finales no cambian.
+- **La boquilla de la corona del pretil no la mide nada todavía** (de 24 a 124 m por casa, y 98 m más en planta alta de los dos Diamante).
 
 ## Propuesta de autorización
 | Artefacto | ¿Se traza? |
