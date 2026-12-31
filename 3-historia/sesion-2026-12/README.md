@@ -39,12 +39,12 @@ Se aplicó desde Git Bash con `database/scripts/migrar.sh`: respaldo previo de 4
 ## Archivos de esta carpeta
 
 - `DECISIONES-Y-PENDIENTES.md`: las decisiones del usuario, en orden, y lo que sigue sin responder.
-- `CLAVES-PROVISIONALES-EJ.csv`: las 64 claves provisionales EJ sin autorizar, con una columna para la decisión de Control de obra.
+- `CLAVES-PROVISIONALES-EJ.csv`: las 66 claves provisionales EJ sin autorizar (64 de esta sesión y dos del desagüe del mini split, PR 315), con una columna para la decisión de Control de obra.
 - `RECONOCIMIENTO-HIDROSANITARIO.md` y `RECONOCIMIENTO-ARTEFACTO-MURO.md`: los dos reconocimientos de solo lectura.
 
 ## Lo que sigue abierto
 
-- Autorizar o rechazar las 64 claves provisionales (`EJ-701` a `EJ-898`, ver el CSV). Dos claves se repiten entre familias del mockup (`EJ-761` y `EJ-771`).
+- Autorizar o rechazar las 66 claves provisionales (`EJ-701` a `EJ-898`, ver el CSV). Dos claves se repiten entre familias del mockup (`EJ-761` y `EJ-771`).
 - Fases F4 a F7 del primer artefacto de muro: dalas sobre vano, desplante interrumpido en puertas, castillos en jambas y esquinas, acabados desde el muro, validación como compuerta.
 - Cadenas del muro confinado: qué concepto paga el desplante y cuál el cerramiento, que deben decir los drivers del Paramétrico (`EST-02310`, `EST-02320`, `BAP-01100`). Hoy van propuestos «por confirmar».
 - Anomalías de catálogo que el usuario revisa antes de proponer correcciones (hidrosanitaria, gas y eléctrica): ver los reconocimientos y las preguntas de cada elemento.
