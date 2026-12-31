@@ -53,6 +53,8 @@ EJ-873,m,"Tubería PVC sanitario 2"" por ml instalada: solo el exceso sobre el t
 EJ-874,m,"Tubería PVC sanitario 3"" por ml instalada: solo el exceso sobre el tubo de las salidas conectadas (sin mano de obra)",Recorrido sanitario,PR 222,"Insumo SAN-00020 (TMO, 1/6 de tramo por ml)",
 EJ-875,m,"Tubería PVC sanitario 4"" por ml instalada: solo el exceso sobre el tubo de las salidas conectadas (sin mano de obra)",Recorrido sanitario,PR 222,"Insumo SAN-00019 (TMO, 1/6 de tramo por ml)",
 EJ-876,m,"Tubería PVC sanitario 6"" por ml instalada: solo el exceso sobre el tubo de las salidas conectadas (sin mano de obra)",Recorrido sanitario,PR 222,"Insumo SAN-00018 (TMO, 1/6 de tramo por ml)",
+EJ-877,m,"Tubería PVC HD 1/2"" por ml instalada: solo el exceso sobre el tubo de las salidas conectadas (sin mano de obra)",Recorrido sanitario,PR 315,"Desagüe del mini split. Insumo HID-00061 (TMO, 1/6 de tramo por ml)",
+EJ-878,m,"Tubería PVC HD 3/4"" por ml instalada: solo el exceso sobre el tubo de las salidas conectadas (sin mano de obra)",Recorrido sanitario,PR 315,"Desagüe del mini split cuando pase a 3/4"". Sin insumo: falta registrar el tubo",
 EJ-880,m,"Tubería de gas PE-AL-PE 3/8"" por ml instalada: solo el exceso sobre el tubo de las salidas (sin mano de obra)",Recorrido de gas,PR 224,Insumo IGS-00014 ($22.85/m); el mismo tubo está como HID-00025 ($34.54/m): confirmar cuál,
 EJ-890,m,Ducto eléctrico poliducto 1/2 por ml: solo el exceso sobre el ducto de las salidas conectadas (sin mano de obra),Recorrido de ducto,PR 225,Insumo ELE-00001,
 EJ-891,m,Ducto eléctrico poliducto 3/4 por ml: solo el exceso sobre el ducto de las salidas conectadas (sin mano de obra),Recorrido de ducto,PR 225,Insumo ELE-00080,

@@ -6,12 +6,12 @@ capa:       III — Historia
 pregunta:   ¿qué le falta al artefacto para que lo trazado llegue completo y bien medido al presupuesto, y en qué orden se construye?
 tiempo:     se planeó así
 corte:      2026-12-24
-verificado: contra CONTROL-AVANCE main `040f66cc` (PR 313); las cantidades salen de pruebas por HTTP contra Postgres con una casa de prueba, no de una obra; «Cuánto del costo toca cada fase» y la regla de A1f, de los presupuestos de `Hoja1.csv`
+verificado: contra CONTROL-AVANCE main `0bbd1b44` (PR 316); las cantidades salen de pruebas por HTTP contra Postgres con una casa de prueba, no de una obra; «Cuánto del costo toca cada fase» y la regla de A1f, de los presupuestos de `Hoja1.csv`
 ```
 
 **Pedido del usuario (2026-12-21):** «Me interesa los artefactos analizalo, esto tiene que ser el exito del modulo de cuantificación, de ser necesario tambien elementos pues son complementarios».
 
-**Estado:** A1 (PR 284 y 285), A1d (PR 286, migración 0214) y A1c (PR 287, 0219 y 0220) están **construidas y mezcladas**. El usuario confirmó los niveles 3, 4 y 5, las lanzó el 2026-12-22 («Lanza ambas partes») y aprobó su tabla de cantidades el 2026-12-23 («si apruebo»). A1e (PR 289, migración 0224) está **mezclada** desde el 2026-12-24, con su tabla aprobada por el usuario ese día. En la misma respuesta lanzó **A1f** (PR 295, sin migración), **mezclada** el mismo día con su tabla aprobada. También ese día pidió ver los artefactos de instalaciones y aprobó su diseño y el de A2 («Aprobar tabla y diseños»): **A2** (PR 299, migración 0231) y **D1** (PR 300, sin migración, con su tabla aprobada el 2026-12-29) quedaron **mezcladas**, y también **I1** (PR 302, migración 0233), con su tabla aprobada el mismo día. **I2** (PR 305, migración 0236), lanzada el 2026-12-30, está **mezclada** con su tabla aprobada el 2026-12-30. Ese día el usuario lanzó también **A3** por el **vano completo** (PR 308, migración 0238), **mezclado** con su tabla aprobada el 2026-12-30. El 2026-12-31 aprobó la tabla de **F1** (PR 310, migración 0239), **mezclado** ese día, y el diseño del **dibujo del plano** (G1, PR 311 y 313, migración 0240), **mezclado** también ese día. Entonces lanzó la **hoja nítida al acercar** (N1) y las seis **láminas constructivas** (L1). Todo lo marcado [Δ] cambia cantidades y necesita su tabla de antes y después aprobada por el usuario antes de mezclar.
+**Estado:** A1 (PR 284 y 285), A1d (PR 286, migración 0214) y A1c (PR 287, 0219 y 0220) están **construidas y mezcladas**. El usuario confirmó los niveles 3, 4 y 5, las lanzó el 2026-12-22 («Lanza ambas partes») y aprobó su tabla de cantidades el 2026-12-23 («si apruebo»). A1e (PR 289, migración 0224) está **mezclada** desde el 2026-12-24, con su tabla aprobada por el usuario ese día. En la misma respuesta lanzó **A1f** (PR 295, sin migración), **mezclada** el mismo día con su tabla aprobada. También ese día pidió ver los artefactos de instalaciones y aprobó su diseño y el de A2 («Aprobar tabla y diseños»): **A2** (PR 299, migración 0231) y **D1** (PR 300, sin migración, con su tabla aprobada el 2026-12-29) quedaron **mezcladas**, y también **I1** (PR 302, migración 0233), con su tabla aprobada el mismo día. **I2** (PR 305, migración 0236), lanzada el 2026-12-30, está **mezclada** con su tabla aprobada el 2026-12-30. Ese día el usuario lanzó también **A3** por el **vano completo** (PR 308, migración 0238), **mezclado** con su tabla aprobada el 2026-12-30. El 2026-12-31 aprobó la tabla de **F1** (PR 310, migración 0239), **mezclado** ese día, y el diseño del **dibujo del plano** (G1, PR 311 y 313, migración 0240), **mezclado** también ese día. Entonces lanzó la **hoja nítida al acercar** (N1, PR 316) y las seis **láminas constructivas** (L1): la primera parte (PR 314, migración 0241) y la hoja nítida están **mezcladas**, y la segunda parte está en construcción. También el 2026-12-31 aprobó el **desagüe del mini split** en PVC HD de 1/2" (MS1, PR 315, migración 0242), **mezclado** ese día. Todo lo marcado [Δ] cambia cantidades y necesita su tabla de antes y después aprobada por el usuario antes de mezclar.
 
 ## Fases
 | Fase | Qué | Estado |
@@ -28,8 +28,9 @@ verificado: contra CONTROL-AVANCE main `040f66cc` (PR 313); las cantidades salen
 | **A3** [Δ] | Vano completo: la puerta o ventana cuenta al colocarse su boquilla, su marco de cantera y su sellado | ✅ mezclada (PR 308, migración 0238) |
 | **F1** [Δ] | Lo medido sigue al momento a lo que cambia: escala, cuartos, nivel exterior, partidas y separación de castillos | ✅ mezclada (PR 310, migración 0239) |
 | **G1** | Dibujo del plano: cada cosa se reconoce a la vista y el vano se ve de frente. No cambia cantidades | ✅ mezclada (PR 311 y 313, migración 0240) |
-| **N1** | Hoja nítida al acercar: lo que se ve se vuelve a dibujar desde el PDF. No cambia cantidades | en construcción |
-| **L1** | Láminas constructivas: seis planos de obra en PDF a escala, hechos con lo trazado. No cambia cantidades | en construcción (migración 0241) |
+| **MS1** [Δ] | Desagüe del mini split en PVC HD de 1/2" y no en PVC sanitario de 4" | ✅ mezclada (PR 315, migración 0242) |
+| **N1** | Hoja nítida al acercar: lo que se ve se vuelve a dibujar desde el PDF. No cambia cantidades | ✅ mezclada (PR 316) |
+| **L1** | Láminas constructivas: seis planos de obra en PDF a escala, hechos con lo trazado. No cambia cantidades | ✅ albañilería, puertas y ventanas (PR 314, migración 0241); acabados e instalaciones, en construcción |
 | **A3** | Familias que siguen, una por una: losa con trabes, cimentación | después |
 | **A4** | Elementos que faltan: bastón, contención, block hueco | después |
 | **A5** | Artefacto en obra: el residente reporta avance por artefacto | después |
@@ -202,6 +203,7 @@ El código buscaba la partida en el capítulo de la planta del plano, y las puer
 - **Un WC eran dos puntos y unos 22 clics;** con I1 es uno. Los 43 muebles salen de los conceptos del presupuesto y se cargan **por validar**; el recorrido de cada servicio sale con el mueble y solo cuenta lo que pasa de lo que su salida ya incluye.
 - **La línea principal no se medía** (I2): eran 34 partidas en las siete casas, de $8,353.69 a $11,641.83 por casa. Se traza por planta y cuenta una vez la más corta que cubre su largo; si ninguna alcanza, cuenta la más larga y dice cuántos metros faltan, sin inventar otro concepto. Con ella, el tubo de cada mueble termina en la línea y no en la toma: con los muebles repartidos al azar, lo que se contaba de más baja de 565–702 m a 94–185 m por casa. Una obra sin líneas queda igual.
 - Colocar el número correcto de muebles reproduce de 93.5 a 99.9 % del costo de instalaciones de las siete casas. Las diferencias vienen de los presupuestos.
+- **El desagüe del mini split salía de 4"** (corregido con MS1): el catálogo lo pide de 1/2" (`ISN-01130` a `ISN-01133`) y su salida ya trae 6 m, que no se le restaban. En las casas de prueba, 6.54 m de 4" quedaron en 0.54 m de 1/2", y 15.85 en 9.85. Lo que pasa de 6 m va en `EJ-877` (PVC HD 1/2"). El usuario aprobó las cantidades el 2026-12-31. **Después será de 3/4":** falta que registre el tubo PVC HD de 3/4" y sus salidas; `EJ-878` ya lo espera, sin insumo.
 
 ## Vano completo (A3)
 **Pedido del usuario (2026-12-30):** «Si, empieza el vano completo». A la pregunta de si donde hay marco de cantera se cuenta también la boquilla de fachada: «Si, y hay que dejar uno para el interior como en zafiro».
@@ -259,7 +261,9 @@ Los cuatro: puerta interior de 0.90 × 2.10, ventana de fachada de 1.20 × 1.20,
 - **Por qué se ve borrosa:** el PDF se convierte una vez en imagen, al doble de su tamaño, y al acercar se estira esa imagen.
 - **Qué cambia:** cuando la vista se detiene, solo la parte que se ve se vuelve a dibujar desde el PDF, encima de la imagen de siempre. Al mover el plano no se espera nada.
 - **Qué no cambia:** escala, trazos y cantidades. La medida con que se convierte el PDF (`ESCALA_PDF`) define las coordenadas de todo lo trazado y no se toca.
-- Solo mejora las hojas en PDF. La velocidad se compara con main antes de mezclar.
+- Solo mejora las hojas en PDF.
+- **Velocidad:** abrir, mover y acercar tardan lo mismo que antes, dentro de lo que varía la medición. El detalle tarda 0.05 s en una hoja normal y 0.34 s en una muy cargada (0.15 y 0.58 s en pantallas de alta resolución), y mientras tanto se puede seguir trabajando.
+- **Memoria:** recién acercado, de 102 a 385 MB más en una hoja normal y de 635 a 824 en una muy cargada; a los 15 segundos, de 94 a 410; cuando el equipo pide memoria, de 16 a 108. En celular y tableta el detalle es la mitad de grande. No se probó en un iPhone o iPad de verdad.
 
 ## Láminas constructivas (L1)
 **Pedido del usuario (2026-12-31):** «vamos proponer imprimir planos constructivos». **Sobre la muestra:** «Si, aprobar las seis láminas».
@@ -268,6 +272,9 @@ Los cuatro: puerta interior de 0.90 × 2.10, ventana de fachada de 1.20 × 1.20,
 - **Dicen lo mismo que el Cuantificador:** las tablas salen de las mismas cuentas; la lámina no mide. Las cantidades salen solo si se piden al imprimir; grosores, alturas y anchos salen siempre. Precios, nunca.
 - **Lo que no está capturado se dice:** norte, circuitos, calibre, pendientes. Los ejes los propone el sistema y se corrigen.
 - **Por ahora toda lámina es «Borrador».** Después: revisiones numeradas que emite Control de obra, código QR para saber si sigue vigente, logotipo y el pie de plano propio del cliente.
+- **Ya se imprimen albañilería (ALB) y puertas y ventanas (VAN)**, con ejes, cotas, corte del muro, secciones de castillos y cadenas, y cada vano de frente. Los ejes y el norte de la hoja son datos nuevos (migración 0241); no entran en ninguna cantidad.
+- **Un vano de fachada se ve desde afuera** solo cuando se sabe dónde queda la calle; si no, la lámina lo avisa. Con la hoja en espejo, las bisagras también se voltean.
+- **Falta:** la hoja original tenue de fondo, un muro en diagonal (va sin eje y sin cotas, con aviso), cuántas hojas lleva una corrediza y el gas.
 - El PDF se arma en el navegador (jsPDF con svg2pdf), todo en vector. Se descartó hacerlo en el servidor porque obligaba a repetir los dibujos.
 
 ## Propuesta de autorización
@@ -286,4 +293,4 @@ Maqueta: `3-historia/mockups/niveles-castillos-y-capas.png` (ejemplo simplificad
 - **Pintura de planta alta en Zafiro Plus, por revisar:** trae los mismos m² que Oro 4.01 (muro 414.16 y plafón 108.54), y su fina es de 247 y 73. En las otras plantas fina y pintura van iguales o cerca, así que parece copiada: 167.16 y 35.54 m² de más, $8,741 por casa. Son las filas 1284 y 1285 de `Hoja1.csv`; no se corrigió nada.
 - Un muro que termina a la mitad de otro no forma la T solo: hay que usar antes «Partir tramo». Sin eso, el muro que llega mide medio grosor de más (0.075 m por su alto). Hacerlo automático cambia cantidades: va en su propia fase.
 - «Sin sumar» no trae el botón para poner el concepto en la obra. Al ponerlo con «Elegir del catálogo» nace sin rama ni nivel: las capas ya lo reconocen y, con A1f, todo lo demás.
-- **Desagüe del mini split, por decidir:** hoy sale de 4" y el catálogo lo pide de 1/2" (`ISN-01130` a `ISN-01133`), así que lo que pasa de 6 m cuenta en el concepto de tubo de 4". Preguntado al usuario el 2026-12-31. Cambia cantidades: con su tabla.
+- **Mini split de 3/4":** el usuario lo cambiará después (2026-12-31). Falta registrar el tubo PVC HD de 3/4" y sus salidas en el catálogo.

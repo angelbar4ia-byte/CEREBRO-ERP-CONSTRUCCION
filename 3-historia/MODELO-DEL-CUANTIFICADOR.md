@@ -93,7 +93,7 @@ Los escenarios 1 a 4 (`2-operacion/WORKFLOWS.md` §8.9, D-571 a D-580) son **de 
 ## 9. Conceptos nuevos
 
 - **Un solo flujo para todos:** elegir un concepto existente o proponer uno nuevo, con la misma bandeja de autorización de Control de obra (usuario).
-- **Antes:** partir de los conceptos que ya tenemos y **completarlos** (las 64 claves provisionales EJ de `3-historia/sesion-2026-12/CLAVES-PROVISIONALES-EJ.csv` y las anomalías de catálogo); cómo se crean los nuevos se platica después (usuario).
+- **Antes:** partir de los conceptos que ya tenemos y **completarlos** (las 66 claves provisionales EJ de `3-historia/sesion-2026-12/CLAVES-PROVISIONALES-EJ.csv` y las anomalías de catálogo); cómo se crean los nuevos se platica después (usuario).
 
 ## 10. Niveles: el límite
 
