@@ -6,12 +6,12 @@ capa:       III — Historia
 pregunta:   ¿qué le falta al artefacto para que lo trazado llegue completo y bien medido al presupuesto, y en qué orden se construye?
 tiempo:     se planeó así
 corte:      2026-12-24
-verificado: contra CONTROL-AVANCE main `315ffb24` (PR 308); las cantidades salen de pruebas por HTTP contra Postgres con una casa de prueba, no de una obra; «Cuánto del costo toca cada fase» y la regla de A1f, de los presupuestos de `Hoja1.csv`
+verificado: contra CONTROL-AVANCE main `5d5f2c28` (PR 310); las cantidades salen de pruebas por HTTP contra Postgres con una casa de prueba, no de una obra; «Cuánto del costo toca cada fase» y la regla de A1f, de los presupuestos de `Hoja1.csv`
 ```
 
 **Pedido del usuario (2026-12-21):** «Me interesa los artefactos analizalo, esto tiene que ser el exito del modulo de cuantificación, de ser necesario tambien elementos pues son complementarios».
 
-**Estado:** A1 (PR 284 y 285), A1d (PR 286, migración 0214) y A1c (PR 287, 0219 y 0220) están **construidas y mezcladas**. El usuario confirmó los niveles 3, 4 y 5, las lanzó el 2026-12-22 («Lanza ambas partes») y aprobó su tabla de cantidades el 2026-12-23 («si apruebo»). A1e (PR 289, migración 0224) está **mezclada** desde el 2026-12-24, con su tabla aprobada por el usuario ese día. En la misma respuesta lanzó **A1f** (PR 295, sin migración), **mezclada** el mismo día con su tabla aprobada. También ese día pidió ver los artefactos de instalaciones y aprobó su diseño y el de A2 («Aprobar tabla y diseños»): **A2** (PR 299, migración 0231) y **D1** (PR 300, sin migración, con su tabla aprobada el 2026-12-29) quedaron **mezcladas**, y también **I1** (PR 302, migración 0233), con su tabla aprobada el mismo día. **I2** (PR 305, migración 0236), lanzada el 2026-12-30, está **mezclada** con su tabla aprobada el 2026-12-30. Ese día el usuario lanzó también **A3** por el **vano completo** (PR 308, migración 0238), **mezclado** con su tabla aprobada el 2026-12-30. Todo lo marcado [Δ] cambia cantidades y necesita su tabla de antes y después aprobada por el usuario antes de mezclar.
+**Estado:** A1 (PR 284 y 285), A1d (PR 286, migración 0214) y A1c (PR 287, 0219 y 0220) están **construidas y mezcladas**. El usuario confirmó los niveles 3, 4 y 5, las lanzó el 2026-12-22 («Lanza ambas partes») y aprobó su tabla de cantidades el 2026-12-23 («si apruebo»). A1e (PR 289, migración 0224) está **mezclada** desde el 2026-12-24, con su tabla aprobada por el usuario ese día. En la misma respuesta lanzó **A1f** (PR 295, sin migración), **mezclada** el mismo día con su tabla aprobada. También ese día pidió ver los artefactos de instalaciones y aprobó su diseño y el de A2 («Aprobar tabla y diseños»): **A2** (PR 299, migración 0231) y **D1** (PR 300, sin migración, con su tabla aprobada el 2026-12-29) quedaron **mezcladas**, y también **I1** (PR 302, migración 0233), con su tabla aprobada el mismo día. **I2** (PR 305, migración 0236), lanzada el 2026-12-30, está **mezclada** con su tabla aprobada el 2026-12-30. Ese día el usuario lanzó también **A3** por el **vano completo** (PR 308, migración 0238), **mezclado** con su tabla aprobada el 2026-12-30. El 2026-12-31 aprobó la tabla de **F1** (PR 310, migración 0239), **mezclado** ese día, y el diseño del **dibujo del plano** (G1), que está en construcción. Todo lo marcado [Δ] cambia cantidades y necesita su tabla de antes y después aprobada por el usuario antes de mezclar.
 
 ## Fases
 | Fase | Qué | Estado |
@@ -26,6 +26,8 @@ verificado: contra CONTROL-AVANCE main `315ffb24` (PR 308); las cantidades salen
 | **I1** [Δ] | Muebles de instalación completos: un punto pone agua, drenaje, gas, eléctrica y el aparato; baño completo con un clic | ✅ mezclada (PR 302, migración 0233) |
 | **I2** [Δ] | Líneas principales de agua y drenaje: se traza el recorrido y cuenta la línea que lo cubre; el tubo de cada mueble termina en ella | ✅ mezclada (PR 305, migración 0236) |
 | **A3** [Δ] | Vano completo: la puerta o ventana cuenta al colocarse su boquilla, su marco de cantera y su sellado | ✅ mezclada (PR 308, migración 0238) |
+| **F1** [Δ] | Lo medido sigue al momento a lo que cambia: escala, cuartos, nivel exterior, partidas y separación de castillos | ✅ mezclada (PR 310, migración 0239) |
+| **G1** | Dibujo del plano: cada cosa se reconoce a la vista y el vano se ve de frente. No cambia cantidades | en construcción |
 | **A3** | Familias que siguen, una por una: losa con trabes, cimentación | después |
 | **A4** | Elementos que faltan: bastón, contención, block hueco | después |
 | **A5** | Artefacto en obra: el residente reporta avance por artefacto | después |
@@ -218,6 +220,34 @@ Los cuatro: puerta interior de 0.90 × 2.10, ventana de fachada de 1.20 × 1.20,
 - **La losa llegaba tarde** (corregido con A3): al borrar o cambiar una losa, los acabados del muro se quedaban como estaban hasta el siguiente cambio en un muro; en Zafiro, 6 de 12 partidas. Las cantidades finales no cambian.
 - **La boquilla de la corona del pretil no la mide nada todavía** (de 24 a 124 m por casa, y 98 m más en planta alta de los dos Diamante).
 - **Por decidir: esos 98 m están en el libro de vanos y son del pretil.** `UNIDADES-ORO-Y-CONTRASTE.md` los pone en MARCOS EXTERIORES porque la boquilla fina lleva la clave de fachada. Pero `ACA-01051` y `ACA-01071` (filas 1930 y 1938 en Diamante −; 2433 y 2441 en Diamante +) miden lo mismo que el chaflán del pretil de esa planta (`ALB-03020`, 98 m), y la mano de obra de `ACA-01051` es `MOA-00213`, «MO BOQUILLA GRUESA PRETIL». No se cambió ningún libro.
+
+## Lo medido al momento (F1)
+**Aprobado por el usuario (2026-12-31):** «Aprobar dibujos y tabla». Varios gestos guardaban cantidades viejas hasta que alguien sincronizaba. Ahora la obra se rehace en el mismo gesto.
+
+| Cuando… | Antes | Ahora |
+|---|---|---|
+| Se mide el muro de planta baja de Diamante con chimenea (216.09 m², $83,626.83) | En 4 de 10 obras cayó en FORJADO DE CHIMENEA | Siempre en ESTRUCTURA PB |
+| Se corrige la escala y 10 m pasan a 12 m | Piso del cuarto 42.92 m² | 62.30 m² |
+| Esa escala, castillos cada 3 m en un muro de 9 m | 4 | 5 |
+| Esa escala, con una puerta puesta | Se corre sobre su muro | Se queda en su lugar |
+| Separación de castillos de la obra de 3 a 1.5 m | 4 castillos | 7 |
+| Se confirma un cuarto como baño | Piso 0 | 42.92 m² |
+| Nivel exterior a −1.20 | Pintura de fachada 330.44; repello y fina 190.64 m² | 341.33 y 201.53 m² |
+
+- Las siete casas con su presupuesto completo miden lo mismo. En dos casas, seis calibraciones al azar y el regreso a la escala de partida no dejan nada viejo ni distinto.
+- **Los m² viejos no se corrigen solos:** un cuarto dibujado o una subzona de antes se corrige al volver a calibrar su hoja.
+- **Costo:** calibrar tarda de 1.0 a 1.5 segundos en la casa completa (antes, de 0.02 a 1.3), y confirmar un cuarto, 0.4 (antes, 0.05).
+- **No sigue a la escala:** un cuarto de la red que quedó abierto, una subzona cuyo espacio perdió el contorno, y un castillo por separación que se quitó, que se recuerda por su número en el muro y no por su punto.
+
+## Dibujo del plano (G1)
+**Pedido del usuario (2026-12-30):** «hay que mejorar las representaciones gráficas». **Sobre la maqueta (2026-12-31):** «Mejora la representación de la puerta y de la ventana»; con ese cambio aprobó el diseño el mismo día.
+
+- **Cada cosa se reconoce a la vista:** muros con la trama de su material, castillos macizos, muebles a su tamaño y recargados en el muro, salidas con su símbolo y color de especialidad, tuberías por servicio, losa solo con su contorno, y rótulos que no se enciman.
+- **La puerta** lleva marco, hoja con su grueso y su giro. **La ventana**, marco, vidrio y sus hojas encimadas con la flecha de hacia dónde corren.
+- **El vano elegido se ve de frente y en planta**, a la misma escala y alineado, con los lados que cuentan de boquilla, marco de cantera y sellado.
+- **«Mostrar»** apaga lo que no se necesita. Muros y vanos no se quitan: se atenúan.
+- **Dato nuevo: cómo abre cada tipo de vano** (una hoja, dos hojas, corrediza, fija o de proyección; migración 0240). Se elige una vez en el tipo. Mientras no se elija, la puerta sale de una hoja y la ventana solo con su vidrio: no se inventa. En el catálogo, la puerta principal de las siete casas es de dos hojas (`CAR-02030`).
+- **No cambia ninguna cantidad.** El punto que cuenta un mueble se queda donde se puso; solo el dibujo se recarga en el muro. Los tamaños de los muebles son usuales y solo sirven para dibujar.
 
 ## Propuesta de autorización
 | Artefacto | ¿Se traza? |
