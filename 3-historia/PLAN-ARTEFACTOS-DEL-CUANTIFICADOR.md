@@ -6,12 +6,12 @@ capa:       III — Historia
 pregunta:   ¿qué le falta al artefacto para que lo trazado llegue completo y bien medido al presupuesto, y en qué orden se construye?
 tiempo:     se planeó así
 corte:      2026-12-24
-verificado: contra CONTROL-AVANCE main `0bbd1b44` (PR 316); las cantidades salen de pruebas por HTTP contra Postgres con una casa de prueba, no de una obra; «Cuánto del costo toca cada fase» y la regla de A1f, de los presupuestos de `Hoja1.csv`
+verificado: contra CONTROL-AVANCE main `dcc37a53` (PR 317); las cantidades salen de pruebas por HTTP contra Postgres con una casa de prueba, no de una obra; «Cuánto del costo toca cada fase» y la regla de A1f, de los presupuestos de `Hoja1.csv`
 ```
 
 **Pedido del usuario (2026-12-21):** «Me interesa los artefactos analizalo, esto tiene que ser el exito del modulo de cuantificación, de ser necesario tambien elementos pues son complementarios».
 
-**Estado:** A1 (PR 284 y 285), A1d (PR 286, migración 0214) y A1c (PR 287, 0219 y 0220) están **construidas y mezcladas**. El usuario confirmó los niveles 3, 4 y 5, las lanzó el 2026-12-22 («Lanza ambas partes») y aprobó su tabla de cantidades el 2026-12-23 («si apruebo»). A1e (PR 289, migración 0224) está **mezclada** desde el 2026-12-24, con su tabla aprobada por el usuario ese día. En la misma respuesta lanzó **A1f** (PR 295, sin migración), **mezclada** el mismo día con su tabla aprobada. También ese día pidió ver los artefactos de instalaciones y aprobó su diseño y el de A2 («Aprobar tabla y diseños»): **A2** (PR 299, migración 0231) y **D1** (PR 300, sin migración, con su tabla aprobada el 2026-12-29) quedaron **mezcladas**, y también **I1** (PR 302, migración 0233), con su tabla aprobada el mismo día. **I2** (PR 305, migración 0236), lanzada el 2026-12-30, está **mezclada** con su tabla aprobada el 2026-12-30. Ese día el usuario lanzó también **A3** por el **vano completo** (PR 308, migración 0238), **mezclado** con su tabla aprobada el 2026-12-30. El 2026-12-31 aprobó la tabla de **F1** (PR 310, migración 0239), **mezclado** ese día, y el diseño del **dibujo del plano** (G1, PR 311 y 313, migración 0240), **mezclado** también ese día. Entonces lanzó la **hoja nítida al acercar** (N1, PR 316) y las seis **láminas constructivas** (L1): la primera parte (PR 314, migración 0241) y la hoja nítida están **mezcladas**, y la segunda parte está en construcción. También el 2026-12-31 aprobó el **desagüe del mini split** en PVC HD de 1/2" (MS1, PR 315, migración 0242), **mezclado** ese día. Todo lo marcado [Δ] cambia cantidades y necesita su tabla de antes y después aprobada por el usuario antes de mezclar.
+**Estado:** A1 (PR 284 y 285), A1d (PR 286, migración 0214) y A1c (PR 287, 0219 y 0220) están **construidas y mezcladas**. El usuario confirmó los niveles 3, 4 y 5, las lanzó el 2026-12-22 («Lanza ambas partes») y aprobó su tabla de cantidades el 2026-12-23 («si apruebo»). A1e (PR 289, migración 0224) está **mezclada** desde el 2026-12-24, con su tabla aprobada por el usuario ese día. En la misma respuesta lanzó **A1f** (PR 295, sin migración), **mezclada** el mismo día con su tabla aprobada. También ese día pidió ver los artefactos de instalaciones y aprobó su diseño y el de A2 («Aprobar tabla y diseños»): **A2** (PR 299, migración 0231) y **D1** (PR 300, sin migración, con su tabla aprobada el 2026-12-29) quedaron **mezcladas**, y también **I1** (PR 302, migración 0233), con su tabla aprobada el mismo día. **I2** (PR 305, migración 0236), lanzada el 2026-12-30, está **mezclada** con su tabla aprobada el 2026-12-30. Ese día el usuario lanzó también **A3** por el **vano completo** (PR 308, migración 0238), **mezclado** con su tabla aprobada el 2026-12-30. El 2026-12-31 aprobó la tabla de **F1** (PR 310, migración 0239), **mezclado** ese día, y el diseño del **dibujo del plano** (G1, PR 311 y 313, migración 0240), **mezclado** también ese día. Entonces lanzó la **hoja nítida al acercar** (N1, PR 316) y las seis **láminas constructivas** (L1): la primera parte (PR 314, migración 0241) y la hoja nítida están **mezcladas**, y la segunda parte está en construcción. También el 2026-12-31 aprobó el **desagüe del mini split** en PVC HD de 1/2" (MS1, PR 315, migración 0242), **mezclado** ese día, y el **azulejo de todo el cuarto** (AZ1, PR 317, sin migración), **mezclado** el 2027-01-01. Todo lo marcado [Δ] cambia cantidades y necesita su tabla de antes y después aprobada por el usuario antes de mezclar.
 
 ## Fases
 | Fase | Qué | Estado |
@@ -29,8 +29,9 @@ verificado: contra CONTROL-AVANCE main `0bbd1b44` (PR 316); las cantidades salen
 | **F1** [Δ] | Lo medido sigue al momento a lo que cambia: escala, cuartos, nivel exterior, partidas y separación de castillos | ✅ mezclada (PR 310, migración 0239) |
 | **G1** | Dibujo del plano: cada cosa se reconoce a la vista y el vano se ve de frente. No cambia cantidades | ✅ mezclada (PR 311 y 313, migración 0240) |
 | **MS1** [Δ] | Desagüe del mini split en PVC HD de 1/2" y no en PVC sanitario de 4" | ✅ mezclada (PR 315, migración 0242) |
+| **AZ1** [Δ] | El azulejo, y el acabado de muro del tipo de espacio, cuentan todas las paredes del cuarto aunque un muro se trace de una pieza | ✅ mezclada (PR 317) |
 | **N1** | Hoja nítida al acercar: lo que se ve se vuelve a dibujar desde el PDF. No cambia cantidades | ✅ mezclada (PR 316) |
-| **L1** | Láminas constructivas: seis planos de obra en PDF a escala, hechos con lo trazado. No cambia cantidades | ✅ albañilería, puertas y ventanas (PR 314, migración 0241); acabados e instalaciones, en construcción |
+| **L1** | Láminas constructivas: seis planos de obra en PDF a escala, hechos con lo trazado. No cambia cantidades | ✅ albañilería, puertas y ventanas (PR 314, migración 0241); acabados, hecha en su rama; eléctrica, hidráulica y sanitaria, por hacer |
 | **A3** | Familias que siguen, una por una: losa con trabes, cimentación | después |
 | **A4** | Elementos que faltan: bastón, contención, block hueco | después |
 | **A5** | Artefacto en obra: el residente reporta avance por artefacto | después |
@@ -277,6 +278,29 @@ Los cuatro: puerta interior de 0.90 × 2.10, ventana de fachada de 1.20 × 1.20,
 - **Falta:** la hoja original tenue de fondo, un muro en diagonal (va sin eje y sin cotas, con aviso), cuántas hojas lleva una corrediza y el gas.
 - El PDF se arma en el navegador (jsPDF con svg2pdf), todo en vector. Se descartó hacerlo en el servidor porque obligaba a repetir los dibujos.
 
+**Segunda parte:** la rama `feat/laminas-de-instalaciones` (`719805d8`) trae los datos de las cuatro láminas que faltan y la de acabados (ACA). La eléctrica, la hidráulica y la sanitaria se perdieron sin subir al reiniciarse el equipo de la sesión. A la de acabados le faltan seis ajustes:
+
+1. Repartir los m² de muro entre los cuartos que de verdad dan a cada cara: el total está bien (194.14 m² de repello), el reparto no.
+2. El rótulo debajo de la planta y en un renglón, para que la casa de prueba quepa a 1:50 en doble carta.
+3. No cortar el renglón entre el número de una capa y su nombre.
+4. El segundo piso con rayas paralelas: la cuadrícula chica parece azulejo.
+5. El fondo tenue, sin las flechas de las corredizas.
+6. La casa de prueba con muros de 2.70 m, para que los interiores no sumen una franja a fachada.
+
+## Azulejo de todo el cuarto (AZ1)
+Salió al revisar la lámina de acabados. El usuario aprobó la tabla del azulejo el 2026-12-31 («Ok») y la del acabado de muro el 2027-01-01 («Si»).
+
+- **Qué pasaba:** cada lado de un muro guarda un solo cuarto. Si el muro se traza de una pieza y otros llegan a su mitad, los demás cuartos perdían esa pared, y a cada cara se le restaban todos los vanos del muro.
+- **Qué cambia:** las paredes salen del contorno del cuarto. El resultado es el mismo con el muro de una pieza o partido.
+- **Dónde:** el azulejo siempre; el acabado de muro del tipo de espacio, solo en muros sin capas. Los muros con capas ya medían completo.
+- Una obra ya trazada se corrige sola con el siguiente cambio en su plano.
+
+| Casa de prueba de 8 × 11 m, 13 muros largos (m²) | Antes | Ahora |
+|---|---:|---:|
+| Azulejo del baño, hasta 2.10 m | 8.51 | 14.55 |
+| Azulejo de la cocina, hasta 1.20 m | 7.86 | 11.64 |
+| Acabado de muro sin capas, los seis cuartos | 152.68 | 192.73 |
+
 ## Propuesta de autorización
 | Artefacto | ¿Se traza? |
 |---|---|
@@ -291,6 +315,8 @@ Maqueta: `3-historia/mockups/niveles-castillos-y-capas.png` (ejemplo simplificad
 ## Abierto
 - **Trazar muros seguidos** (corregido con A1e): la cadena avanzaba hasta que respondía el servidor y el siguiente muro salía del punto anterior si se daba el clic antes. Ahora avanza con el clic y los guardados van en fila. Venía de la red de muros (PR 240) y hacía fallar a ratos la prueba `zz-castillos-de-la-red`: una prueba que falla a ratos puede ser un error del producto.
 - **Pintura de planta alta en Zafiro Plus, por revisar:** trae los mismos m² que Oro 4.01 (muro 414.16 y plafón 108.54), y su fina es de 247 y 73. En las otras plantas fina y pintura van iguales o cerca, así que parece copiada: 167.16 y 35.54 m² de más, $8,741 por casa. Son las filas 1284 y 1285 de `Hoja1.csv`; no se corrigió nada.
-- Un muro que termina a la mitad de otro no forma la T solo: hay que usar antes «Partir tramo». Sin eso, el muro que llega mide medio grosor de más (0.075 m por su alto). Hacerlo automático cambia cantidades: va en su propia fase.
+- Un muro que termina a la mitad de otro no forma la T solo: hay que usar antes «Partir tramo». Sin eso, el muro que llega mide medio grosor de más (0.075 m por su alto); el azulejo y el acabado de muro ya no dependen de la T (AZ1). Hacerlo automático cambia cantidades: va en su propia fase.
+- **Las capas de un muro que pasa por varios cuartos** caen todas en la partida de uno solo. El total está bien; falta repartirlo.
+- **Esquina saliente:** el azulejo y el acabado de muro del tipo de espacio se miden de nodo a nodo, así que a cada lado de la esquina le falta medio grosor (0.90 m² en la estancia de la casa de prueba). Las capas sí la miden completa.
 - «Sin sumar» no trae el botón para poner el concepto en la obra. Al ponerlo con «Elegir del catálogo» nace sin rama ni nivel: las capas ya lo reconocen y, con A1f, todo lo demás.
 - **Mini split de 3/4":** el usuario lo cambiará después (2026-12-31). Falta registrar el tubo PVC HD de 3/4" y sus salidas en el catálogo.
