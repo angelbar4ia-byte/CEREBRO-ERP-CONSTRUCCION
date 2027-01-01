@@ -6,12 +6,12 @@ capa:       III — Historia
 pregunta:   ¿qué le falta al artefacto para que lo trazado llegue completo y bien medido al presupuesto, y en qué orden se construye?
 tiempo:     se planeó así
 corte:      2026-12-24
-verificado: contra CONTROL-AVANCE main `dcc37a53` (PR 317); las cantidades salen de pruebas por HTTP contra Postgres con una casa de prueba, no de una obra; «Cuánto del costo toca cada fase» y la regla de A1f, de los presupuestos de `Hoja1.csv`
+verificado: contra CONTROL-AVANCE main `b2984588` (PR 320); las cantidades salen de pruebas por HTTP contra Postgres con una casa de prueba, no de una obra; «Cuánto del costo toca cada fase» y la regla de A1f, de los presupuestos de `Hoja1.csv`
 ```
 
 **Pedido del usuario (2026-12-21):** «Me interesa los artefactos analizalo, esto tiene que ser el exito del modulo de cuantificación, de ser necesario tambien elementos pues son complementarios».
 
-**Estado:** A1 (PR 284 y 285), A1d (PR 286, migración 0214) y A1c (PR 287, 0219 y 0220) están **construidas y mezcladas**. El usuario confirmó los niveles 3, 4 y 5, las lanzó el 2026-12-22 («Lanza ambas partes») y aprobó su tabla de cantidades el 2026-12-23 («si apruebo»). A1e (PR 289, migración 0224) está **mezclada** desde el 2026-12-24, con su tabla aprobada por el usuario ese día. En la misma respuesta lanzó **A1f** (PR 295, sin migración), **mezclada** el mismo día con su tabla aprobada. También ese día pidió ver los artefactos de instalaciones y aprobó su diseño y el de A2 («Aprobar tabla y diseños»): **A2** (PR 299, migración 0231) y **D1** (PR 300, sin migración, con su tabla aprobada el 2026-12-29) quedaron **mezcladas**, y también **I1** (PR 302, migración 0233), con su tabla aprobada el mismo día. **I2** (PR 305, migración 0236), lanzada el 2026-12-30, está **mezclada** con su tabla aprobada el 2026-12-30. Ese día el usuario lanzó también **A3** por el **vano completo** (PR 308, migración 0238), **mezclado** con su tabla aprobada el 2026-12-30. El 2026-12-31 aprobó la tabla de **F1** (PR 310, migración 0239), **mezclado** ese día, y el diseño del **dibujo del plano** (G1, PR 311 y 313, migración 0240), **mezclado** también ese día. Entonces lanzó la **hoja nítida al acercar** (N1, PR 316) y las seis **láminas constructivas** (L1): la primera parte (PR 314, migración 0241) y la hoja nítida están **mezcladas**, y la segunda parte está en construcción. También el 2026-12-31 aprobó el **desagüe del mini split** en PVC HD de 1/2" (MS1, PR 315, migración 0242), **mezclado** ese día, y el **azulejo de todo el cuarto** (AZ1, PR 317, sin migración), **mezclado** el 2027-01-01. Todo lo marcado [Δ] cambia cantidades y necesita su tabla de antes y después aprobada por el usuario antes de mezclar.
+**Estado:** A1 (PR 284 y 285), A1d (PR 286, migración 0214) y A1c (PR 287, 0219 y 0220) están **construidas y mezcladas**. El usuario confirmó los niveles 3, 4 y 5, las lanzó el 2026-12-22 («Lanza ambas partes») y aprobó su tabla de cantidades el 2026-12-23 («si apruebo»). A1e (PR 289, migración 0224) está **mezclada** desde el 2026-12-24, con su tabla aprobada por el usuario ese día. En la misma respuesta lanzó **A1f** (PR 295, sin migración), **mezclada** el mismo día con su tabla aprobada. También ese día pidió ver los artefactos de instalaciones y aprobó su diseño y el de A2 («Aprobar tabla y diseños»): **A2** (PR 299, migración 0231) y **D1** (PR 300, sin migración, con su tabla aprobada el 2026-12-29) quedaron **mezcladas**, y también **I1** (PR 302, migración 0233), con su tabla aprobada el mismo día. **I2** (PR 305, migración 0236), lanzada el 2026-12-30, está **mezclada** con su tabla aprobada el 2026-12-30. Ese día el usuario lanzó también **A3** por el **vano completo** (PR 308, migración 0238), **mezclado** con su tabla aprobada el 2026-12-30. El 2026-12-31 aprobó la tabla de **F1** (PR 310, migración 0239), **mezclado** ese día, y el diseño del **dibujo del plano** (G1, PR 311 y 313, migración 0240), **mezclado** también ese día. Entonces lanzó la **hoja nítida al acercar** (N1, PR 316) y las seis **láminas constructivas** (L1): la primera parte (PR 314, migración 0241) y la hoja nítida están **mezcladas**, y la segunda parte (PR 320, sin migración) se **mezcló** el 2027-01-01. También el 2026-12-31 aprobó el **desagüe del mini split** en PVC HD de 1/2" (MS1, PR 315, migración 0242), **mezclado** ese día, y el **azulejo de todo el cuarto** (AZ1, PR 317, sin migración), **mezclado** el 2027-01-01. Ese día pidió las **instalaciones por su camino real** (I3 e I4): el mismo día aprobó la propuesta y se empezó por la luz. Todo lo marcado [Δ] cambia cantidades y necesita su tabla de antes y después aprobada por el usuario antes de mezclar.
 
 ## Fases
 | Fase | Qué | Estado |
@@ -31,7 +31,9 @@ verificado: contra CONTROL-AVANCE main `dcc37a53` (PR 317); las cantidades salen
 | **MS1** [Δ] | Desagüe del mini split en PVC HD de 1/2" y no en PVC sanitario de 4" | ✅ mezclada (PR 315, migración 0242) |
 | **AZ1** [Δ] | El azulejo, y el acabado de muro del tipo de espacio, cuentan todas las paredes del cuarto aunque un muro se trace de una pieza | ✅ mezclada (PR 317) |
 | **N1** | Hoja nítida al acercar: lo que se ve se vuelve a dibujar desde el PDF. No cambia cantidades | ✅ mezclada (PR 316) |
-| **L1** | Láminas constructivas: seis planos de obra en PDF a escala, hechos con lo trazado. No cambia cantidades | ✅ albañilería, puertas y ventanas (PR 314, migración 0241); acabados, hecha en su rama; eléctrica, hidráulica y sanitaria, por hacer |
+| **L1** | Láminas constructivas: seis planos de obra en PDF a escala, hechos con lo trazado. No cambia cantidades | ✅ albañilería, puertas y ventanas (PR 314, migración 0241); acabados, hidráulica y sanitaria (PR 320); la eléctrica va con I3 |
+| **I3** [Δ] | Eléctrica por circuitos: cada salida va a la caja más cercana de su circuito, en arco por la losa; trae el cuadro de cargas y la lámina eléctrica | aprobada el 2027-01-01; en construcción (`feat/circuitos-electricos`, migración 0243) |
+| **I4** [Δ] | Agua y gas por contratrabes y trabes, con su línea principal propuesta; drenaje directo a su línea | aprobada el 2027-01-01; empieza al terminar I3 |
 | **A3** | Familias que siguen, una por una: losa con trabes, cimentación | después |
 | **A4** | Elementos que faltan: bastón, contención, block hueco | después |
 | **A5** | Artefacto en obra: el residente reporta avance por artefacto | después |
@@ -278,14 +280,34 @@ Los cuatro: puerta interior de 0.90 × 2.10, ventana de fachada de 1.20 × 1.20,
 - **Falta:** la hoja original tenue de fondo, un muro en diagonal (va sin eje y sin cotas, con aviso), cuántas hojas lleva una corrediza y el gas.
 - El PDF se arma en el navegador (jsPDF con svg2pdf), todo en vector. Se descartó hacerlo en el servidor porque obligaba a repetir los dibujos.
 
-**Segunda parte:** la rama `feat/laminas-de-instalaciones` (`719805d8`) trae los datos de las cuatro láminas que faltan y la de acabados (ACA). La eléctrica, la hidráulica y la sanitaria se perdieron sin subir al reiniciarse el equipo de la sesión. A la de acabados le faltan seis ajustes:
+**Segunda parte (PR 320, sin migración):** acabados (ACA), hidráulica (HID) y sanitaria (SAN). El usuario recibió el PDF en los dos papeles antes de mezclar.
 
-1. Repartir los m² de muro entre los cuartos que de verdad dan a cada cara: el total está bien (194.14 m² de repello), el reparto no.
-2. El rótulo debajo de la planta y en un renglón, para que la casa de prueba quepa a 1:50 en doble carta.
-3. No cortar el renglón entre el número de una capa y su nombre.
-4. El segundo piso con rayas paralelas: la cuadrícula chica parece azulejo.
-5. El fondo tenue, sin las flechas de las corredizas.
-6. La casa de prueba con muros de 2.70 m, para que los interiores no sumen una franja a fachada.
+- **Acabados:** piso, muro y techo de cada cuarto con su figura y su número, las capas en orden y una línea gruesa donde va azulejo. Los m² de un muro largo se reparten entre los cuartos que da cada tramo.
+- **Agua y drenaje:** líneas principales, ramales con su diámetro, muebles y metros. Fría continua y caliente cortada, para distinguirlas en blanco y negro.
+- **Agua caliente de un mueble:** además de lo conectado, cuenta el ramal caliente que termina a 30 cm o menos de él, porque una salida solo alimenta un recorrido y suele ser el frío.
+- **La eléctrica está apagada** en la ventana: llega con los circuitos (I3). Dibujar hoy sus tubos sería dibujar una ruta que no se va a construir.
+
+## Instalaciones por su camino real (I3 e I4)
+**Pedido del usuario (2027-01-01):** «lo hidraulico va por las contratabes de la losa de cimentación y trabes de la losa también de gas y eléctricas, las eléctricas por mangeras poliducto flexibles entonces eléctricas en losa pueden ser en arco. También eléctricas hay que calcular por circuitos».
+
+- **Hoy:** cada salida lleva su propio tubo hasta el origen, siempre por el eje de los muros (decisión del 2026-12-13), y no hay circuitos. Donde un muro topa a otro a la mitad, la red no se une y el tubo da la vuelta.
+- **I3, luz:** cada salida pertenece a un circuito y su poliducto va a la caja más cercana de ese circuito, en arco por la losa. El tubo y el cable de más se calculan por circuito.
+- **I4, agua y gas:** por el eje de las contratrabes (planta baja) o de las trabes (entrepiso); la línea principal se propone sola y los ramales son cortos. Drenaje: directo a su línea. Donde no hay contratrabe ni trabe dibujada, el tubo sigue el muro y la hoja lo avisa.
+- Cambia solo la ruta: los muros y sus cantidades no se tocan, y lo que alguien ajustó a mano se queda.
+
+| Casa de muestra de 8 × 11 m, 25 salidas (m) | Hoy | Propuesta |
+|---|---:|---:|
+| Manguera de 1/2" medida | 229.9 | 61.1 |
+| Manguera de 1/2" de más | 141.5 | 2.0 |
+| Cable del 12 de más | 119.8 | 0 |
+| Cable del 14 de más | 134.6 | 0 |
+| Agua fría | 29.6 | 20.8 |
+| Agua caliente | 11.0 | 14.5 |
+| Ramales de drenaje de 2" | 23.4 | 9.2 |
+
+**Reglas aprobadas por el usuario (2027-01-01):** alumbrado, hasta 25 focos por circuito y planta, 15 A con cable del 14; contactos, hasta 10 por circuito, 20 A con cable del 12; cocina aparte; contacto de fuerza solo, 30 A con cable del 10; mini split solo, 2 × 15 A; TV y datos sin circuito. Cada parte enseña su tabla de antes y después antes de mezclarse.
+
+**Para el eléctrico del usuario:** el presupuesto trae 5 pastillas de 30 A y 1 de 20 A por casa y ninguna doble además de la principal, y el cable del mini split no está en el catálogo. Ningún repositorio tiene un plano eléctrico ni un cuadro de cargas.
 
 ## Azulejo de todo el cuarto (AZ1)
 Salió al revisar la lámina de acabados. El usuario aprobó la tabla del azulejo el 2026-12-31 («Ok») y la del acabado de muro el 2027-01-01 («Si»).
